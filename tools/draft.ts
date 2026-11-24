@@ -10,6 +10,7 @@
 //   node tools/draft.ts weekly-rc1 | weekly-rc2   # The Weekly Numbers, two release candidates (full / compact)
 //   node tools/draft.ts tier-list                 # Subject tier list + HELL tier (Krypt), weekend data carousel
 //   node tools/draft.ts pile-of-shame             # Funny fact: unsolved puzzles in collections, pile ladder, museum exhibits (SH1 A)
+//   node tools/draft.ts teamwork                  # Funny fact: 2 puzzlers are not 2x faster (pairs and teams vs solo)
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -30,6 +31,7 @@ import { buildMonthlySpec } from '../src/posts/monthly-data.ts';
 import { fasterAlt, fasterSlides, fasterStories, type Contender, type FasterSpec } from '../src/posts/faster.ts';
 import { buildTierSpec, tierAlt, tierCaption, tierSlides } from '../src/posts/tier-list.ts';
 import { buildShelfSpec, shelfAlt, shelfCaption, shelfSlides } from '../src/posts/pile-of-shame.ts';
+import { buildTeamSpec, teamAlt, teamCaption, teamSlides } from '../src/posts/teamwork.ts';
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
@@ -167,6 +169,20 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
     };
   },
   // Funny fact (owner 2026-11-12, lab SH1 direction A): the pile of shame, three plot twists, two museum exhibits.
+  teamwork: async () => {
+    const { spec, facts } = await buildTeamSpec({ fresh: !process.argv.includes('--cached') });
+    activateVariant(HOUSE);
+    const slides = teamSlides(HOUSE, spec);
+    activateVariant(undefined);
+    return {
+      id: `${new Date().toISOString().slice(0, 10)}-teamwork`, title: '2 puzzlers. Not 2× faster. (funny fact)', pillar: 'did-you-know', format: 'carousel',
+      tags: { series: 'funny-facts', slot: 'midweek-did-you-know', mechanic: 'surprise+identity+send-a-friend', template: 'teamwork', style: 'H4', advisor: 'fable' },
+      // Brand tag on the cover, where the London Postcard box is the only box in the post.
+      userTags: { 0: [{ username: 'ravensburgerglobal', x: 0.3, y: 0.62 }] },
+      facts, slides, alt: teamAlt(spec), caption: teamCaption(spec), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzle', 'puzzle'], properNouns: [spec.ex.puzzle],
+    };
+  },
   'pile-of-shame': async () => {
     const { spec, facts } = await buildShelfSpec({ fresh: !process.argv.includes('--cached') });
     activateVariant(HOUSE);

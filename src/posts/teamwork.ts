@@ -21,16 +21,18 @@ export const POST = 'fun-teamwork'; // funny fact: coral poster (standing feedba
 const KICKER = 'Did you know? · Pairs and teams';
 
 export interface Rung { size: number; ratio: number; n: number; puzzles: number; minutes: number; speedup: number; handMinutes: number }
+export interface Rec { size: number; s: number; puzzle: string; brand: string; img: string; ar: number; unboxed: boolean }
 export interface TeamSpec {
   base500: number; base1000: number; puzzles500: number; puzzles1000: number;
   r500: Rung[]; r1000: Rung[];
   same: { puzzlers: number; ratio: number; pctSlower: number; soloMin: number; pairMin: number; oneIn: number };
   ex: { puzzle: string; brand: string; img: string; ar: number; soloMin: number; pairMin: number; lineups: number; puzzlers: number };
+  rec500: Rec[]; rec1000: Rec[];
   asOf: string; src: string;
 }
 
 export async function buildTeamSpec(o: { fresh: boolean }): Promise<{ spec: TeamSpec; facts: Record<string, QueryResult> }> {
-  const facts = { teamwork: query('teamwork', { fresh: o.fresh }) };
+  const facts = { teamwork: query('teamwork', { fresh: o.fresh }), 'teamwork-records': query('teamwork-records', { fresh: o.fresh }) };
   const rows = facts.teamwork.rows;
   const lad = (pc: string) => rows.filter(r => r.kind === 'ladder' && r.pieces === pc);
   const base = (pc: string) => +lad(pc)[0].base_solo_s / 60;
@@ -43,7 +45,10 @@ export async function buildTeamSpec(o: { fresh: boolean }): Promise<{ spec: Team
   if (!s || !e) throw new Error('teamwork: missing same-puzzler or example row');
   // Thin data stays out (standing feedback): every rung needs >= 150 line-ups on >= 30 puzzles.
   for (const r of [...rungs('500'), ...rungs('1000')].filter(r => r.size > 1)) if (r.n < 150 || r.puzzles < 30) throw new Error(`teamwork: thin rung ${r.size} (${r.n} on ${r.puzzles})`);
-  const imgs = await fetchBoxes([e.image], 'puzzle_large');
+  const recRows = facts['teamwork-records'].rows;
+  const imgs = await fetchBoxes([e.image, ...recRows.map(r => r.image)], 'puzzle_large');
+  const recs = (pc: string): Rec[] => recRows.filter(r => r.pieces === pc).map(r => ({ size: +r.size, s: +r.s, puzzle: r.puzzle, brand: r.brand, img: imgs.get(r.image) ?? '', ar: +r.image_ratio || 1.36, unboxed: r.unboxed === 't' || r.unboxed === 'true' }));
+  if (recs('500').length !== 4 || recs('1000').length !== 4 || recs('500').some(r => !r.img)) throw new Error('teamwork: a record or its box is missing');
   const img = imgs.get(e.image);
   if (!img) throw new Error('teamwork: example box image missing');
   const asOf = new Date(facts.teamwork.queried_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Prague' });
@@ -55,6 +60,7 @@ export async function buildTeamSpec(o: { fresh: boolean }): Promise<{ spec: Team
       r500: rungs('500'), r1000: rungs('1000'),
       same: { puzzlers: +s.n, ratio: +s.ratio, pctSlower, soloMin: +s.solo_s / 60, pairMin: +s.pair_s / 60, oneIn: Math.round(100 / pctSlower / 10) * 10 },
       ex: { puzzle: e.puzzle, brand: e.brand, img, ar: +e.image_ratio || 1.36, soloMin: +e.solo_s / 60, pairMin: +e.pair_s / 60, lineups: +e.n, puzzlers: +e.puzzles },
+      rec500: recs('500'), rec1000: recs('1000'),
       asOf, src: `Data: myspeedpuzzling.com · ${asOf}`,
     },
   };
@@ -84,7 +90,7 @@ const tag = (x: number, y: number, label: string, time: string, rot: number) =>
 
 // ---------------------------------------------------------------- slides
 export function teamSlides(v: Variant, s: TeamSpec): string[] {
-  const order = ['cover', 'half', 'same', 'hands', 'ladder', 'thousand', 'close'] as const;
+  const order = ['cover', 'half', 'same', 'hands', 'ladder', 'records', 'recmath', 'thousand', 'close'] as const;
   const ctx = (k: typeof order[number]): SlideCtx => ({ v, post: POST, slide: order.indexOf(k) + 1, of: order.length });
   const pair = s.r500[1], trio = s.r500[2], four = s.r500[3];
 
@@ -175,7 +181,7 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
   };
 
   const thousand = () => {
-    const x = ctx('thousand'), top = 440, gh = 150, LW = 250, BX = X0 + LW, BW = X1 - BX - 130, max = 3;
+    const x = ctx('thousand'), top = 420, gh = 140, LW = 250, BX = X0 + LW, BW = X1 - BX - 130, max = 3;
     const sizes = [2, 3, 4];
     const art = sizes.map((n, i) => {
       const a = s.r500[n - 1], b = s.r1000[n - 1], y = top + i * gh;
@@ -193,9 +199,10 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
       kicker: KICKER, src: s.src, title: '1000 pieces: finally room at the table',
       body: `<p class="h-abs" style="top:330px; width:${CW}px; font-size:30px; line-height:1.3; color:var(--g-ink)">How much faster than alone: <b style="color:var(--g-soft)">500 pieces</b> vs <b style="color:var(--c-hot)">1000 pieces</b></p>`
         + svg(art) + html
-        + P(top + 3 * gh + 30, 38, `A median 1000 alone: ${hm(s.base1000)}. With 4 puzzlers: ${hm(f4.minutes)}.`, '; font-weight:700')
-        + P(top + 3 * gh + 150, 34, 'More pieces, more elbow room, fewer “that’s MY corner”.', '; color:var(--g-soft)')
-        + small(1090, `1000 pieces: ${fmtInt(s.r1000[1].n)} pairs, ${fmtInt(s.r1000[2].n)} teams of 3, ${fmtInt(f4.n)} teams of 4 on ${s.puzzles1000} puzzles with 30+ solo puzzlers. Medians as before.`),
+        + P(top + 3 * gh + 20, 36, `Median 1000: ${hm(s.base1000)} alone, ${hm(f4.minutes)} with 4.`, '; font-weight:700')
+        + P(top + 3 * gh + 80, 30, `Records: ${s.rec1000.map(r => fmtDuration(r.s / 60)).join(' · ')} (1 → 4 puzzlers)`, '; color:var(--g-soft)')
+        + P(top + 3 * gh + 140, 32, 'More pieces, more elbow room, fewer “that’s MY corner”.', '; color:var(--c-hot); font-weight:700')
+        + small(1100, `1000 pieces: ${fmtInt(s.r1000[1].n)} pairs, ${fmtInt(s.r1000[2].n)} teams of 3, ${fmtInt(f4.n)} teams of 4 on ${s.puzzles1000} puzzles with 30+ solo puzzlers. Medians as before.`),
     }).html;
   };
 
@@ -212,7 +219,44 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
     }).html;
   };
 
-  return [cover(), half(), same(), hands(), ladderSlide(), thousand(), close()];
+  /** Medians next to the records (owner 2026-11-24): each record with the box it was set on. */
+  const records = () => {
+    const x = ctx('records'), top = 400, rh = 166, BXW = 150, C1 = X0 + 280, C2 = X0 + 520;
+    const html = s.r500.map((r, i) => {
+      const rec = s.rec500[i], y = top + i * rh, z = fit(rec.ar, BXW, rh - 30);
+      return `<p class="h-abs" style="top:${y + 34}px; width:260px; font-size:36px; font-weight:700; color:var(--g-ink); white-space:nowrap">${who(r.size)}</p>
+        <p class="h-abs" style="left:${C1}px; top:${y + 30}px; font-size:42px; font-weight:800; color:var(--g-soft)">${min(r.minutes)}</p>
+        <p class="h-abs" style="left:${C2}px; top:${y + 22}px; font-size:56px; font-weight:800; color:var(--c-hot); font-variant-numeric:tabular-nums">${fmtDuration(rec.s / 60)}</p>
+        <img src="${rec.img}" alt="" style="position:absolute; left:${f1(X1 - z.w)}px; top:${f1(y + (rh - 20 - z.h) / 2)}px; width:${f1(z.w)}px; height:${f1(z.h)}px; object-fit:cover; border-radius:3px; box-shadow:0 8px 16px rgba(10,14,22,.5)">
+        ${rec.unboxed ? `<p class="h-abs" style="left:${C2}px; top:${y + 92}px; font-size:30px; font-weight:700; color:var(--g-ink)">unboxed!</p>` : ''}`;
+    }).join('');
+    return slide(x, 'data', {
+      kicker: KICKER, src: `Box art: ${[...new Set(s.rec500.map(r => r.brand))].join(', ')} · data ${s.asOf}`, title: 'Typical vs the fastest ever',
+      body: `<p class="h-abs" data-qa-small style="left:${C1}px; top:${top - 56}px; font-size:26px; color:var(--g-soft)">Median</p>
+          <p class="h-abs" data-qa-small style="left:${C2}px; top:${top - 56}px; font-size:26px; color:var(--g-soft)">Fastest on MSP</p>` + html
+        + small(1076, 'Fastest 500-piece time logged on MySpeedPuzzling per group size; suspicious results and private profiles excluded. Each record next to the box it was set on.'),
+    }).html;
+  };
+
+  /** The punchline: even the record holders pay the same teamwork tax. */
+  const recmath = () => {
+    const x = ctx('recmath'), top = 470, gh = 150, LW = 250, BX = X0 + LW, BW = X1 - BX - 130, max = 3;
+    const sp = (i: number) => s.rec500[0].s / s.rec500[i].s;
+    const art = [1, 2, 3].map((i, k) => `<rect x="${BX}" y="${top + k * gh}" width="${f1((s.r500[i].speedup / max) * BW)}" height="40" fill="var(--c-base)"/>
+        <rect x="${BX}" y="${top + k * gh + 50}" width="${f1((sp(i) / max) * BW)}" height="40" fill="var(--c-hot)"/>`).join('');
+    const html = [1, 2, 3].map((i, k) => `<p class="h-abs" style="top:${top + k * gh + 22}px; width:${LW - 20}px; font-size:34px; font-weight:700; color:var(--g-ink); white-space:nowrap">${who(i + 1)}</p>
+        <p class="h-abs" style="left:${f1(BX + (s.r500[i].speedup / max) * BW + 14)}px; top:${top + k * gh - 2}px; font-size:32px; font-weight:800; color:var(--g-ink)">${x1(s.r500[i].speedup)}</p>
+        <p class="h-abs" style="left:${f1(BX + (sp(i) / max) * BW + 14)}px; top:${top + k * gh + 48}px; font-size:32px; font-weight:800; color:var(--c-hot)">${x1(sp(i))}</p>`).join('');
+    return slide(x, 'data', {
+      kicker: KICKER, src: s.src, title: 'Even the fastest can’t cheat the maths',
+      body: `<p class="h-abs" style="top:340px; width:${CW}px; font-size:30px; line-height:1.3; color:var(--g-ink)">How much faster than alone, 500 pieces: <b style="color:var(--g-soft)">typical (medians)</b> vs <b style="color:var(--c-hot)">records</b></p>`
+        + svg(art) + html
+        + P(top + 3 * gh + 30, 38, `The record pair is ${sp(1).toFixed(2)}× faster than the record solo. A typical pair: ${s.r500[1].speedup.toFixed(2)}×.`, '; font-weight:700')
+        + P(top + 3 * gh + 150, 34, 'World class or weekend puzzler: two heads still bump.', '; color:var(--g-soft)'),
+    }).html;
+  };
+
+  return [cover(), half(), same(), hands(), ladderSlide(), records(), recmath(), thousand(), close()];
 }
 
 export function teamAlt(s: TeamSpec): string[] {
@@ -223,7 +267,9 @@ export function teamAlt(s: TeamSpec): string[] {
     `Is it just speedy people pairing up? The same ${fmtInt(s.same.puzzlers)} puzzlers, first tries on 500 pieces: their own median alone ${fmtDuration(s.same.soloMin)}, as a pair ${fmtDuration(s.same.pairMin)}. A 10 by 10 grid of pieces with one in coral: 1 in ${s.same.oneIn} is slower with a partner than alone (${s.same.pctSlower}%). We won't name the partner.`,
     `${Math.round(pair.handMinutes)} puzzler-minutes for a ${Math.round(s.base500)}-minute puzzle. Bars: alone ${min(s.base500)}; a pair ${min(pair.minutes)} plus ${min(pair.minutes)}. Together you spend ${Math.round(100 * (pair.handMinutes / s.base500 - 1))}% more puzzling time per puzzle. Still worth it: now there's someone to blame for the missing piece.`,
     `Every extra puzzler helps, none doubles it. Rows of coral pieces, one per puzzler, on a 500: alone ${min(s.base500)}; pair ${min(pair.minutes)} (${x1(pair.speedup)} faster); 3 puzzlers ${min(trio.minutes)} (${x1(trio.speedup)}); 4 puzzlers ${min(four.minutes)} (${x1(four.speedup)}). 3 puzzlers spend ${Math.round(trio.handMinutes)} puzzler-minutes, 4 spend ${Math.round(four.handMinutes)}: the 4th one is basically free. A table has four sides. Coincidence?`,
-    `1000 pieces: finally room at the table. How much faster than alone, 500 vs 1000 pieces: pair ${x1(pair.speedup)} vs ${x1(s.r1000[1].speedup)}, 3 puzzlers ${x1(trio.speedup)} vs ${x1(s.r1000[2].speedup)}, 4 puzzlers ${x1(four.speedup)} vs ${x1(s.r1000[3].speedup)}. A median 1000 alone takes ${hm(s.base1000)}, with 4 puzzlers ${hm(s.r1000[3].minutes)}.`,
+    `Typical vs the fastest ever, 500 pieces, median and the fastest time logged on MySpeedPuzzling, each record next to the box it was set on: ${s.r500.map((r, i) => `${who(r.size).toLowerCase()} median ${min(r.minutes)}, record ${fmtDuration(s.rec500[i].s / 60)} on ${s.rec500[i].puzzle} (${s.rec500[i].brand})${s.rec500[i].unboxed ? ', without the box picture' : ''}`).join('; ')}.`,
+    `Even the fastest can't cheat the maths. How much faster than alone on 500 pieces, typical vs records: ${[1, 2, 3].map(i => `${who(i + 1).toLowerCase()} ${x1(s.r500[i].speedup)} vs ${x1(s.rec500[0].s / s.rec500[i].s)}`).join('; ')}. The record pair is ${x1(s.rec500[0].s / s.rec500[1].s)} faster than the record solo; a typical pair ${x1(s.r500[1].speedup)}. World class or weekend puzzler: two heads still bump.`,
+    `1000 pieces: finally room at the table. How much faster than alone, 500 vs 1000 pieces: pair ${x1(pair.speedup)} vs ${x1(s.r1000[1].speedup)}, 3 puzzlers ${x1(trio.speedup)} vs ${x1(s.r1000[2].speedup)}, 4 puzzlers ${x1(four.speedup)} vs ${x1(s.r1000[3].speedup)}. A median 1000 alone takes ${hm(s.base1000)}, with 4 puzzlers ${hm(s.r1000[3].minutes)}. Records on a 1000: ${s.rec1000.map(r => `${who(r.size).toLowerCase()} ${fmtDuration(r.s / 60)}`).join(', ')}.`,
     `Solo or together? And be honest: who does the edges? Two interlocking puzzle pieces, one coral, one blue. Send this to the person who "helps" with your puzzles.`,
   ];
 }
@@ -233,11 +279,13 @@ export function teamCaption(s: TeamSpec): string {
   return [
     `2 puzzlers are not 2× faster. On a 500-piece jigsaw puzzle, a pair is ${x1(pair.speedup)} faster than one puzzler alone 🧩`,
     '',
-    `Median times: alone ${min(s.base500)}, as a pair ${min(pair.minutes)}. Half would be ${min(s.base500 / 2)}. The rest? "Have you seen a piece with a bit of sky on it?"`,
+    `Median times: alone ${min(s.base500)}, as a pair ${min(pair.minutes)}. Half would be ${min(s.base500 / 2)}.`,
     '',
-    `Not just speedy people pairing up: the same ${fmtInt(s.same.puzzlers)} puzzlers are ${x1(1 / s.same.ratio)} faster together. About 1 in ${s.same.oneIn} is slower. We won't name the partner.`,
+    `And not just speedy people pairing up: the same ${fmtInt(s.same.puzzlers)} puzzlers are ${x1(1 / s.same.ratio)} faster together. About 1 in ${s.same.oneIn} is slower. We won't name the partner.`,
     '',
-    `Plot twist: a team of 4 is ${x1(four.speedup)} faster, and the 4th puzzler costs no extra puzzling time. A table has four sides 🤔`,
+    `Even the world's fastest pay the same tax: the fastest pair on MSP (${fmtDuration(s.rec500[1].s / 60)}) is ${x1(s.rec500[0].s / s.rec500[1].s)} faster than the fastest solo (${fmtDuration(s.rec500[0].s / 60)}).`,
+    '',
+    `A team of 4 is ${x1(four.speedup)} faster, and the 4th puzzler costs no extra puzzling time. A table has four sides 🤔`,
     '',
     `Cover box: ${s.ex.puzzle} by @ravensburgerglobal.`,
     '',

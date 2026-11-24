@@ -1,7 +1,7 @@
 // "2 puzzlers. Not 2× faster." (Did you know / funny fact, owner picked 2026-11-24 after a brainstorm with a Fable
 // advisor): how much faster pairs and teams are than one puzzler alone, from `teamwork` (MSP medians: each puzzler's or
 // line-up's best counts once). Coral poster first (funny facts), H1 navy boards after.
-//   1 cover     the most-paired 500 (London Postcard) with its own solo and pair medians;
+//   1 cover     Ravensburger Kitten in a Cup (owner pick) with its own solo and pair medians;
 //   2 half      half the solo time would be "perfect teamwork"; the real pair is slower (the other minutes: chatter);
 //   3 same      it's not just fast people pairing up: the same puzzlers, own solo vs own pair; 1 in ~80 slower together;
 //   4 hands     puzzler-minutes: a pair spends more hands-time than one puzzler alone. Still worth it;

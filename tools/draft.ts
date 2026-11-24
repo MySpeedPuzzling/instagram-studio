@@ -177,7 +177,7 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
     return {
       id: `${new Date().toISOString().slice(0, 10)}-teamwork`, title: '2 puzzlers. Not 2× faster. (funny fact)', pillar: 'did-you-know', format: 'carousel',
       tags: { series: 'funny-facts', slot: 'midweek-did-you-know', mechanic: 'surprise+identity+send-a-friend', template: 'teamwork', style: 'H4', advisor: 'fable' },
-      // Brand tag on the cover, where the London Postcard box is the only box in the post.
+      // Brand tag on the cover, where the Kitten in a Cup box sits (Ravensburger).
       userTags: { 0: [{ username: 'ravensburgerglobal', x: 0.3, y: 0.62 }] },
       facts, slides, alt: teamAlt(spec), caption: teamCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzle', 'puzzle'], properNouns: [spec.ex.puzzle],

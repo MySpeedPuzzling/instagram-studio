@@ -8,8 +8,8 @@
 --             ratio_comp / ratio_home: the same with and without competition results (check, not shown).
 --   same:     the same puzzlers, 500 pc, first attempts: each puzzler's median pair time / median solo time
 --             (logging player, >= 5 of each); share of puzzlers slower together.
---   example:  the 500-piece puzzle with the most pair line-ups (>= 100 solo puzzlers and >= 100 pair line-ups), its own
---             public solo and pair medians (shown next to its box).
+--   example:  the cover puzzle, Ravensburger's Kitten in a Cup (500; owner pick 2026-11-24: the most-paired puzzle, London
+--             Postcard, is on every post), >= 100 solo puzzlers and >= 50 pair line-ups; its own public solo and pair medians.
 -- Aggregate only. Private profiles excluded (player.is_private), suspicious results excluded, embargoed puzzles and
 -- images excluded.
 WITH pz AS (
@@ -48,10 +48,11 @@ same AS (
   FROM r WHERE pieces_count = 500 AND first_attempt GROUP BY 1),
 pair_med AS (
   SELECT puzzle_id, count(*) AS lineups, percentile_cont(0.5) WITHIN GROUP (ORDER BY s) AS m
-  FROM grp WHERE size = 2 AND pieces_count = 500 GROUP BY 1 HAVING count(*) >= 100),
+  FROM grp WHERE size = 2 AND pieces_count = 500 GROUP BY 1 HAVING count(*) >= 50),
 ex AS (
   SELECT pm.puzzle_id, pm.lineups, pm.m AS pair_m, sm.puzzlers, sm.m AS solo_m
-  FROM pair_med pm JOIN solo_med sm USING (puzzle_id) WHERE sm.puzzlers >= 100
+  FROM pair_med pm JOIN solo_med sm USING (puzzle_id) JOIN puzzle p ON p.id = pm.puzzle_id JOIN manufacturer m ON m.id = p.manufacturer_id
+  WHERE sm.puzzlers >= 100 AND p.name = 'Kitten in a Cup' AND m.name = 'Ravensburger'
   ORDER BY pm.lineups DESC, pm.puzzle_id LIMIT 1)
 SELECT 'ladder' AS kind, l.pieces_count AS pieces, l.size, l.n, l.puzzles,
        round(l.ratio::numeric, 3) AS ratio, round(l.ratio_comp::numeric, 3) AS ratio_comp, round(l.ratio_home::numeric, 3) AS ratio_home,

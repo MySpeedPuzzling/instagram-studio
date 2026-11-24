@@ -78,6 +78,8 @@ proposed. Before that 2026-11-15 ~19:55: **import launch carousel PUBLISHED 19:5
 
 ## Where we are
 
+**24 Nov 2026:** the teamwork carousel ("2 puzzlers. Not 2× faster.", 9 slides: pairs and teams vs solo medians, the same-puzzler check, records vs medians; Fable as advisor; first AI paper-cut stills on a carousel, Z-Image Turbo lab TW1) went out at ~20:52 Prague: https://www.instagram.com/p/DgIwDakjYa-/. Checks at +24 h (25 Nov 20:20) and +48 h (26 Nov 20:45) are scheduled.
+
 **18 Nov 2026:** the 300M Reel ("origin story", 57 s, music BR3 with the new fit mode "rewind") went out at ~18:45
 Prague, **the first Reel published through the API** (`publish.ts` now handles Reels: MP4 via R2, ffprobe preflight,
 cover by `thumb_offset`). Checks at +24 h / +48 h are scheduled. The matching Story `2026-11-18-story-300m` is ready

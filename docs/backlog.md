@@ -65,6 +65,9 @@ Updated 2026-10-17.
 - [ ] Weekly: week total (weekly-totals) and the day chart differ by ~3 solves (results logged before the week began but finished in it count in one, not the other); align the two filters.
 - [x] Weekly ep. 4 published 9 Nov ~20:25 (https://www.instagram.com/p/DfiE1_1ERhA/), owner picked the boxes cover (B).
 - [x] Boxes cover is the weekly default (`weekly-rc1`, 9 Nov).
+- [x] **Teamwork carousel PUBLISHED Tue 24 Nov ~20:52 Prague** (https://www.instagram.com/p/DgIwDakjYa-/, `2026-11-24-teamwork`, "2 puzzlers. Not 2x faster.", funny-facts, Fable-advised, AI paper-cut cover + close from lab TW1). Checks: `check-teamwork-24` Wed 25 Nov 20:20, `check-teamwork-48` Thu 26 Nov 20:45 (pin verdict).
+  - [ ] Cobble Hill and PuzzleTwist (record boxes on slide 6) went out untagged; ask the owner for handles for next time.
+  - [ ] The owner's slide-3 aside lives in gitignored `content/local/teamwork.json` (names stay out of the repo); reuse this pattern for owner jokes that name people.
 - [x] Weekly ep. 6 (week 47) PUBLISHED Mon 23 Nov 19:42 Prague (https://www.instagram.com/p/DgGDMVNiN6-/, `2026-11-23-weekly-rc1`). Checks: `check-weekly6-24` Tue 24 Nov 18:45 (also the Story), `check-weekly6-48` Wed 25 Nov 19:45 (pin verdict).
   - [x] +24 h check done Tue 24 Nov 18:45 (`content/reports/weekly6-check-24h.md`): reach 700 at +23.0 h (0.64× median;
     ep. 5 at the same age 763), **4 sends** (ep. 5: 9), 0 comments, 2 follows. The evening slot was a bit worse on early

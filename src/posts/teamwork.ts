@@ -17,6 +17,16 @@ import {
 import { escapeHtml as h, fmtDuration, fmtInt } from '../design/page.ts';
 import { generateJigsaw } from '../pieces/jigsaw.ts';
 
+/** Paper-cut tables (lab TW1, Z-Image Turbo, 1024 × 768): `card` = the empty white card in plate pixels. */
+export const PAIR_PLATE = { src: 'content/labs/TW1/stills/t2-pair-301.png', w: 1024, h: 768, card: { x0: 272, x1: 796, y0: 262, y1: 616 } };
+export const FOUR_PLATE = { src: 'content/labs/TW1/stills/t4-four-303.png', w: 1024, h: 768, card: { x0: 330, x1: 690, y0: 285, y1: 575 } };
+const plate = (pl: typeof PAIR_PLATE, left: number, top: number, w: number) => {
+  const k = w / pl.w, hh = pl.h * k;
+  const html = `<div style="position:absolute; left:${f1(left)}px; top:${f1(top)}px; width:${f1(w)}px; height:${f1(hh)}px; border-radius:10px; overflow:hidden; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%)">
+      <img src="/${pl.src}" alt="" style="width:100%; height:100%"></div>`;
+  return { html, card: { x: left + pl.card.x0 * k, y: top + pl.card.y0 * k, w: (pl.card.x1 - pl.card.x0) * k, h: (pl.card.y1 - pl.card.y0) * k } };
+};
+
 export const POST = 'fun-teamwork'; // funny fact: coral poster (standing feedback, poster colour by type)
 const KICKER = 'Did you know? · Pairs and teams';
 
@@ -104,11 +114,13 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
         <h1 class="h-title" style="top:${FEED.contentTop}px; width:${CW}px; font-size:76px; line-height:1.04">2 puzzlers. Not 2× faster.</h1>
         <p class="h-dek h-abs" style="top:${FEED.contentTop + 172}px; width:${CW - 20}px; font-size:31px">${h(dek)}</p></div>`;
     const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
-    const e = s.ex, z = fit(e.ar, 520, 380), bx = X0 + 10, by = seam + seamReach().down + 50;
-    const body = `<img src="${e.img}" alt="" style="position:absolute; left:${f1(bx)}px; top:${f1(by)}px; width:${f1(z.w)}px; height:${f1(z.h)}px; object-fit:cover; transform:rotate(-2deg); box-shadow:0 14px 28px rgba(10,14,22,.55); border-radius:4px">`
-      + tag(X1 - 340, by + 10, 'Median alone', fmtDuration(e.soloMin), 3)
-      + tag(X1 - 340, by + 200, 'Median as a pair', fmtDuration(e.pairMin), -2)
-      + `<p class="h-abs" style="top:${f1(by + z.h + 30)}px; width:${CW}px; font-size:30px; line-height:1.25; color:var(--g-soft)">${h(e.puzzle)} · ${h(e.brand)} · 500 pieces</p>`;
+    const e = s.ex, pt = seam + seamReach().down - 10, pw = W - 40;
+    const ph = FEED.footRule - 16 - pt, pw2 = Math.min(pw, ph * PAIR_PLATE.w / PAIR_PLATE.h);
+    const pl = plate(PAIR_PLATE, (W - pw2) / 2, pt, pw2), c = pl.card;
+    const z = fit(e.ar, c.w * 0.86, c.h * 0.86), bx = c.x + (c.w - z.w) / 2, by = c.y + (c.h - z.h) / 2;
+    const body = pl.html + `<img src="${e.img}" alt="" style="position:absolute; left:${f1(bx)}px; top:${f1(by)}px; width:${f1(z.w)}px; height:${f1(z.h)}px; object-fit:cover; transform:rotate(-2deg); box-shadow:0 12px 24px rgba(10,14,22,.5); border-radius:4px">`
+      + tag(X0, c.y + c.h - 40, 'Median alone', fmtDuration(e.soloMin), -3)
+      + tag(X1 - 300, c.y + c.h - 40, 'Median as a pair', fmtDuration(e.pairMin), 2);
     return frame({ ground: baseG.key, kicker: KICKER, idx: [x.slide, x.of], device: v.device, body, src: `Box art: ${e.brand} · ${fmtInt(e.puzzlers)} solo puzzlers, ${fmtInt(e.lineups)} pairs · data ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
@@ -208,14 +220,18 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
 
   const close = () => {
     const x = ctx('close');
-    const jig = generateJigsaw({ cols: 2, rows: 1, width: 560, height: 280, x: (W - 560) / 2, y: 640, seed: 7, tabSize: 0.26 });
-    const art = jig.pieces.map((p, i) => `<path d="${p.d}" fill="${i === 0 ? 'var(--c-hot)' : 'var(--c-base)'}" stroke="var(--g-bg)" stroke-width="4" stroke-linejoin="round"/>`).join('');
+    const fh = 1060 - 490, fw = fh * FOUR_PLATE.w / FOUR_PLATE.h;
+    const pl = plate(FOUR_PLATE, (W - fw) / 2, 490, fw), c = pl.card;
+    const side = Math.min(c.w, c.h) * 0.8;
+    const jig = generateJigsaw({ cols: 2, rows: 2, width: side, height: side, x: c.x + (c.w - side) / 2, y: c.y + (c.h - side) / 2, seed: 7, tabSize: 0.26 });
+    const fills = ['#ec726f', '#69b3fe', '#ffb0ab', '#4e54c8'];
+    const art = jig.pieces.map((p, i) => `<path d="${p.d}" fill="${fills[i % 4]}" stroke="#f4f1ea" stroke-width="3" stroke-linejoin="round"/>`).join('');
     return slide(x, 'data', {
       kicker: KICKER, src: s.src, title: 'Solo or together?',
       body: P(330, 44, 'And be honest: <span style="color:var(--c-hot)">who does the edges?</span>', '; font-weight:700')
         + P(430, 32, `Tell us in the comments. Solo, pair or the full table of four.`, '; color:var(--g-soft)')
-        + svg(art)
-        + P(1000, 40, 'Send this to the person who “helps” with your puzzles.', '; font-weight:700'),
+        + pl.html + svg(art)
+        + P(1076, 36, 'Send this to the person who “helps” with your puzzles.', '; font-weight:700'),
     }).html;
   };
 
@@ -262,7 +278,7 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
 export function teamAlt(s: TeamSpec): string[] {
   const pair = s.r500[1], trio = s.r500[2], four = s.r500[3], e = s.ex;
   return [
-    `Cover: 2 puzzlers. Not 2× faster. We compared ${fmtInt(pair.n)} pairs with solo puzzlers on the same puzzles. The ${e.brand} ${e.puzzle} box (500 pieces) with two coral tags: median alone ${fmtDuration(e.soloMin)}, median as a pair ${fmtDuration(e.pairMin)}. Half of ${fmtDuration(e.soloMin)} would be ${fmtDuration(e.soloMin / 2)}.`,
+    `Cover: 2 puzzlers. Not 2× faster. We compared ${fmtInt(pair.n)} pairs with solo puzzlers on the same puzzles. A paper-cut table seen from above: a coral arm and a blue arm reach for the ${e.brand} ${e.puzzle} box (500 pieces) lying between them, next to a coffee mug; two coral tags: median alone ${fmtDuration(e.soloMin)}, median as a pair ${fmtDuration(e.pairMin)}. Half of ${fmtDuration(e.soloMin)} would be ${fmtDuration(e.soloMin / 2)}.`,
     `Half would be ${min(s.base500 / 2)}. A pair takes ${min(pair.minutes)}. Bars of median times on a 500-piece puzzle: alone ${min(s.base500)}, a perfect pair (dashed) ${min(s.base500 / 2)}, a real pair ${min(pair.minutes)}. Two puzzlers are ${x1(pair.speedup)} faster, not 2×. The other minutes: "Have you seen a piece with a bit of sky on it?"`,
     `Is it just speedy people pairing up? The same ${fmtInt(s.same.puzzlers)} puzzlers, first tries on 500 pieces: their own median alone ${fmtDuration(s.same.soloMin)}, as a pair ${fmtDuration(s.same.pairMin)}. A 10 by 10 grid of pieces with one in coral: 1 in ${s.same.oneIn} is slower with a partner than alone (${s.same.pctSlower}%). We won't name the partner.`,
     `${Math.round(pair.handMinutes)} puzzler-minutes for a ${Math.round(s.base500)}-minute puzzle. Bars: alone ${min(s.base500)}; a pair ${min(pair.minutes)} plus ${min(pair.minutes)}. Together you spend ${Math.round(100 * (pair.handMinutes / s.base500 - 1))}% more puzzling time per puzzle. Still worth it: now there's someone to blame for the missing piece.`,
@@ -270,7 +286,7 @@ export function teamAlt(s: TeamSpec): string[] {
     `Typical vs the fastest ever, 500 pieces, median and the fastest time logged on MySpeedPuzzling, each record next to the box it was set on: ${s.r500.map((r, i) => `${who(r.size).toLowerCase()} median ${min(r.minutes)}, record ${fmtDuration(s.rec500[i].s / 60)} on ${s.rec500[i].puzzle} (${s.rec500[i].brand})${s.rec500[i].unboxed ? ', without the box picture' : ''}`).join('; ')}.`,
     `Even the fastest can't cheat the maths. How much faster than alone on 500 pieces, typical vs records: ${[1, 2, 3].map(i => `${who(i + 1).toLowerCase()} ${x1(s.r500[i].speedup)} vs ${x1(s.rec500[0].s / s.rec500[i].s)}`).join('; ')}. The record pair is ${x1(s.rec500[0].s / s.rec500[1].s)} faster than the record solo; a typical pair ${x1(s.r500[1].speedup)}. World class or weekend puzzler: two heads still bump.`,
     `1000 pieces: finally room at the table. How much faster than alone, 500 vs 1000 pieces: pair ${x1(pair.speedup)} vs ${x1(s.r1000[1].speedup)}, 3 puzzlers ${x1(trio.speedup)} vs ${x1(s.r1000[2].speedup)}, 4 puzzlers ${x1(four.speedup)} vs ${x1(s.r1000[3].speedup)}. A median 1000 alone takes ${hm(s.base1000)}, with 4 puzzlers ${hm(s.r1000[3].minutes)}. Records on a 1000: ${s.rec1000.map(r => `${who(r.size).toLowerCase()} ${fmtDuration(r.s / 60)}`).join(', ')}.`,
-    `Solo or together? And be honest: who does the edges? Two interlocking puzzle pieces, one coral, one blue. Send this to the person who "helps" with your puzzles.`,
+    `Solo or together? And be honest: who does the edges? Tell us in the comments. A paper-cut table seen from above with four hands, one from each side, reaching for four interlocking puzzle pieces in coral, blue, light coral and indigo, two coffee mugs on the table. Send this to the person who "helps" with your puzzles.`,
   ];
 }
 

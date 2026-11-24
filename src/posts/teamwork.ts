@@ -8,6 +8,7 @@
 //   5 ladder    1–4 puzzlers on a 500; the 4th puzzler costs nothing extra per hand (a table has four sides);
 //   6 thousand  on a 1000, every extra puzzler pays off more ("finally room at the table");
 //   7 close     solo or together, who does the edges? + the specific send line.
+import { existsSync, readFileSync } from 'node:fs';
 import { fetchBoxes } from '../data/boxes.ts';
 import { query, type QueryResult } from '../data/db.ts';
 import {
@@ -18,6 +19,10 @@ import { escapeHtml as h, fmtDuration, fmtInt } from '../design/page.ts';
 import { generateJigsaw } from '../pieces/jigsaw.ts';
 
 /** Paper-cut tables (lab TW1, Z-Image Turbo, 1024 × 768): `card` = the empty white card in plate pixels. */
+// Owner's aside under "We won't name the partner." It names people, so it lives in gitignored content/local (public repo).
+const LOCAL = 'content/local/teamwork.json';
+const sameAside = (): string => existsSync(LOCAL) ? (JSON.parse(readFileSync(LOCAL, 'utf8')).sameAside ?? '') : '';
+
 export const PAIR_PLATE = { src: 'content/labs/TW1/stills/t2-pair-301.png', w: 1024, h: 768, card: { x0: 272, x1: 796, y0: 262, y1: 616 } };
 export const FOUR_PLATE = { src: 'content/labs/TW1/stills/t4-four-303.png', w: 1024, h: 768, card: { x0: 330, x1: 690, y0: 285, y1: 575 } };
 const plate = (pl: typeof PAIR_PLATE, left: number, top: number, w: number) => {
@@ -145,6 +150,7 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
   };
 
   const same = () => {
+    const aside = sameAside();
     const x = ctx('same'), n = 10, size = 440, top = 560;
     const jig = generateJigsaw({ cols: n, rows: n, width: size, height: size, x: X0, y: top, seed: 31, tabSize: 0.24 });
     const hot = Math.max(1, Math.round(s.same.pctSlower));
@@ -157,6 +163,7 @@ export function teamSlides(v: Variant, s: TeamSpec): string[] {
         + `<p class="h-abs" style="left:${RX}px; top:${top}px; width:${RW}px; font-size:110px; font-weight:800; line-height:1; color:var(--c-hot)">1 in ${s.same.oneIn}</p>
            <p class="h-abs" style="left:${RX}px; top:${top + 128}px; width:${RW}px; font-size:34px; line-height:1.25; color:var(--g-ink)">is slower with a partner than alone.</p>
            <p class="h-abs" style="left:${RX}px; top:${top + 250}px; width:${RW}px; font-size:34px; font-weight:700; line-height:1.25; color:var(--g-ink)">We won't name the partner.</p>`
+        + (aside ? `<p class="h-abs" style="left:${RX}px; top:${top + 350}px; width:${RW}px; font-size:30px; font-style:italic; line-height:1.25; color:var(--g-soft)">${h(aside)}</p>` : '')
         + small(1060, `Puzzlers with at least 5 solo and 5 pair first tries on 500 pieces (the one who logged the pair). 1 piece = 1% of them; ${String(s.same.pctSlower).replace('.', '.')}% are slower together.`),
     }).html;
   };
@@ -280,7 +287,7 @@ export function teamAlt(s: TeamSpec): string[] {
   return [
     `Cover: 2 puzzlers. Not 2× faster. We compared ${fmtInt(pair.n)} pairs with solo puzzlers on the same puzzles. A paper-cut table seen from above: a coral arm and a blue arm reach for the ${e.brand} ${e.puzzle} box (500 pieces) lying between them, next to a coffee mug; two coral tags: median alone ${fmtDuration(e.soloMin)}, median as a pair ${fmtDuration(e.pairMin)}. Half of ${fmtDuration(e.soloMin)} would be ${fmtDuration(e.soloMin / 2)}.`,
     `Half would be ${min(s.base500 / 2)}. A pair takes ${min(pair.minutes)}. Bars of median times on a 500-piece puzzle: alone ${min(s.base500)}, a perfect pair (dashed) ${min(s.base500 / 2)}, a real pair ${min(pair.minutes)}. Two puzzlers are ${x1(pair.speedup)} faster, not 2×. The other minutes: "Have you seen a piece with a bit of sky on it?"`,
-    `Is it just speedy people pairing up? The same ${fmtInt(s.same.puzzlers)} puzzlers, first tries on 500 pieces: their own median alone ${fmtDuration(s.same.soloMin)}, as a pair ${fmtDuration(s.same.pairMin)}. A 10 by 10 grid of pieces with one in coral: 1 in ${s.same.oneIn} is slower with a partner than alone (${s.same.pctSlower}%). We won't name the partner.`,
+    `Is it just speedy people pairing up? The same ${fmtInt(s.same.puzzlers)} puzzlers, first tries on 500 pieces: their own median alone ${fmtDuration(s.same.soloMin)}, as a pair ${fmtDuration(s.same.pairMin)}. A 10 by 10 grid of pieces with one in coral: 1 in ${s.same.oneIn} is slower with a partner than alone (${s.same.pctSlower}%). We won't name the partner. ${sameAside()}`.trim(),
     `${Math.round(pair.handMinutes)} puzzler-minutes for a ${Math.round(s.base500)}-minute puzzle. Bars: alone ${min(s.base500)}; a pair ${min(pair.minutes)} plus ${min(pair.minutes)}. Together you spend ${Math.round(100 * (pair.handMinutes / s.base500 - 1))}% more puzzling time per puzzle. Still worth it: now there's someone to blame for the missing piece.`,
     `Every extra puzzler helps, none doubles it. Rows of coral pieces, one per puzzler, on a 500: alone ${min(s.base500)}; pair ${min(pair.minutes)} (${x1(pair.speedup)} faster); 3 puzzlers ${min(trio.minutes)} (${x1(trio.speedup)}); 4 puzzlers ${min(four.minutes)} (${x1(four.speedup)}). 3 puzzlers spend ${Math.round(trio.handMinutes)} puzzler-minutes, 4 spend ${Math.round(four.handMinutes)}: the 4th one is basically free. A table has four sides. Coincidence?`,
     `Typical vs the fastest ever, 500 pieces, median and the fastest time logged on MySpeedPuzzling, each record next to the box it was set on: ${s.r500.map((r, i) => `${who(r.size).toLowerCase()} median ${min(r.minutes)}, record ${fmtDuration(s.rec500[i].s / 60)} on ${s.rec500[i].puzzle} (${s.rec500[i].brand})${s.rec500[i].unboxed ? ', without the box picture' : ''}`).join('; ')}.`,

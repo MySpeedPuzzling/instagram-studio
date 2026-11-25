@@ -425,3 +425,8 @@ Design `docs/ideas/advent-of-puzzle.md`, evidence `research_notes/…/giveaways_
 - [x] **Automatic checks ran (both reports in `content/reports/`; tell the owner at the next session):** `check-shelf24` Fri 13 Nov 11:41 (Story before it expires, Reel +24 h, carousel) → `content/reports/pile-of-shame-check-24h.md`; `check-shelf48` Sat 14 Nov 12:33 (Reel +48 h, carousel, pin verdict) → `content/reports/pile-of-shame-check-48h.md`. Read both at the next session and tell the owner.
 - [x] Regular evaluation (owner 12 Nov): twice-daily pull, weekly review (Mon 07:20), monthly review (1st 07:40) and the Insights page in the review app are installed. First weekly review Mon 16 Nov, first monthly Tue 1 Dec: read them with the owner.
 - [ ] Insights page follow-ups: tidy the tags on old drafts (series/mechanic spelt consistently) so the group tables are cleaner; a small growth chart per post once a few weeks of twice-daily snapshots exist.
+
+## 2026-11-25: "Puzzle o'clock" Reel (demo, owner: "some random Reel for the audience")
+- [ ] Draft `2026-11-25-reel-owls` in review (23 s; 24-hour dial of stopwatch starts from `bs-stopwatch-hours`, peak 20:00, 12 starts 02–05; closing card paper-cut owl, lab OW1 Z-Image Turbo seed 402, run on battery with the owner's ComfyUI OK). `node tools/motion.ts owls <id> [--fresh]`.
+- [ ] Music: no bed yet. Brief: lo-fi night jazz / soft clock-tick groove, quiet start under the sweep, the drop on the peak-hour flash (`key` cue ~4.45 s), sleepy owl outro. ACE-Step run only after the owner's go; then `tools/sound.ts`.
+- [ ] Data is from 25 Nov 16:25 UTC: re-run with `--fresh` if it goes out after 26 Nov ~16:00.

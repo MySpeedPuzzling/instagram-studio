@@ -66,6 +66,14 @@ Updated 2026-10-17.
 - [x] Weekly ep. 4 published 9 Nov ~20:25 (https://www.instagram.com/p/DfiE1_1ERhA/), owner picked the boxes cover (B).
 - [x] Boxes cover is the weekly default (`weekly-rc1`, 9 Nov).
 - [x] **Teamwork carousel PUBLISHED Tue 24 Nov ~20:52 Prague** (https://www.instagram.com/p/DgIwDakjYa-/, `2026-11-24-teamwork`, "2 puzzlers. Not 2x faster.", funny-facts, Fable-advised, AI paper-cut cover + close from lab TW1). Checks: `check-teamwork-24` Wed 25 Nov 20:20, `check-teamwork-48` Thu 26 Nov 20:45 (pin verdict).
+  - [x] +24 h check done Wed 25 Nov 20:20 (`content/reports/teamwork-check-24h.md`): reach 1001 at +23.3 h (0.94× the
+    carousel median 1066; pile of shame ~1160 at the same age), **11 sends = 1.10 %** (median 0.66 %: the send line
+    worked), 3 comments (2 puzzlers: the question didn't start a thread), 89 likes (8.9 %), 2 saves, 1 follow.
+    Non-follower share not returned. 1 comment unanswered ("slower in pair…"), reply proposed (say 1 in 80
+    **puzzlers**, not pairs).
+  - [ ] Owner: reply to the "slower in pair" comment (text in `content/reports/teamwork-check-24h.md` §2).
+  - [ ] The 25 Nov 08:10 insights pull failed (`ENOTFOUND graph.instagram.com`, no network right after wake): make
+    `tools/scheduled/pull.sh` retry once or twice a minute apart, so post checks keep their overnight snapshot.
   - [ ] Cobble Hill and PuzzleTwist (record boxes on slide 6) went out untagged; ask the owner for handles for next time.
   - [ ] The owner's slide-3 aside lives in gitignored `content/local/teamwork.json` (names stay out of the repo); reuse this pattern for owner jokes that name people.
 - [x] Weekly ep. 6 (week 47) PUBLISHED Mon 23 Nov 19:42 Prague (https://www.instagram.com/p/DgGDMVNiN6-/, `2026-11-23-weekly-rc1`). Checks: `check-weekly6-24` Tue 24 Nov 18:45 (also the Story), `check-weekly6-48` Wed 25 Nov 19:45 (pin verdict).

@@ -2,6 +2,18 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Teamwork carousel at +23 h (2026-11-25; report `content/reports/teamwork-check-24h.md`)
+- **A funny, true data fact reaches near the median within a day.** Reach 1001 at +23.3 h = 0.94× the lifetime carousel
+  median (1066); the pile of shame had ~1160 at the same age, the recap and import carousels 667–763. Both funny-facts
+  carousels are the best pipeline carousels at +24 h (n = 2: a hunch).
+- **Specific send lines keep working:** "Send this to the person who 'helps' with your puzzles" → 11 sends = 1.10 % of
+  reach (median 0.66 %, pile of shame ~0.8 % at the same age). Specific lines so far 18 / 47 / 11 sends, general ones
+  0 / 0 (3 against 2).
+- **The question didn't start a thread:** "Solo or together? Who does the edges?" (last slide + caption) → 2 puzzler
+  comments, vs ~40 for the pile of shame's single "what's on your shelf?" at the same age. Guesses: two questions in
+  one, an answer that is less fun to write than a pile size, and the 20:53 slot. n = 1.
+- **Sends and reach high, follows low (1):** one post, one day; not yet a profile signal.
+
 ## Weekly Numbers ep. 6 at +48 h (2026-11-25; report `content/reports/weekly6-check-48h.md`)
 - **Reach ceiling: 6 of 6 episodes below the carousel median.** Ep. 6: 864 at +48.0 h (0.81× the 2026 median 1066),
   2 follows, 0 saves, 0 comments.

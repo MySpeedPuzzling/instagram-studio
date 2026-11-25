@@ -2,7 +2,13 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Wed 25 Nov ~19:45, unattended +48 h check of Weekly ep. 6,
+`docs/backlog.md` (what to do next). **Newest (Wed 25 Nov ~20:20, unattended +24 h check of the Teamwork carousel,
+`content/reports/teamwork-check-24h.md`):** reach **1001 at +23.3 h (0.94× the carousel median 1066)**, second only
+to the pile of shame at the same age (~1160); **11 sends = 1.10 % of reach (median 0.66 %): the send-a-friend line
+worked**; the question didn't (3 comments, 2 from puzzlers). 89 likes (8.9 %), 2 saves, 1 follow. Non-follower share
+not returned; no overnight snapshot (the 08:10 pull failed on a network error after wake). 1 comment unanswered
+("slower in pair…"), reply proposed. Pin verdict at the +48 h check, Thu 26 Nov 20:45; it's a real candidate.
+**Before that (Wed 25 Nov ~19:45, unattended +48 h check of Weekly ep. 6,
 `content/reports/weekly6-check-48h.md`):** reach **864 at +48.0 h (0.81× the carousel median 1066)**, so **6 of 6
 episodes are below it**. It overtook ep. 5 at the same age (840; +164 on day 2), but got half its sends: **5 (0.58 %)
 vs 10 (1.19 %)**, with 0 comments and 2 follows. Hunch (n = 1): the evening slot catches up on reach, not on sends.

@@ -2,7 +2,13 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Tue 24 Nov ~18:45, unattended +24 h check of Weekly ep. 6,
+`docs/backlog.md` (what to do next). **Newest (Wed 25 Nov ~19:45, unattended +48 h check of Weekly ep. 6,
+`content/reports/weekly6-check-48h.md`):** reach **864 at +48.0 h (0.81× the carousel median 1066)**, so **6 of 6
+episodes are below it**. It overtook ep. 5 at the same age (840; +164 on day 2), but got half its sends: **5 (0.58 %)
+vs 10 (1.19 %)**, with 0 comments and 2 follows. Hunch (n = 1): the evening slot catches up on reach, not on sends.
+**Pins kept** (dated recap, below the median). Still no week-47 Story, so the own-music test moves to week 48.
+1 new Teamwork comment is unanswered (reply proposed). Followers 2701. No more checks for ep. 6.
+**Before that (Tue 24 Nov ~18:45, unattended +24 h check of Weekly ep. 6,
 `content/reports/weekly6-check-24h.md`):** reach **700 at +23.0 h (0.64× the carousel median 1096)**, against 763 for
 ep. 5 at the same age; **4 sends** (0.57 %, all overnight; ep. 5 had 9), 0 comments, 2 follows, 47 likes (6.7 %).
 This is the first same-age comparison. Posting at 19:42 instead of 15:11 looks a bit worse on early sends and

@@ -2,6 +2,16 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 6 at +48 h (2026-11-25; report `content/reports/weekly6-check-48h.md`)
+- **Reach ceiling: 6 of 6 episodes below the carousel median.** Ep. 6: 864 at +48.0 h (0.81× the 2026 median 1066),
+  2 follows, 0 saves, 0 comments.
+- **On reach, the evening slot catches up on day 2; sends don't.** Ep. 6 (19:42) was 8 % behind ep. 5 (15:11) at
+  +23 h, but 3 % ahead at +48 h (864 vs 840; +164 on day 2 vs +77). Sends: 5 (0.58 %) vs 10 (1.19 %); likes 5.6 % vs
+  8.2 % of reach; comments 0 vs 2. Ep. 6's send rate is back at eps. 2–4's 0.48–0.66 %, so ep. 5's 1.19 % looks
+  like that week's exception, not a new level. n = 1 each with different content: a hunch. The time doesn't move
+  reach; it may move early sends and comments.
+- **No week-47 Story was posted** (0 live Stories at every pull for 48 h).
+
 ## Weekly Numbers ep. 6 at +23 h (2026-11-24; report `content/reports/weekly6-check-24h.md`)
 - **First same-age comparison in the series: the evening slot did a bit worse on early numbers.** Ep. 6 (19:42) at
   +23.0 h: reach 700 (0.64× the carousel median 1096), 4 sends (0.57 %), 0 comments, 2 follows, 47 likes (6.7 %).

@@ -71,6 +71,10 @@ Updated 2026-10-17.
     worked), 3 comments (2 puzzlers: the question didn't start a thread), 89 likes (8.9 %), 2 saves, 1 follow.
     Non-follower share not returned. 1 comment unanswered ("slower in pair…"), reply proposed (say 1 in 80
     **puzzlers**, not pairs).
+  - [x] +48 h check done Thu 26 Nov 20:45 (`content/reports/teamwork-check-48h.md`): reach 1096 at +47.9 h (1.00× the
+    carousel median 1096; pile of shame ~1500 at the same age; +95 on day 2), 11 sends = 1.00 % (all on day 1), 3
+    comments, 97 likes (8.9 %), 3 saves, 2 follows. AI paper-cut cover: neutral (n = 1). **Pins kept** (2 follows vs
+    ~32 on the weakest pin). No more checks; final read at +7 d in the weekly review.
   - [ ] Owner: reply to the "slower in pair" comment (text in `content/reports/teamwork-check-24h.md` §2).
   - [ ] The 25 Nov 08:10 insights pull failed (`ENOTFOUND graph.instagram.com`, no network right after wake): make
     `tools/scheduled/pull.sh` retry once or twice a minute apart, so post checks keep their overnight snapshot.

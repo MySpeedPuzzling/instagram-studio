@@ -2,7 +2,13 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Wed 25 Nov ~20:20, unattended +24 h check of the Teamwork carousel,
+`docs/backlog.md` (what to do next). **Newest (Thu 26 Nov ~20:45, unattended +48 h check of the Teamwork carousel,
+`content/reports/teamwork-check-48h.md`):** reach **1096 at +47.9 h = 1.00× the carousel median (1096)**, +95 on
+day 2; pile of shame had ~1500 at the same age, every other pipeline carousel 756–864. **11 sends = 1.00 % of reach
+(median 0.64 %), all on day 1.** 3 comments (the question didn't land), 97 likes (8.9 %), 3 saves, 2 follows.
+First AI paper-cut carousel cover: **neutral** as far as n = 1 shows. **Pins kept** (2 follows vs ~32 on the
+weakest pin). The "slower in pair" comment is still unanswered (reply proposed). No more checks for this post.
+**Before that (Wed 25 Nov ~20:20, unattended +24 h check of the Teamwork carousel,
 `content/reports/teamwork-check-24h.md`):** reach **1001 at +23.3 h (0.94× the carousel median 1066)**, second only
 to the pile of shame at the same age (~1160); **11 sends = 1.10 % of reach (median 0.66 %): the send-a-friend line
 worked**; the question didn't (3 comments, 2 from puzzlers). 89 likes (8.9 %), 2 saves, 1 follow. Non-follower share

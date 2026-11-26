@@ -2,6 +2,17 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Teamwork carousel at +48 h (2026-11-26; report `content/reports/teamwork-check-48h.md`)
+- **Funny-facts carousels are the best pipeline carousels at +48 h (n = 2: a hunch).** Teamwork 1096 reach (1.00×
+  the carousel median 1096), pile of shame ~1500; Weekly eps. and the import launch 756–864 at the same age.
+- **Sends come on day 1 and stop.** 11 sends (1.00 % of reach, median 0.64 %) all within 23 h; 0 on day 2 while reach
+  grew +95. Same shape as the import launch: a send burst from early viewers doesn't keep a post travelling.
+- **A two-part question on the last slide gets no thread:** 3 comments (0.27 % of reach) vs ~60 for the pile of
+  shame's single "what's yours?" question. n = 2; next time ask one question everyone has a number for.
+- **First AI paper-cut carousel cover: neutral.** Median reach, 8.9 % likes/reach (same as the other carousels), no
+  comment on the art. It didn't visibly hurt or help; topic and cover can't be separated at n = 1.
+- **Not pin-worthy despite being evergreen:** 2 follows from 11 profile visits vs ~32 follows on the weakest pin.
+
 ## Teamwork carousel at +23 h (2026-11-25; report `content/reports/teamwork-check-24h.md`)
 - **A funny, true data fact reaches near the median within a day.** Reach 1001 at +23.3 h = 0.94× the lifetime carousel
   median (1066); the pile of shame had ~1160 at the same age, the recap and import carousels 667–763. Both funny-facts

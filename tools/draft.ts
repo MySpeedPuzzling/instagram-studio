@@ -11,6 +11,7 @@
 //   node tools/draft.ts tier-list                 # Subject tier list + HELL tier (Krypt), weekend data carousel
 //   node tools/draft.ts pile-of-shame             # Funny fact: unsolved puzzles in collections, pile ladder, museum exhibits (SH1 A)
 //   node tools/draft.ts teamwork                  # Funny fact: 2 puzzlers are not 2x faster (pairs and teams vs solo)
+//   node tools/draft.ts piece-clubs               # Funny fact: Piece Cruncher clubs (10k / 100k / 500k / 1M / 2M pieces placed)
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -32,6 +33,7 @@ import { fasterAlt, fasterSlides, fasterStories, type Contender, type FasterSpec
 import { buildTierSpec, tierAlt, tierCaption, tierSlides } from '../src/posts/tier-list.ts';
 import { buildShelfSpec, shelfAlt, shelfCaption, shelfSlides } from '../src/posts/pile-of-shame.ts';
 import { buildTeamSpec, teamAlt, teamCaption, teamSlides } from '../src/posts/teamwork.ts';
+import { buildClubSpec, clubAlt, clubCaption, clubSlides } from '../src/posts/piece-clubs.ts';
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
@@ -181,6 +183,19 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       userTags: { 0: [{ username: 'ravensburgerglobal', x: 0.3, y: 0.62 }] },
       facts, slides, alt: teamAlt(spec), caption: teamCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzle', 'puzzle'], properNouns: [spec.ex.puzzle],
+    };
+  },
+  // Funny fact (brainstorm C4, 2026-11-29): Piece Cruncher clubs. Code-only art, no box images, no tags.
+  'piece-clubs': async () => {
+    const { spec, facts } = buildClubSpec({ fresh: !process.argv.includes('--cached') });
+    activateVariant(HOUSE);
+    const slides = clubSlides(HOUSE, spec);
+    activateVariant(undefined);
+    return {
+      id: `${new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })}-piece-clubs`, title: 'Piece Cruncher clubs (funny fact)', pillar: 'did-you-know', format: 'carousel',
+      tags: { series: 'funny-facts', slot: 'weekend-did-you-know', mechanic: 'identity+one-number-question+send-a-friend', template: 'piece-clubs', style: 'H4' },
+      facts, slides, alt: clubAlt(spec), caption: clubCaption(spec), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzle', 'puzzle pieces'], properNouns: ['Piece Cruncher'],
     };
   },
   'pile-of-shame': async () => {

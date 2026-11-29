@@ -6,10 +6,13 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **Piece Cruncher clubs carousel `2026-11-29-piece-clubs`** (funny fact, brainstorm C4; query `piece-clubs`):
-      the owner reviews and publishes Sun 29 Nov (data valid until Mon 00:38 Prague; otherwise re-run
-      `node tools/draft.ts piece-clubs`). Then schedule `check-pieces24` / `check-pieces48` and suggest pins.
-      Test: a single question everyone has a number for ("Which club are you in?") vs Teamwork's two-part question.
+- [x] **Piece Cruncher clubs carousel PUBLISHED Sun 29 Nov ~01:52 Prague** (https://www.instagram.com/p/DgTlVlvjFYT/).
+      Checks: `check-pieces-24` Mon 30 Nov 02:00, `check-pieces-48` Tue 1 Dec 02:00 (pin verdict). Test: a single
+      question everyone has a number for vs Teamwork's two-part question; night slot noted.
+- [ ] Owner: slashed zeros in the house font (all three visual reviewers read them as Ø / code). Keep or drop
+      `slashed-zero` in `HOUSE_CSS`?
+- [ ] Ideas from the PC1 review kept for later: 45-of-100 piece grid; paper-cut road with a marathon banner; 15 real
+      boxes + 5 empty "this weekend?" slots.
 - [x] **Import launch carousel PUBLISHED Sun 15 Nov 19:50 Prague** (https://www.instagram.com/p/DfxduLajYkP/, draft
       `2026-11-15-import-launch`, 7 slides, "Import? Break it. (Gently.)", 31 542 backfilled results queried fresh 19:48).
       Checks scheduled: `check-import24` Mon 16 Nov 20:00, `check-import48` Tue 17 Nov 20:00 (pin verdict) →

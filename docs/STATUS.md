@@ -2,12 +2,15 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Sun 29 Nov ~01:00): draft `2026-11-29-piece-clubs` in review** ("One of you has placed 2 405 619
-pieces.", 6 slides, funny facts, code-only art, no tags). Piece Cruncher clubs (10k / 100k / 500k / 1M / 2M pieces:
-3974 / 996 / 67 / 3 / 1), the same rule as the app's badge (recount = badge table). Owner reviews and publishes it on
-Sunday; data queried 00:38 Prague, so it's valid until Mon 00:38. After publishing, schedule the +24 h and +48 h checks.
-Cats vs dogs is still on hold (decisions 17 Oct). The Owls Reel `2026-11-25-reel-owls` waits for music (owner's go).
-**Newest (Thu 26 Nov ~20:45, unattended +48 h check of the Teamwork carousel,
+`docs/backlog.md` (what to do next). **Newest (Sun 29 Nov ~01:52): Piece Cruncher clubs carousel PUBLISHED** (https://www.instagram.com/p/DgTlVlvjFYT/,
+draft `2026-11-29-piece-clubs`, 6 slides, funny facts; owner said "publish now" at night, so the slot is ~01:52, not the
+15:00 proposed). New: paper-cut summit cover and base camp (lab PC1, Z-Image Turbo; owner picked H6 and marker wording
+L5 "2M+ · 1 puzzler") and the **first three-model visual review** (Haiku, Sonnet, Opus rated every slide; fixes
+applied; now a standing rule). Checks: `check-pieces-24` Mon 30 Nov 02:00, `check-pieces-48` Tue 1 Dec 02:00 (pin
+verdict) → `content/reports/pieces-check-*.md`. Test: one question everyone has a number for. Pins kept. Open:
+slashed zeros flagged by all three reviewers (house font, owner to decide). Cats vs dogs still on hold; the Owls Reel
+waits for music.
+**Before that (Thu 26 Nov ~20:45, unattended +48 h check of the Teamwork carousel,
 `content/reports/teamwork-check-48h.md`):** reach **1096 at +47.9 h = 1.00× the carousel median (1096)**, +95 on
 day 2; pile of shame had ~1500 at the same age, every other pipeline carousel 756–864. **11 sends = 1.00 % of reach
 (median 0.64 %), all on day 1.** 3 comments (the question didn't land), 97 likes (8.9 %), 3 saves, 2 follows.

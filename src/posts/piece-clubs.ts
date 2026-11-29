@@ -284,14 +284,14 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
   };
 
   const ask = () => {
-    const x = ctx('ask'), pl = CAMP_PLATE, top = 470, hh = 520, ww = hh * pl.w / pl.h;
+    const x = ctx('ask'), pl = CAMP_PLATE, top = 420, hh = 500, ww = hh * pl.w / pl.h;
     const mask = 'radial-gradient(ellipse 62% 66% at 50% 56%, #000 62%, transparent 100%)';
     const art = `<div style="position:absolute; left:${f1((W - ww) / 2)}px; top:${top}px; width:${f1(ww)}px; height:${hh}px; -webkit-mask-image:${mask}; mask-image:${mask}"><img src="/${pl.src}" alt="" style="width:100%; height:100%"></div>`;
     return slide(x, 'data', {
       kicker: KICKER, src: s.src, title: 'Which club are you in?',
       body: P(300, 40, 'Tell us your piece count in the comments. <span style="color:var(--c-hot)">Guess first, then check.</span>', '; font-weight:700')
         + art
-        + P(top + hh - 10, 30, 'Members see their progress in Your profile → My achievements → Piece Cruncher.', '; color:var(--g-soft)')
+        + P(top + hh + 34, 30, 'Members see their progress in Your profile → My achievements → Piece Cruncher.', '; color:var(--g-soft)')
         + P(1080, 36, 'Send this to the friend who always says “just one more puzzle”.', '; font-weight:700'),
     }).html;
   };

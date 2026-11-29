@@ -67,33 +67,106 @@ function pieceBar(x: number, y: number, w: number, hgt: number, n: number, hot: 
   return jig.pieces.map(p => pieceFill(p, p.col < hot ? 'var(--c-hot)' : 'var(--c-base)')).join('');
 }
 
+
+// ---------------------------------------------------------------- cover art (lab PC1)
+const BAND = ['var(--c-base)', '#4e54c8', '#69b3fe', '#ffb0ab', 'var(--c-hot)']; // 10k → 2M: dusk to coral summit
+/** A navy pill with a club's count and level, for text sitting on the art. */
+const pill = (cx: number, cy: number, c: Club, hot = false) =>
+  `<p class="h-abs" data-qa-bg="#222a38" style="left:${f1(cx - 150)}px; top:${f1(cy - 27)}px; width:300px; text-align:center"><span style="display:inline-block; padding:6px 18px 8px; border-radius:999px; background:#222a38; box-shadow:0 6px 14px rgba(10,14,22,.45); font-size:32px; font-weight:800; line-height:1.1; color:${hot ? 'var(--c-hot)' : '#ffffff'}; white-space:nowrap">${fmtInt(c.holders)} <span style="font-weight:600; color:#c7cbe0">· ${c.short}</span></span></p>`;
+/** A small flag on a pole, planted at (x, y). */
+const flag = (x: number, y: number, hgt: number) =>
+  `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x)}" y2="${f1(y - hgt)}" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+   <path d="M${f1(x + 2)} ${f1(y - hgt)} L${f1(x + hgt * 0.62)} ${f1(y - hgt * 0.8)} L${f1(x + 2)} ${f1(y - hgt * 0.6)} Z" fill="#ffb0ab"/>`;
+
+function stairsArt(s: ClubSpec, artTop: number, bottom: number, bg: string) {
+  const n = s.clubs.length, labelH = 52, top = artTop + labelH;
+  const ch = Math.min(CW / (2 * n), (bottom - top - 0.25 * 110) / n), cw = ch, stepW = 2 * cw;
+  const sx = (W - 2 * n * cw) / 2, sy = bottom - n * ch;
+  const jig = generateJigsaw({ cols: 2 * n, rows: n, width: 2 * n * cw, height: n * ch, x: sx, y: sy, seed: 17, tabSize: 0.22 });
+  const club = (col: number) => Math.floor(col / 2);
+  const art = jig.pieces.filter(p => p.row >= n - 1 - club(p.col))
+    .map(p => pieceFill(p, club(p.col) === n - 1 ? 'var(--c-hot)' : club(p.col) % 2 ? '#69b3fe' : '#ffb0ab', bg)).join('');
+  const labels = s.clubs.map((c, i) => {
+    const cx = sx + i * stepW, colTop = bottom - (i + 1) * ch;
+    return at(cx, colTop - 0.25 * ch - labelH, stepW, 44, fmtInt(c.holders), `; text-align:center; font-weight:800; color:${i === n - 1 ? 'var(--c-hot)' : 'var(--g-ink)'}`)
+      + at(cx, bottom + 12, stepW, 30, `${c.short} pieces`, '; text-align:center; font-weight:700; color:var(--g-soft)');
+  }).join('');
+  return { art: svg(art), labels };
+}
+
+/** A pyramid of real interlocking pieces: club k from the top is 2k + 1 pieces wide; a flag on the 2M summit.
+ *  scale = false: pills on the bands; scale = true: the pyramid sits right, an altitude scale with leader lines left. */
+function summitArt(s: ClubSpec, artTop: number, bottom: number, bg: string, scale: boolean) {
+  const n = s.clubs.length, cols = 2 * n - 1, flagH = 90;
+  const cell = Math.min((scale ? CW - 250 : CW) / cols, (bottom - artTop - flagH) / n);
+  const pw = cols * cell, sx = scale ? X1 - pw : (W - pw) / 2, sy = bottom - n * cell, mid = (cols - 1) / 2;
+  const jig = generateJigsaw({ cols, rows: n, width: pw, height: n * cell, x: sx, y: sy, seed: 29, tabSize: 0.22 });
+  const clubOfRow = (row: number) => n - 1 - row; // row 0 (top) = 2M
+  const pieces = jig.pieces.filter(p => Math.abs(p.col - mid) <= p.row)
+    .map(p => pieceFill(p, BAND[clubOfRow(p.row)], bg)).join('');
+  const peakX = sx + (mid + 0.5) * cell;
+  let art = pieces + flag(peakX, sy + 0.12 * cell, flagH);
+  let labels = '';
+  s.clubs.forEach((c, i) => {
+    const row = n - 1 - i, cy = sy + (row + 0.5) * cell, hot = i === n - 1;
+    if (!scale) {
+      labels += i === n - 1
+        ? at(peakX + 70, sy - flagH + 6, 360, 40, `${fmtInt(c.holders)} <span style="font-weight:600; color:var(--g-soft)">· ${c.short}</span>`, '; font-weight:800; color:var(--c-hot)')
+        : pill(peakX, cy, c, hot);
+    } else {
+      const edge = sx + (mid - row) * cell - 0.2 * cell;
+      art += `<line x1="${X0 + 215}" y1="${f1(cy)}" x2="${f1(edge - 12)}" y2="${f1(cy)}" stroke="var(--g-soft)" stroke-width="2" stroke-dasharray="4 8"/>`;
+      labels += at(X0, cy - 22, 230, 36, `${fmtInt(c.holders)} <span style="font-weight:600; color:var(--g-soft)">· ${c.short}</span>`, `; font-weight:800; white-space:nowrap; color:${hot ? 'var(--c-hot)' : 'var(--g-ink)'}`);
+    }
+  });
+  return { art: svg(art), labels };
+}
+
+/** The paper-cut mountain still with code altitude markers: club bands evenly from the foot to the peak. */
+function plateArt(s: ClubSpec, pl: MountainPlate, artTop: number, bottom: number) {
+  // Fit between the seam's knobs and the footer rule; soft edges so the plate's navy melts into the slide's navy.
+  const avail = FEED.footRule - 4 - (artTop - 10), k = Math.min(W / pl.w, avail / pl.h), ww = pl.w * k, hh = pl.h * k;
+  const left = (W - ww) / 2, top = FEED.footRule - 4 - hh;
+  const mask = 'radial-gradient(ellipse 62% 66% at 50% 56%, #000 62%, transparent 100%)';
+  const img = `<div style="position:absolute; left:${f1(left)}px; top:${f1(top)}px; width:${f1(ww)}px; height:${f1(hh)}px; -webkit-mask-image:${mask}; mask-image:${mask}"><img src="/${pl.src}" alt="" style="width:100%; height:100%"></div>`;
+  const peakX = left + pl.peak.x * k; void peakX;
+  const peakY = top + pl.peak.y * k, baseY = top + pl.baseY * k, n = s.clubs.length;
+  let art = '', labels = '';
+  s.clubs.forEach((c, i) => {
+    const y = baseY - ((i + 0.5) / n) * (baseY - peakY);
+    art += `<line x1="${X1 - 250}" y1="${f1(y)}" x2="${X1}" y2="${f1(y)}" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 8"/>`;
+    labels += `<p class="h-abs" data-qa-bg="#222a38" style="left:${X1 - 300}px; top:${f1(y - 50)}px; width:300px; text-align:right"><span style="display:inline-block; padding:4px 14px 6px; border-radius:10px; background:#222a38; font-size:32px; font-weight:800; line-height:1.1; color:${i === n - 1 ? 'var(--c-hot)' : '#ffffff'}">${fmtInt(c.holders)} <span style="font-weight:600; color:#c7cbe0">· ${c.short}</span></span></p>`;
+  });
+  void artTop;
+  return { art: img + svg(art), labels };
+}
+
 // ---------------------------------------------------------------- slides
-export function clubSlides(v: Variant, s: ClubSpec): string[] {
+export type CoverStyle = 'stairs' | 'summit' | 'summit-scale' | 'summit-ai';
+/** A paper-cut mountain still (lab PC1): `peak` = summit point and `base` = the mountain's foot line, in plate pixels. */
+export interface MountainPlate { src: string; w: number; h: number; peak: { x: number; y: number }; baseY: number }
+export interface ClubLook { cover: CoverStyle; plate?: MountainPlate }
+export const DEFAULT_LOOK: ClubLook = { cover: 'summit' };
+
+export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOOK): string[] {
   const order = ['cover', 'clubs', 'marathon', 'typical', 'close', 'ask'] as const;
   const ctx = (k: typeof order[number]): SlideCtx => ({ v, post: POST, slide: order.indexOf(k) + 1, of: order.length });
 
   const cover = () => {
     const x = ctx('cover');
     const topG = GROUNDS[v.ground(slotOf(x, 'cover'))], baseG = GROUNDS[v.posterBase ?? 'navyDeep'];
-    const dek = 'We counted every piece logged on MySpeedPuzzling. Solo, pairs and teams. Meet the Piece Cruncher clubs.';
-    const textBottom = FEED.contentTop + 172 + 2 * 40;
+    const dek = 'Solo, pairs and teams. Meet the Piece Cruncher clubs.';
+    const textBottom = FEED.contentTop + 172 + 40;
     const seam = textBottom + 60 + seamReach().up;
     const head = `<div style="${groundVars(topG)}" data-qa-bg="${topG.bg}">
         <h1 class="h-title" style="top:${FEED.contentTop}px; width:${CW}px; font-size:72px; line-height:1.04">One of you has placed ${fmtInt(s.max)} pieces.</h1>
         <p class="h-dek h-abs" style="top:${FEED.contentTop + 172}px; width:${CW - 20}px; font-size:31px">${h(dek)}</p></div>`;
     const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
-    // Staircase: one column per club, column i is i + 1 pieces tall; the 2M step is coral.
-    const n = s.clubs.length, labelH = 58, top = seam + seamReach().down + 40 + labelH, bottom = FEED.footRule - 70;
-    const ch = Math.min(96, (bottom - top) / n), cw = 150, sx = (W - n * cw) / 2, sy = bottom - n * ch;
-    const jig = generateJigsaw({ cols: n, rows: n, width: n * cw, height: n * ch, x: sx, y: sy, seed: 17, tabSize: 0.22 });
-    const art = jig.pieces.filter(p => p.row >= n - 1 - p.col)
-      .map(p => pieceFill(p, p.col === n - 1 ? 'var(--c-hot)' : p.col % 2 ? '#69b3fe' : '#ffb0ab', baseG.bg)).join('');
-    const labels = s.clubs.map((c, i) => {
-      const cx = sx + i * cw, colTop = bottom - (i + 1) * ch;
-      return at(cx, colTop - labelH - 6, cw, 44, fmtInt(c.holders), `; text-align:center; font-weight:800; color:${i === n - 1 ? 'var(--c-hot)' : 'var(--g-ink)'}`)
-        + at(cx, bottom + 14, cw, 30, c.short, '; text-align:center; font-weight:700; color:var(--g-soft)');
-    }).join('');
-    const body = `<div style="${groundVars(baseG)}">${svg(art)}${labels}</div>`;
+    const artTop = seam + seamReach().down + 20, bottom = FEED.footRule - 60;
+    const { art, labels } = look.cover === 'stairs' ? stairsArt(s, artTop, bottom, baseG.bg)
+      : look.cover === 'summit-ai' && look.plate ? plateArt(s, look.plate, artTop, bottom)
+      : summitArt(s, artTop, bottom, baseG.bg, look.cover === 'summit-scale');
+    const body = `<div style="${groundVars(baseG)}">${art}${labels}</div>`;
     return frame({ ground: baseG.key, kicker: KICKER, idx: [x.slide, x.of], device: v.device, body, src: `Puzzlers per club (pieces placed) · data ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
@@ -202,7 +275,7 @@ export function clubSlides(v: Variant, s: ClubSpec): string[] {
 export function clubAlt(s: ClubSpec): string[] {
   const c = s.clubs, first = c[0], toMillion = 1_000_000 - s.bestBelow1m;
   return [
-    `Cover: One of you has placed ${fmtInt(s.max)} pieces. We counted every piece logged on MySpeedPuzzling, solo, pairs and teams. Meet the Piece Cruncher clubs. A staircase of puzzle pieces, one step per club, the top step in coral, with the number of puzzlers in each: ${c.map(k => `${k.short} pieces ${fmtInt(k.holders)}`).join(', ')}.`,
+    `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A staircase of puzzle pieces, one step per club, the top step in coral, with the number of puzzlers in each: ${c.map(k => `${k.short} pieces ${fmtInt(k.holders)}`).join(', ')}.`,
     `The Piece Cruncher clubs. Every finished puzzle counts, and a pair or team solve counts for everyone at the table. ${c.map(k => `${fmtInt(k.at)} pieces (${fmtInt(fives(k.at))} puzzles of 500): ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}. ${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are already in the first club. The other clubs get exclusive.`,
     `How far is ${fmtInt(s.max)} pieces? Laid edge to edge, about ${km(s.max).toFixed(0)} km: a bar of coral pieces on a 0 to 50 km scale passes the marathon line at ${MARATHON_KM.toFixed(1)} km. Longer than a marathon. Running shoes not included. Or ${fmtInt(fives(s.max))} puzzles of 500 pieces.`,
     `The typical puzzler: ${fmtInt(s.median)} pieces placed (the median: half of all puzzlers on MSP have placed more, half fewer). A bar of ${first.at / 500} pieces, ${Math.floor(s.median / 500)} of them coral. ${fmtInt(first.at - s.median)} pieces to the first club, ${Math.ceil((first.at - s.median) / 500)} puzzles of 500. One good weekend.`,

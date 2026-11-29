@@ -18,6 +18,7 @@ export const LABS: Array<{ id: string; label: string; group: LabGroup }> = [
   { id: 'MU2', label: 'House sound (MU2)', group: 'Music & sound' },
   { id: 'MU1', label: 'Music beds (MU1)', group: 'Music & sound' },
   { id: 'FX1', label: 'Sound effects (FX1)', group: 'Music & sound' },
+  { id: 'PC1', label: 'Piece Cruncher covers (PC1)', group: 'Reels & posts' },
   { id: 'SW1', label: 'Spreadsheets wanted (SW1)', group: 'Reels & posts' },
   { id: 'SH1', label: 'Pile of shame (SH1)', group: 'Reels & posts' },
   { id: 'PQ1', label: 'Piece quiz (PQ1)', group: 'Reels & posts' },

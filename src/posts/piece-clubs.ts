@@ -123,7 +123,7 @@ function summitArt(s: ClubSpec, artTop: number, bottom: number, bg: string, scal
 }
 
 /** The paper-cut mountain still with code altitude markers: club bands evenly from the foot to the peak. */
-function plateArt(s: ClubSpec, pl: MountainPlate, artTop: number, bottom: number) {
+function plateArt(s: ClubSpec, pl: MountainPlate, artTop: number, bottom: number, mk: MarkerStyle) {
   // Fit between the seam's knobs and the footer rule; soft edges so the plate's navy melts into the slide's navy.
   const avail = FEED.footRule - 4 - (artTop - 10), k = Math.min(W / pl.w, avail / pl.h), ww = pl.w * k, hh = pl.h * k;
   const left = (W - ww) / 2, top = FEED.footRule - 4 - hh;
@@ -132,10 +132,18 @@ function plateArt(s: ClubSpec, pl: MountainPlate, artTop: number, bottom: number
   const peakX = left + pl.peak.x * k; void peakX;
   const peakY = top + pl.peak.y * k, baseY = top + pl.baseY * k, n = s.clubs.length;
   let art = '', labels = '';
+  if (mk === 'header') labels += `<p class="h-abs" data-qa-bg="#222a38" style="left:${X1 - 600}px; top:${f1(baseY - ((n - 0.5) / n) * (baseY - peakY) - 100)}px; width:600px; text-align:right; font-size:30px; font-weight:700; color:#c7cbe0">Pieces placed · puzzlers</p>`;
   s.clubs.forEach((c, i) => {
     const y = baseY - ((i + 0.5) / n) * (baseY - peakY);
     art += `<line x1="${X1 - 250}" y1="${f1(y)}" x2="${X1}" y2="${f1(y)}" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 8"/>`;
-    labels += `<p class="h-abs" data-qa-bg="#222a38" style="left:${X1 - 300}px; top:${f1(y - 50)}px; width:300px; text-align:right"><span style="display:inline-block; padding:4px 14px 6px; border-radius:10px; background:#222a38; font-size:32px; font-weight:800; line-height:1.1; color:${i === n - 1 ? 'var(--c-hot)' : '#ffffff'}">${fmtInt(c.holders)} <span style="font-weight:600; color:#c7cbe0">· ${c.short}</span></span></p>`;
+    const hot = i === n - 1, num = (v: string) => `<span style="color:${hot ? 'var(--c-hot)' : '#ffffff'}">${v}</span>`, dim = (v: string) => `<span style="font-weight:600; color:#c7cbe0">${v}</span>`;
+    const who = `${fmtInt(c.holders)} ${c.holders === 1 ? 'puzzler' : 'puzzlers'}`;
+    const text = mk === 'past' ? `${num(who)} ${dim('past')} ${fmtInt(c.at)}`
+      : mk === 'header' ? `${fmtInt(c.at)}+ ${dim('·')} ${num(fmtInt(c.holders))}`
+      : mk === 'club' ? `${c.short} club ${dim('·')} ${num(who)}`
+      : mk === 'plain' ? `${c.short}+ ${dim('·')} ${num(who)}`
+      : `${num(fmtInt(c.holders))} ${dim('· ' + c.short)}`;
+    labels += `<p class="h-abs" data-qa-bg="#222a38" style="left:${X1 - 600}px; top:${f1(y - 50)}px; width:600px; text-align:right"><span style="display:inline-block; padding:4px 14px 6px; border-radius:10px; background:#222a38; font-size:31px; font-weight:800; line-height:1.1; color:#ffffff; white-space:nowrap">${text}</span></p>`;
   });
   void artTop;
   return { art: img + svg(art), labels };
@@ -145,8 +153,14 @@ function plateArt(s: ClubSpec, pl: MountainPlate, artTop: number, bottom: number
 export type CoverStyle = 'stairs' | 'summit' | 'summit-scale' | 'summit-ai';
 /** A paper-cut mountain still (lab PC1): `peak` = summit point and `base` = the mountain's foot line, in plate pixels. */
 export interface MountainPlate { src: string; w: number; h: number; peak: { x: number; y: number }; baseY: number }
-export interface ClubLook { cover: CoverStyle; plate?: MountainPlate }
-export const DEFAULT_LOOK: ClubLook = { cover: 'summit' };
+/** Altitude-marker wording (owner 2026-11-29: "1 · 2M" isn't clear enough). */
+export type MarkerStyle = 'short' | 'past' | 'header' | 'club' | 'plain';
+export interface ClubLook { cover: CoverStyle; plate?: MountainPlate; markers?: MarkerStyle }
+/** Picked cover art (lab PC1 H2, owner 2026-11-29: A5's climbers with a bigger summit climber holding the flag). */
+export const MOUNTAIN_PLATE: MountainPlate = { src: 'content/labs/PC1/stills/mtn-hero-504.png', w: 1024, h: 640, peak: { x: 520, y: 168 }, baseY: 600 };
+/** Closing slide art (lab PC1 base camp, seed 601): tents and a campfire at the foot, the path up to the coral summit. */
+export const CAMP_PLATE = { src: 'content/labs/PC1/stills/basecamp-601.png', w: 1024, h: 640 };
+export const DEFAULT_LOOK: ClubLook = { cover: 'summit-ai', plate: MOUNTAIN_PLATE, markers: 'plain' };
 
 export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOOK): string[] {
   const order = ['cover', 'clubs', 'marathon', 'typical', 'close', 'ask'] as const;
@@ -164,10 +178,10 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
     const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
     const artTop = seam + seamReach().down + 20, bottom = FEED.footRule - 60;
     const { art, labels } = look.cover === 'stairs' ? stairsArt(s, artTop, bottom, baseG.bg)
-      : look.cover === 'summit-ai' && look.plate ? plateArt(s, look.plate, artTop, bottom)
+      : look.cover === 'summit-ai' && look.plate ? plateArt(s, look.plate, artTop, bottom, look.markers ?? 'plain')
       : summitArt(s, artTop, bottom, baseG.bg, look.cover === 'summit-scale');
     const body = `<div style="${groundVars(baseG)}">${art}${labels}</div>`;
-    return frame({ ground: baseG.key, kicker: KICKER, idx: [x.slide, x.of], device: v.device, body, src: `Puzzlers per club (pieces placed) · data ${s.asOf}`, under, noRule: true, headGround: topG.key });
+    return frame({ ground: baseG.key, kicker: KICKER, idx: [x.slide, x.of], device: v.device, body, src: `Puzzlers by pieces placed · data ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
   const clubs = () => {
@@ -255,17 +269,15 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
   };
 
   const ask = () => {
-    const x = ctx('ask'), n = s.clubs.length, pw = 180, ph = 180, sx = (W - n * pw) / 2, top = 560;
-    const jig = generateJigsaw({ cols: n, rows: 1, width: n * pw, height: ph, x: sx, y: top, seed: 5, tabSize: 0.26 });
-    const fills = ['#ffb0ab', '#69b3fe', '#ec726f', '#4e54c8', '#ec726f'];
-    const art = jig.pieces.map((p, i) => pieceFill(p, fills[i], 'var(--g-bg)')).join('');
-    const labels = s.clubs.map((c, i) => at(sx + i * pw, top + ph + 18, pw, 38, c.short, '; text-align:center; font-weight:800')).join('');
+    const x = ctx('ask'), pl = CAMP_PLATE, top = 470, hh = 520, ww = hh * pl.w / pl.h;
+    const mask = 'radial-gradient(ellipse 62% 66% at 50% 56%, #000 62%, transparent 100%)';
+    const art = `<div style="position:absolute; left:${f1((W - ww) / 2)}px; top:${top}px; width:${f1(ww)}px; height:${hh}px; -webkit-mask-image:${mask}; mask-image:${mask}"><img src="/${pl.src}" alt="" style="width:100%; height:100%"></div>`;
     return slide(x, 'data', {
       kicker: KICKER, src: s.src, title: 'Which club are you in?',
-      body: P(330, 40, 'Tell us your piece count in the comments. <span style="color:var(--c-hot)">Guess first, then check.</span>', '; font-weight:700')
-        + svg(art) + labels
-        + P(top + ph + 110, 30, 'Members see their progress in Your profile → My achievements → Piece Cruncher.', '; color:var(--g-soft)')
-        + P(1040, 36, 'Send this to the friend who always says “just one more puzzle”.', '; font-weight:700'),
+      body: P(300, 40, 'Tell us your piece count in the comments. <span style="color:var(--c-hot)">Guess first, then check.</span>', '; font-weight:700')
+        + art
+        + P(top + hh - 10, 30, 'Members see their progress in Your profile → My achievements → Piece Cruncher.', '; color:var(--g-soft)')
+        + P(1080, 36, 'Send this to the friend who always says “just one more puzzle”.', '; font-weight:700'),
     }).html;
   };
 
@@ -275,12 +287,12 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
 export function clubAlt(s: ClubSpec): string[] {
   const c = s.clubs, first = c[0], toMillion = 1_000_000 - s.bestBelow1m;
   return [
-    `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A staircase of puzzle pieces, one step per club, the top step in coral, with the number of puzzlers in each: ${c.map(k => `${k.short} pieces ${fmtInt(k.holders)}`).join(', ')}.`,
+    `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A paper-cut mountain at night: a line of tiny climbers walks up a white path, many at the foot and fewer higher up, and one bigger climber stands on the coral summit holding a flag up high. Markers up the side: ${[...c].reverse().map(k => `${k.short}+ pieces, ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}.`,
     `The Piece Cruncher clubs. Every finished puzzle counts, and a pair or team solve counts for everyone at the table. ${c.map(k => `${fmtInt(k.at)} pieces (${fmtInt(fives(k.at))} puzzles of 500): ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}. ${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are already in the first club. The other clubs get exclusive.`,
     `How far is ${fmtInt(s.max)} pieces? Laid edge to edge, about ${km(s.max).toFixed(0)} km: a bar of coral pieces on a 0 to 50 km scale passes the marathon line at ${MARATHON_KM.toFixed(1)} km. Longer than a marathon. Running shoes not included. Or ${fmtInt(fives(s.max))} puzzles of 500 pieces.`,
     `The typical puzzler: ${fmtInt(s.median)} pieces placed (the median: half of all puzzlers on MSP have placed more, half fewer). A bar of ${first.at / 500} pieces, ${Math.floor(s.median / 500)} of them coral. ${fmtInt(first.at - s.median)} pieces to the first club, ${Math.ceil((first.at - s.median) / 500)} puzzles of 500. One good weekend.`,
     `So close it hurts. ${fmtInt(s.near10k)} puzzlers are less than one 1000-piece puzzle away from ${fmtInt(10_000)} pieces. ${fmtInt(s.near100k)} puzzlers are less than one 1000-piece puzzle away from ${fmtInt(100_000)}. 1 puzzler is ${fmtInt(toMillion)} pieces from a million, about ${Math.ceil(toMillion / 500)} puzzles of 500. Progress bars almost full. We'll be watching. Respectfully.`,
-    `Which club are you in? Tell us your piece count in the comments. Guess first, then check. Five puzzle pieces in a row labelled 10k, 100k, 500k, 1M and 2M. Members see their progress in Your profile, My achievements, Piece Cruncher. Send this to the friend who always says "just one more puzzle".`,
+    `Which club are you in? Tell us your piece count in the comments. Guess first, then check. A paper-cut base camp at night: three tents and two climbers by a small campfire at the foot of the mountain, a white path winding up to the coral summit. Members see their progress in Your profile, My achievements, Piece Cruncher. Send this to the friend who always says "just one more puzzle".`,
   ];
 }
 

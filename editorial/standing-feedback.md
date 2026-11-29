@@ -13,6 +13,11 @@ How to maintain it:
 
 ## Design
 
+- **Generator pieces keep their natural proportions:** grid cells about square (at most ~1.15 : 1), never a grid stretched to
+  fill a box; when a shape needs more width, add pieces instead. (owner, 2026-11-29, Piece Cruncher cover: "the puzzles
+  are malformed … the width/height ratio is not nice")
+- **Labels on art stay short and self-explaining:** a level and its count read in one glance ("2M+ · 1 puzzler"), with no
+  extra words like "club" and no bare codes like "1 · 2M". (owner, 2026-11-29, Piece Cruncher cover)
 - **No kicker headers on posts, Stories or Reels:** no piece mark + uppercase kicker + rule at the top of the frame
   (and no carousel index there). `frame()` drops them (`NO_HEADER` in `src/design/house.ts`) and HOUSE_CSS hides the
   piece mark and kicker in Reel mastheads; logos, source lines and footers stay. Say what the post is in the title or

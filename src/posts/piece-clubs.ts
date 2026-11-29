@@ -156,8 +156,8 @@ export interface MountainPlate { src: string; w: number; h: number; peak: { x: n
 /** Altitude-marker wording (owner 2026-11-29: "1 · 2M" isn't clear enough). */
 export type MarkerStyle = 'short' | 'past' | 'header' | 'club' | 'plain';
 export interface ClubLook { cover: CoverStyle; plate?: MountainPlate; markers?: MarkerStyle }
-/** Picked cover art (lab PC1 H2, owner 2026-11-29: A5's climbers with a bigger summit climber holding the flag). */
-export const MOUNTAIN_PLATE: MountainPlate = { src: 'content/labs/PC1/stills/mtn-hero-504.png', w: 1024, h: 640, peak: { x: 520, y: 168 }, baseY: 600 };
+/** Picked cover art (lab PC1 H6, owner pick 2026-11-29: A5's climbers with a bigger summit climber holding the flag). */
+export const MOUNTAIN_PLATE: MountainPlate = { src: 'content/labs/PC1/stills/mtn-hero-508.png', w: 1024, h: 640, peak: { x: 552, y: 148 }, baseY: 600 };
 /** Closing slide art (lab PC1 base camp, seed 601): tents and a campfire at the foot, the path up to the coral summit. */
 export const CAMP_PLATE = { src: 'content/labs/PC1/stills/basecamp-601.png', w: 1024, h: 640 };
 export const DEFAULT_LOOK: ClubLook = { cover: 'summit-ai', plate: MOUNTAIN_PLATE, markers: 'plain' };
@@ -287,7 +287,7 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
 export function clubAlt(s: ClubSpec): string[] {
   const c = s.clubs, first = c[0], toMillion = 1_000_000 - s.bestBelow1m;
   return [
-    `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A paper-cut mountain at night: a line of tiny climbers walks up a white path, many at the foot and fewer higher up, and one bigger climber stands on the coral summit holding a flag up high. Markers up the side: ${[...c].reverse().map(k => `${k.short}+ pieces, ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}.`,
+    `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A paper-cut mountain at night: a line of tiny climbers walks up a white path towards the coral summit, where one bigger climber stands holding a flag up high. Markers up the side: ${[...c].reverse().map(k => `${k.short}+ pieces, ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}.`,
     `The Piece Cruncher clubs. Every finished puzzle counts, and a pair or team solve counts for everyone at the table. ${c.map(k => `${fmtInt(k.at)} pieces (${fmtInt(fives(k.at))} puzzles of 500): ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}. ${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are already in the first club. The other clubs get exclusive.`,
     `How far is ${fmtInt(s.max)} pieces? Laid edge to edge, about ${km(s.max).toFixed(0)} km: a bar of coral pieces on a 0 to 50 km scale passes the marathon line at ${MARATHON_KM.toFixed(1)} km. Longer than a marathon. Running shoes not included. Or ${fmtInt(fives(s.max))} puzzles of 500 pieces.`,
     `The typical puzzler: ${fmtInt(s.median)} pieces placed (the median: half of all puzzlers on MSP have placed more, half fewer). A bar of ${first.at / 500} pieces, ${Math.floor(s.median / 500)} of them coral. ${fmtInt(first.at - s.median)} pieces to the first club, ${Math.ceil((first.at - s.median) / 500)} puzzles of 500. One good weekend.`,

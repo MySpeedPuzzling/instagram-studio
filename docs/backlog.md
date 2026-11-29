@@ -9,8 +9,7 @@ Updated 2026-10-17.
 - [x] **Piece Cruncher clubs carousel PUBLISHED Sun 29 Nov ~01:52 Prague** (https://www.instagram.com/p/DgTlVlvjFYT/).
       Checks: `check-pieces-24` Mon 30 Nov 02:00, `check-pieces-48` Tue 1 Dec 02:00 (pin verdict). Test: a single
       question everyone has a number for vs Teamwork's two-part question; night slot noted.
-- [ ] Owner: slashed zeros in the house font (all three visual reviewers read them as Ø / code). Keep or drop
-      `slashed-zero` in `HOUSE_CSS`?
+- [x] Slashed zeros dropped house-wide (owner 29 Nov): `HOUSE_CSS` and the clock Reel kit; old lab galleries untouched.
 - [ ] Ideas from the PC1 review kept for later: 45-of-100 piece grid; paper-cut road with a marathon banner; 15 real
       boxes + 5 empty "this weekend?" slots.
 - [x] **Import launch carousel PUBLISHED Sun 15 Nov 19:50 Prague** (https://www.instagram.com/p/DfxduLajYkP/, draft

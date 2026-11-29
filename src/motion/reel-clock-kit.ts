@@ -227,7 +227,7 @@ export const CLOCK_CSS = `
 .rc-ghost { fill: var(--g-band); stroke: var(--g-bg); stroke-width: 2; }
 .rc-pc { stroke: rgba(18, 24, 36, 0.55); stroke-width: 1.2; stroke-linejoin: round; opacity: 0; }
 .rc-dig { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums slashed-zero; color: var(--g-ink); white-space: nowrap; }
+  font-variant-numeric: tabular-nums; color: var(--g-ink); white-space: nowrap; }
 .rc-dig .c { opacity: 0.55; }
 .rc-site { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-size: 32px; font-weight: 700; color: var(--g-ink); }
 .rc-c { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--g-ink); }

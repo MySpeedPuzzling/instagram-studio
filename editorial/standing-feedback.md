@@ -13,6 +13,8 @@ How to maintain it:
 
 ## Design
 
+- **Plain zeros, no slashed zero:** digits stay tabular and lining, but `slashed-zero` is off house-wide (it read as Ø or
+  code to all three visual reviewers). (owner, 2026-11-29)
 - **Every draft gets a visual review by three AI reviewers before the owner sees it:** look at every rendered slide
   (the `.ig.jpg` previews, not the CSS), and have Haiku, Sonnet and Opus agents each rate every slide and propose
   concrete improvements on their own: clarity, visual interest (rated separately), gotchas (what could be misread or

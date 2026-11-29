@@ -2,7 +2,7 @@
 // profile grid reads as one brand while content varies:
 //   - grounds: the brand palette as full-bleed grounds, each with text, accent and chart tokens that pass WCAG AA
 //     (QA re-checks every slide); never cream, beige, pastel or yellow; white only with depth;
-//   - type scale (Rubik, tabular lining figures with slashed zeros everywhere);
+//   - type scale (Rubik, tabular lining figures; plain zeros: owner 2026-11-29 dropped slashed-zero, it read as Ø);
 //   - the quiet header (one fixed brand device + kicker + carousel index) and footer (source + outlined logo);
 //   - the outlined logo (assets/brand/speedpuzzling-logo-outline.svg, built by src/design/build-logo.ts), ≈ 1.5× DL1;
 //   - chart theme per ground; big-number helpers (optically centred colons, ink-aligned left edge);
@@ -218,11 +218,11 @@ export const linesOf = (text: string, px: number, width = CW, bold = false) => M
 // ------------------------------------------------------------------ CSS
 
 export const HOUSE_CSS = `
-body { font-variant-numeric: tabular-nums lining-nums slashed-zero; background: var(--g-bg, #2b3445); }
+body { font-variant-numeric: tabular-nums lining-nums; background: var(--g-bg, #2b3445); }
 .hf { position: relative; width: ${W}px; height: ${FEED_H}px; overflow: hidden; background: var(--g-bg); color: var(--g-ink); }
 .hf.story { height: ${STORY_H}px; }
 .hf > .h-depth { position: absolute; inset: 0; background: var(--g-depth); }
-.hf svg text { font-family: Rubik; font-variant-numeric: tabular-nums lining-nums slashed-zero; }
+.hf svg text { font-family: Rubik; font-variant-numeric: tabular-nums lining-nums; }
 /* Owner 2026-11-13: no kicker headers on posts, Stories or Reels (piece mark + kicker + rule); logos and footers stay. */
 .h-head .h-dev, .h-head .h-kick { display: none; }
 .h-head { position: absolute; left: ${X0}px; width: ${CW}px; height: 72px; display: flex; align-items: center; gap: 20px; }

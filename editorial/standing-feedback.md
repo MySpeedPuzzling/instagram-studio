@@ -13,6 +13,12 @@ How to maintain it:
 
 ## Design
 
+- **Every draft gets a visual review by three AI reviewers before the owner sees it:** look at every rendered slide
+  (the `.ig.jpg` previews, not the CSS), and have Haiku, Sonnet and Opus agents each rate every slide and propose
+  concrete improvements on their own: clarity, visual interest (rated separately), gotchas (what could be misread or
+  look off/cheap), and a brainstorm of 2–3 more interesting ways to show the same information with what we can make
+  (code layouts and generator pieces, real box images, AI paper-cut stills); compare their findings, decide which to implement (record why), implement them,
+  re-render and look again. QA lint passing is not enough. (owner, 2026-11-29, Piece Cruncher clubs, twice)
 - **Generator pieces keep their natural proportions:** grid cells about square (at most ~1.15 : 1), never a grid stretched to
   fill a box; when a shape needs more width, add pieces instead. (owner, 2026-11-29, Piece Cruncher cover: "the puzzles
   are malformed … the width/height ratio is not nice")

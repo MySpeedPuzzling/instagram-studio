@@ -184,22 +184,37 @@ export function clubSlides(v: Variant, s: ClubSpec, look: ClubLook = DEFAULT_LOO
     return frame({ ground: baseG.key, kicker: KICKER, idx: [x.slide, x.of], device: v.device, body, src: `Puzzlers by pieces placed · data ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
+  /** The clubs as camps on a ridge (owner 2026-11-29: the board was "a wall of white text"). */
   const clubs = () => {
-    const x = ctx('clubs'), top = 420, rh = 120, RX = X1 - 330;
-    const rows = s.clubs.map((c, i) => {
-      const y = top + i * rh, hot = i === s.clubs.length - 1;
-      return at(X0, y, 520, 46, `${fmtInt(c.at)} pieces`, '; font-weight:800')
-        + at(X0, y + 56, 520, 30, `= ${fmtInt(fives(c.at))} puzzles of 500`, '; color:var(--g-soft)')
-        + at(RX, y - 4, 330, 56, fmtInt(c.holders), `; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:${hot ? 'var(--c-hot)' : 'var(--g-ink)'}`)
-        + at(RX, y + 58, 330, 30, c.holders === 1 ? 'puzzler' : 'puzzlers', '; text-align:right; color:var(--g-soft)');
+    const x = ctx('clubs'), n = s.clubs.length, baseY = FEED.footRule, y0 = 1000, rise = 96;
+    const cx = (i: number) => X0 + 110 + i * ((CW - 220) / (n - 1)), cy = (i: number) => y0 - i * rise;
+    // Ridge: a jagged line through the camps, filled down to the footer.
+    const pts: Array<[number, number]> = [[0, y0 + 70]];
+    for (let i = 0; i < n; i++) {
+      if (i) pts.push([(cx(i - 1) + cx(i)) / 2, (cy(i - 1) + cy(i)) / 2 + (i % 2 ? 26 : -18)]);
+      pts.push([cx(i) - 46, cy(i) + 4], [cx(i) + 46, cy(i) + 4]);
+    }
+    pts.push([W, cy(n - 1) + 60]);
+    const ridge = `<path d="M${pts.map(([a, b]) => `${f1(a)} ${f1(b)}`).join(' L')} L${W} ${baseY} L0 ${baseY} Z" fill="#2c3547"/>`
+      + `<path d="M${pts.map(([a, b]) => `${f1(a)} ${f1(b)}`).join(' L')}" fill="none" stroke="#3d4860" stroke-width="4" stroke-linejoin="round"/>`;
+    const sz = 74;
+    const camps = s.clubs.map((c, i) => {
+      const j = generateJigsaw({ cols: 3, rows: 3, width: 3 * sz, height: 3 * sz, x: cx(i) - 1.5 * sz, y: cy(i) - 2 * sz + 6, seed: 61 + i, tabSize: 0.24 });
+      return pieceFill(j.pieces[4], BAND[i], 'var(--g-bg)');
+    }).join('') + flag(cx(n - 1) + 4, cy(n - 1) - sz + 20, 70);
+    const labels = s.clubs.map((c, i) => {
+      // Labels above their camp; the summit's above its flag.
+      const hot = i === n - 1, top = hot ? cy(i) - sz - 76 - 104 : cy(i) - sz - 132, lx = cx(i) - 100, al = 'center';
+      return at(lx, top, 200, 56, fmtInt(c.holders), `; text-align:${al}; font-weight:800; line-height:1; color:${hot ? 'var(--c-hot)' : 'var(--g-ink)'}`)
+        + at(lx, top + 60, 200, 30, `${c.short}+ pieces`, `; text-align:${al}; font-weight:600; color:var(--g-soft)`);
     }).join('');
     const first = s.clubs[0];
     return slide(x, 'data', {
       kicker: KICKER, src: s.src, title: 'The Piece Cruncher clubs',
-      body: P(300, 32, 'Every finished puzzle counts, and a pair or team solve counts for everyone at the table.', '; color:var(--g-soft)')
-        + rows
-        + P(top + 5 * rh + 6, 34, `${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are already in the first club. The other clubs get… exclusive.`, '; font-weight:700')
-        + small(1110, `${fmtInt(s.puzzlers)} puzzlers with at least one finished puzzle; suspicious results and private profiles left out. The clubs are the tiers of MSP's Piece Cruncher achievement.`),
+      body: P(300, 32, 'Pair and team solves count for everyone at the table.', '; color:var(--g-soft)')
+        + svg(ridge + camps) + labels
+        + P(1044, 32, `${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are in the first club. The rest get… exclusive.`, '; font-weight:700')
+        + small(1140, `Of ${fmtInt(s.puzzlers)} puzzlers; suspicious results and private profiles left out.`),
     }).html;
   };
 
@@ -288,7 +303,7 @@ export function clubAlt(s: ClubSpec): string[] {
   const c = s.clubs, first = c[0], toMillion = 1_000_000 - s.bestBelow1m;
   return [
     `Cover: One of you has placed ${fmtInt(s.max)} pieces. Solo, pairs and teams. Meet the Piece Cruncher clubs. A paper-cut mountain at night: a line of tiny climbers walks up a white path towards the coral summit, where one bigger climber stands holding a flag up high. Markers up the side: ${[...c].reverse().map(k => `${k.short}+ pieces, ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}.`,
-    `The Piece Cruncher clubs. Every finished puzzle counts, and a pair or team solve counts for everyone at the table. ${c.map(k => `${fmtInt(k.at)} pieces (${fmtInt(fives(k.at))} puzzles of 500): ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}. ${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are already in the first club. The other clubs get exclusive.`,
+    `The Piece Cruncher clubs: five camps on a mountain ridge rising left to right, each a puzzle piece with its count of puzzlers, a flag on the last one. A pair or team solve counts for everyone at the table. ${c.map(k => `${k.short}+ pieces: ${fmtInt(k.holders)} ${k.holders === 1 ? 'puzzler' : 'puzzlers'}`).join('; ')}. ${pct(first.holders, s.puzzlers)}% of puzzlers on MSP are in the first club. The rest get exclusive.`,
     `How far is ${fmtInt(s.max)} pieces? Laid edge to edge, about ${km(s.max).toFixed(0)} km: a bar of coral pieces on a 0 to 50 km scale passes the marathon line at ${MARATHON_KM.toFixed(1)} km. Longer than a marathon. Running shoes not included. Or ${fmtInt(fives(s.max))} puzzles of 500 pieces.`,
     `The typical puzzler: ${fmtInt(s.median)} pieces placed (the median: half of all puzzlers on MSP have placed more, half fewer). A bar of ${first.at / 500} pieces, ${Math.floor(s.median / 500)} of them coral. ${fmtInt(first.at - s.median)} pieces to the first club, ${Math.ceil((first.at - s.median) / 500)} puzzles of 500. One good weekend.`,
     `So close it hurts. ${fmtInt(s.near10k)} puzzlers are less than one 1000-piece puzzle away from ${fmtInt(10_000)} pieces. ${fmtInt(s.near100k)} puzzlers are less than one 1000-piece puzzle away from ${fmtInt(100_000)}. 1 puzzler is ${fmtInt(toMillion)} pieces from a million, about ${Math.ceil(toMillion / 500)} puzzles of 500. Progress bars almost full. We'll be watching. Respectfully.`,

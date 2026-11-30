@@ -1,0 +1,26 @@
+{
+ "note": "BR4: Weekly ep. 7 Story (week 48, 16.1 s + 2 s hold). Story beats: seven day bars land (0.75-2.4), poster drops on the key cue 3.65 (the drop), counters 4.2-5.8, most-solved boxes tumble 6.1-7.3, stopwatch 8.8-10.6 then a flash, slot-machine shoutout draw 11.15-12.1, calm outro cue to the full report from 13.35. A = the proven cozy recap (BR1 C-weekly-cozy s303 ranked top) sharpened with a ticking clock for the stopwatch; B = seasonal: the last week of November into Advent (doors from 30 Nov), a light wintry touch, no Christmas cliches.",
+ "directions": {
+  "A-recap-tick": {
+   "caption": "lo-fi chillhop, felt piano, warm soft plucks, brushed drums, mellow upright bass, woodblock clicks like puzzle pieces snapping in, a soft ticking clock in the middle, cozy, warm, upbeat, soft tape texture, calm descending ending, instrumental",
+   "bpm": 100,
+   "key": "F major",
+   "tags": ["[Intro - soft plucks, short]", "[Build - woodblock]", "[Drop - warm groove]", "[Verse - ticking clock]", "[Breakdown - light]", "[Outro - calm, descending]", "[Fade Out]"],
+   "duration": 23,
+   "seeds": [202, 303],
+   "use": "weekly Story ep. 7 (cozy recap)"
+  },
+  "B-first-frost": {
+   "caption": "warm wintry chillhop, celesta and felt piano, soft shaker, brushed drums, round sub bass, woodblock clicks, cosy evening by the window, light and hopeful, gentle sparkle, calm descending ending, instrumental",
+   "bpm": 100,
+   "key": "D major",
+   "tags": ["[Intro - celesta, short]", "[Build - shaker]", "[Drop - warm groove]", "[Verse - playful]", "[Breakdown - light sparkle]", "[Outro - calm, descending]", "[Fade Out]"],
+   "duration": 23,
+   "seeds": [202, 303],
+   "use": "weekly Story ep. 7 (late November / Advent eve)"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 23
+}

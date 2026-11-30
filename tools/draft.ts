@@ -59,6 +59,8 @@ const weekly = (rc: string, segments: Segment[], coverStyle: 'stats' | 'boxes' =
   // --cached re-renders from the last fresh run (e.g. the Story of an episode already published, numbers as posted).
   const { spec, facts } = await buildWeeklySpec({ fresh: !process.argv.includes('--cached'), season: 1, episode, segments, question: 'What did you finish last week, and was it a personal best?' });
   spec.coverStyle = coverStyle;
+  // A week without public events or notable app news skips that slide rather than showing an empty one.
+  spec.segments = spec.segments.filter(sg => !(sg === 'events' && !spec.events.length) && !(sg === 'app' && !spec.appNews.length));
   activateVariant(HOUSE);
   const slides = weeklySlides(HOUSE, spec), stories = weeklyStories(HOUSE, spec);
   activateVariant(undefined);

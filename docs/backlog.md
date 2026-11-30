@@ -270,7 +270,7 @@ Design `docs/ideas/advent-of-puzzle.md`, evidence `research_notes/…/giveaways_
       legal name/address/IČO; lawyer + accountant checks (research §3.5).
 - [ ] **Prize**: buy or issue 4 voucher codes (or agree with a partner: paid-partnership label + agreement); check that
       they work abroad and cost nothing to redeem.
-- [ ] **Token refresh before 30 Nov** (it expires 12 Dec, mid-campaign): `node tools/ig-token.ts refresh`; then weekly.
+- [x] **Token refreshed 30 Nov** (valid until 2027-01-29; next refresh by mid-January). Was: **Token refresh before 30 Nov** (it expires 12 Dec, mid-campaign): `node tools/ig-token.ts refresh`; then weekly.
 - [ ] **Story publishing in `src/publish`** (`media_type=STORIES`, R2 URL, record the media id per door) if the owner
       chooses scheduled doors; otherwise the owner posts doors by hand and runs `tools/campaign.ts stories` after.
 - [ ] **24 answer keys + 4 reserves** in `content/campaign/advent-2026/keys/` (gitignored), contenders queried fresh on

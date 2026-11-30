@@ -2,7 +2,14 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~02:00, unattended +24 h check of the Piece Cruncher clubs
+`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~07:20, unattended weekly review,
+`content/reports/weekly-review-2026-11-30.md`):** 3 carousels, no Reels, no Stories (none since 16 Nov). **Teamwork
+1297 reach = 1.18× the carousel median 1102 at +5.4 d** (15 sends, 6 saves, 4 follows; +201 reach and +4 sends after
+day 2). Weekly ep. 6 934 (0.85×; **6 of 6 episodes below the median**). Clubs 879 at +28 h (0.80×). Followers
+**2694 → 2711 (+17, the slowest week)**. Suggestions: ep. 7 at ~15:00 + its Story in the evening; one funny-facts
+carousel Wed/Thu ~19:00 (or the Advent announcement; door 1 was planned for today, decisions still open); share every
+feed post to a Story. Token expires 12 Dec: refresh due. 6 comments unanswered (+1 optional), replies proposed.
+**Before that (Mon 30 Nov ~02:00, unattended +24 h check of the Piece Cruncher clubs
 carousel, `content/reports/pieces-check-24h.md`):** reach **863 at +24.2 h = 0.78× the carousel median 1102**
 (Teamwork 1001, pile of shame ~1160 at the same age; night slot: 357 at +6 h). **The single number question worked:
 9 puzzler comments = 1.04 % of reach (Teamwork 0.20 %), 5 with a piece count.** **The send line flopped: 2 sends

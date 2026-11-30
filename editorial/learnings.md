@@ -2,6 +2,19 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly review 2026-11-30 (week 23–29 Nov; report `content/reports/weekly-review-2026-11-30.md`)
+- **Funny-facts is the only series above the carousel median (n = 3: a hunch).** Lifetime reach: pile of shame 2077,
+  Teamwork 1297 (1.18× the median 1102), clubs 879 at +28 h (too young). Weekly Numbers: **6 of 6 below the median**
+  (786–1282, ep. 6 934). At n = 6 this is a finding: the recap has a ceiling.
+- **Carousels keep earning after day 2, sends included.** Teamwork from +48 h to +5.4 d: reach 1096 → 1297, sends
+  11 → 15, saves 3 → 6, follows 2 → 4. This corrects "sends come on day 1 and stop" (import and Teamwork at +48 h):
+  most do, but not all. Judge carousels at +7 d.
+- **More posts didn't bring more followers:** 3 feed posts (vs 2 the week before), +17 followers in 7 days (~2.4 a
+  day, the slowest week). There were no Reels and no Stories, and all 3 posts spoke to existing MSP puzzlers. A hunch.
+  The best post brought 4 follows (pins 31–60 each).
+- **0 Stories in 14 days** (none seen by the API since 16 Nov). The weekly Story with own music at a normal hour is
+  still untested.
+
 ## Piece Cruncher clubs carousel at +24 h (2026-11-30; report `content/reports/pieces-check-24h.md`)
 - **One question everyone has a number for gets comments; a two-part question doesn't.** "Which club are you in? Tell
   us your piece count" (caption + last slide, with "guess first, then check") → 9 puzzler comments = 1.04 % of reach,

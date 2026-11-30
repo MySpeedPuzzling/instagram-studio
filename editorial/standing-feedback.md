@@ -234,6 +234,12 @@ How to maintain it:
 
 ## Formats and slots
 
+- **The weekly report is "what happened on MSP last week"** (owner, 2026-11-30, ep. 7): besides the numbers it carries
+  last week's public events (last week only, no "coming up"; MSP puzzlers taking part, winners only once results are on
+  MSP), **new in the app on its own slide** (notable user-facing features only, no bug fixes/upgrades/tech work; found
+  by the `app-news` agent from main commits of the public repo; a GitHub line "Curious for more? Check it on
+  github.com/myspeedpuzzling/myspeedpuzzling.com" with the GitHub mark above the footer), and records broken / first
+  solves. 10 slides is Instagram's limit: merge, don't add an 11th.
 - **Stories never hold information that isn't in a post or Reel:** a Story only points to a post or Reel and adds an
   action (poll, link sticker, "find yours"). Stories disappear after 24 h, so facts that would live only there (e.g.
   holder counts) go into the post, the Reel or the caption. A one-tap share of the post is a fine Story.

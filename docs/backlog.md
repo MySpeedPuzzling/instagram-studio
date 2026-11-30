@@ -95,6 +95,9 @@ Updated 2026-10-17.
     `tools/scheduled/pull.sh` retry once or twice a minute apart, so post checks keep their overnight snapshot.
   - [ ] Cobble Hill and PuzzleTwist (record boxes on slide 6) went out untagged; ask the owner for handles for next time.
   - [ ] The owner's slide-3 aside lives in gitignored `content/local/teamwork.json` (names stay out of the repo); reuse this pattern for owner jokes that name people.
+- [ ] Weekly template ideas from the events/app/records review (ep. 7): events as a world strip or Mon–Sun timeline;
+      records as before/after bars; winners on the events slide once round results are published on MSP (query has
+      `results_rounds`); a week without app news drops the app slide (code does: no items → empty slide! guard it).
 - [ ] **Weekly ep. 7 (week 48) drafted Mon 30 Nov** (`2026-11-30-weekly-rc1`, 8 slides + animated Story, data 30 Nov
       ~17:20): owner review, then `check-tags.ts --remove`, publish, Story in the evening, +24 h / +48 h checks.
       Fixed while drafting: long biggest-puzzle names cut in code (QA measures text, not the CSS ellipsis); biggest

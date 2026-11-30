@@ -1,0 +1,22 @@
+{
+  "_about": "Notable user-facing app features per week for the Weekly Numbers 'New on MSP' slide (owner 2026-11-30: notable features only, no bug fixes, upgrades or tech work). Key = the week's Monday. Source: the speedpuzzling.cz Claude session, from merged + deployed PRs. Public information only.",
+  "2026-11-23": [
+    {
+      "title": "Default collection",
+      "text": "Members pick the collection new puzzles go into. Every collection picker starts on it.",
+      "where": "Puzzle library → ⋯ → Make default",
+      "source": "git (app-news agent) + app session 2026-11-30: #492 (+1314/−31), #499; merged Tue 24 Nov; members"
+    },
+    {
+      "title": "Suggest a change",
+      "text": "Several of you can suggest edits to one puzzle at once, and you can tick “no barcode on the box”.",
+      "where": "Puzzle page → Suggest a change",
+      "source": "#482 (+1243/−149), #483 (+1122/−38); merged Mon 23 Nov; signed in, moderator review"
+    },
+    {
+      "title": "Puzzles needing improvement",
+      "text": "Now also lists blurry or small box pictures, with filters for what's missing and for your own collection.",
+      "source": "#481 (+1039/−129); merged Mon 23 Nov; everyone, collection filter when signed in"
+    }
+  ]
+}

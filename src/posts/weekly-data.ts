@@ -3,13 +3,13 @@
 // older solves typed in later, and they'd otherwise top "most solves" and could pass for the week's fastest.
 // The draft tool runs it fresh on Monday (owner rule: fresh data on the day); labs reuse the cache (fresh: false).
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchBoxes } from '../data/boxes.ts';
 import { query, type QueryResult } from '../data/db.ts';
 import { doNotFeature, invalidHandles } from '../data/featuring.ts';
 import { ROOT } from '../render/server.ts';
-import type { ActiveRow, FastRow, Kind, Person, Segment, WeeklySpec } from './weekly.ts';
+import type { ActiveRow, AppNews, EventRow, FastRow, Kind, Person, RecordRow, Segment, WeeklySpec } from './weekly.ts';
 
 const num = Number;
 
@@ -38,7 +38,7 @@ const person = (r: { [k: string]: string | null | undefined }): Person => ({
 export interface WeeklyOptions { fresh: boolean; season: number; episode: number; segments: Segment[]; question: string; shoutouts?: number }
 
 export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklySpec; facts: Record<string, QueryResult> }> {
-  const names = ['weekly-totals', 'weekly-days', 'weekly-fastest', 'weekly-groups', 'weekly-active', 'weekly-active-groups', 'weekly-pool', 'weekly-facts', 'weekly-biggest', 'boxes-week-top'] as const;
+  const names = ['weekly-totals', 'weekly-days', 'weekly-fastest', 'weekly-groups', 'weekly-active', 'weekly-active-groups', 'weekly-pool', 'weekly-facts', 'weekly-biggest', 'boxes-week-top', 'weekly-events', 'weekly-records'] as const;
   const q = Object.fromEntries(names.map(n => [n, query(n, { fresh: o.fresh })])) as Record<typeof names[number], QueryResult>;
   const t = q['weekly-totals'].rows[0], f = q['weekly-facts'].rows[0], days = q['weekly-days'].rows;
   if (!t || !f || days.length !== 7 || q['boxes-week-top'].rows.length < 5) throw new Error('weekly: a query came back incomplete');
@@ -91,7 +91,30 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
   const bigOne = bigPeople.length === 1 ? bigPeople[0] : undefined;
   const avatars = bigOne?.avatar ? await fetchBoxes([bigOne.avatar], 'puzzle_medium') : new Map<string, string>();
 
-  const imgs = await fetchBoxes([...(bigRows[0]?.image ? [bigRows[0].image] : []), ...new Set([...top.map(r => r.image), ...picks.map(r => r.last_image), ...fast.map(r => r.image), ...active.map(r => r.image)].filter((x): x is string => !!x))]);
+  // Last week's public events (owner 2026-11-30: last week only). A date typed into the name ("… 11/23/2026") goes.
+  const dayRange = (a: string, b: string) => {
+    const x = new Date(a + 'T00:00:00Z'), y = new Date(b + 'T00:00:00Z');
+    return a === b ? md(x) : x.getUTCMonth() === y.getUTCMonth() ? `${x.getUTCDate()}–${md(y)}` : `${md(x)} – ${md(y)}`;
+  };
+  const events: EventRow[] = q['weekly-events'].rows.map(r => ({
+    name: r.name.replace(/\s*[-–]?\s*\d{1,2}\/\d{1,2}\/\d{2,4}\s*$/, '').trim(), country: flagOk(r.country ?? undefined) ? r.country : undefined,
+    place: r.is_online === 't' ? 'Online' : (r.location ?? '').split(',').at(-1)?.trim() || '', dates: dayRange(r.date_from, r.date_to),
+    mspPuzzlers: num(r.msp_puzzlers), resultsRounds: num(r.results_rounds),
+  }));
+
+  // Solo records that fell (puzzles at least 20 puzzlers had solved before): the best-known ones with a featurable holder.
+  const rec = q['weekly-records'].rows;
+  // Shown: the best-known puzzle whose record fell, then the two biggest cuts among the 8 best-known (ep. 7 review: a
+  // 3-second record was a weak example). Rows stay in best-known order.
+  const recOk = rec.filter(r => r.puzzle_id && r.player_id && !blocked.has(r.player_id) && plainName(r.player ?? '')).slice(0, 8);
+  const gain = (r: { seconds: string; prev_seconds: string }) => num(r.prev_seconds) - num(r.seconds);
+  const recPick = new Set([recOk[0], ...recOk.slice(1).sort((a, b) => gain(b) - gain(a)).slice(0, 2)].filter(Boolean));
+  const recRows = recOk.filter(r => recPick.has(r));
+  const appNews: AppNews[] = (() => {
+    try { return (JSON.parse(readFileSync(join(ROOT, 'editorial/app-news.json'), 'utf8'))[t.week_start] ?? []) as AppNews[]; } catch { return []; }
+  })();
+
+  const imgs = await fetchBoxes([...recRows.map(r => r.image).filter((x): x is string => !!x), ...(bigRows[0]?.image ? [bigRows[0].image] : []), ...new Set([...top.map(r => r.image), ...picks.map(r => r.last_image), ...fast.map(r => r.image), ...active.map(r => r.image)].filter((x): x is string => !!x))]);
   for (const r of [...fast, ...active]) if (r.image) r.img = imgs.get(r.image);
   const spec: WeeklySpec = {
     key: 'weekly', season: o.season, episode: o.episode, segments: o.segments, question: o.question,
@@ -104,6 +127,9 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
     fast, active,
     shout: picks.map(r => ({ person: person(r), results: num(r.results), seconds: r.shown_seconds ? num(r.shown_seconds) : undefined, kind: r.shown_type as Kind, puzzle: r.last_puzzle, brand: r.last_brand, pieces: num(r.last_pieces), img: r.last_image ? imgs.get(r.last_image) : undefined })),
     poolSize: q['weekly-pool'].rows.length,
+    events, appNews,
+    records: { broken: num(rec[0]?.broken ?? 0), allBroken: num(rec[0]?.all_broken ?? 0),
+      rows: recRows.map((r): RecordRow => ({ puzzle: r.puzzle, brand: r.brand, pieces: num(r.pieces), solvers: num(r.solvers), seconds: num(r.seconds), prevSeconds: num(r.prev_seconds), person: person(r), img: r.image ? imgs.get(r.image) : undefined })) },
     week: { hours: num(f.hours), countries: num(t.participant_countries), puzzles: num(f.puzzles), firstEver: num(f.first_ever_puzzles), added: num(f.puzzles_added),
       biggest: { puzzle: f.biggest_puzzle, brand: f.biggest_brand, pieces: num(f.biggest_pieces), people: bigPeople.map(person),
         seconds: bigOne?.seconds ? num(bigOne.seconds) : undefined, img: bigRows[0]?.image ? imgs.get(bigRows[0].image) : undefined,

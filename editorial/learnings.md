@@ -2,6 +2,20 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Piece Cruncher clubs carousel at +24 h (2026-11-30; report `content/reports/pieces-check-24h.md`)
+- **One question everyone has a number for gets comments; a two-part question doesn't.** "Which club are you in? Tell
+  us your piece count" (caption + last slide, with "guess first, then check") → 9 puzzler comments = 1.04 % of reach,
+  5 with a piece count (2 compared their guess with the real number). Teamwork's two-part question: 2 (0.20 %); pile of
+  shame's "what's yours?": ~40. n = 3 for this pattern: getting firmer.
+- **A send line about the reader is not a send line.** "Send this to the friend who always says 'just one more
+  puzzle'" → 2 sends = 0.23 % of reach (median 0.64 %). It names a trait every puzzler has, not someone else to send it
+  to. Specific lines so far 18 / 47 / 11 / 2: what works is naming *another* person and why. n = 1 for the flop.
+- **Comment posts and send posts may be different posts:** this one (personal number → comment) got few sends;
+  Teamwork (about the partner → send) got few comments. Pile of shame did both. n = 3: a hunch.
+- **Night slot (01:51):** reach 357 at +6 h, 863 at +24 h = 0.78× the carousel median 1102, below Teamwork (1001) and
+  the pile of shame (~1160, also posted at night but with a teaser Story and a Trial Reel). 0 follows, 61 likes
+  (7.1 %). Can't separate slot from topic at n = 1.
+
 ## Teamwork carousel at +48 h (2026-11-26; report `content/reports/teamwork-check-48h.md`)
 - **Funny-facts carousels are the best pipeline carousels at +48 h (n = 2: a hunch).** Teamwork 1096 reach (1.00×
   the carousel median 1096), pile of shame ~1500; Weekly eps. and the import launch 756–864 at the same age.

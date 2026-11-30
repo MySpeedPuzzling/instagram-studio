@@ -11,6 +11,13 @@ Updated 2026-10-17.
       question everyone has a number for vs Teamwork's two-part question; night slot noted.
       **29 Nov ~09:00: 7 owner-approved replies posted** (100k/500k counts from the post, two import offers; the top
       puzzler kept anonymous).
+- [x] `check-pieces-24` done Mon 30 Nov ~02:00 (+24.2 h): reach 863 (0.78× median 1102), 9 puzzler comments (1.04 %,
+      5 piece counts), 2 sends (0.23 %: send line flopped), 61 likes, 3 saves, 0 follows. Report
+      `content/reports/pieces-check-24h.md`.
+- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel (text in
+      `content/reports/pieces-check-24h.md`).
+- [ ] Next funny-facts carousel: send line names *another* person and why (not a trait of the reader); keep one
+      number question with "guess first, then check"; avoid the night slot.
 - [x] Slashed zeros dropped house-wide (owner 29 Nov): `HOUSE_CSS` and the clock Reel kit; old lab galleries untouched.
 - [ ] Ideas from the PC1 review kept for later: 45-of-100 piece grid; paper-cut road with a marathon banner; 15 real
       boxes + 5 empty "this weekend?" slots.

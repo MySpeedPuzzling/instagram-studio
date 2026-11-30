@@ -2,7 +2,13 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Sun 29 Nov ~01:52): Piece Cruncher clubs carousel PUBLISHED** (https://www.instagram.com/p/DgTlVlvjFYT/,
+`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~02:00, unattended +24 h check of the Piece Cruncher clubs
+carousel, `content/reports/pieces-check-24h.md`):** reach **863 at +24.2 h = 0.78× the carousel median 1102**
+(Teamwork 1001, pile of shame ~1160 at the same age; night slot: 357 at +6 h). **The single number question worked:
+9 puzzler comments = 1.04 % of reach (Teamwork 0.20 %), 5 with a piece count.** **The send line flopped: 2 sends
+(0.23 %)**: it names a trait of the reader, not someone else. 61 likes (7.1 %), 3 saves, 0 follows. 1 new comment
+unanswered (import praise, reply proposed). Check 2 `check-pieces-48` Tue 1 Dec 02:00 (pin verdict).
+**Before that (Sun 29 Nov ~01:52): Piece Cruncher clubs carousel PUBLISHED** (https://www.instagram.com/p/DgTlVlvjFYT/,
 draft `2026-11-29-piece-clubs`, 6 slides, funny facts; owner said "publish now" at night, so the slot is ~01:52, not the
 15:00 proposed). New: paper-cut summit cover and base camp (lab PC1, Z-Image Turbo; owner picked H6 and marker wording
 L5 "2M+ · 1 puzzler") and the **first three-model visual review** (Haiku, Sonnet, Opus rated every slide; fixes

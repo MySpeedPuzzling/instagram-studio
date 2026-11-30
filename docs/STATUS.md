@@ -2,9 +2,12 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~17:20): Weekly Numbers ep. 7 (week 48) drafted** as
-`2026-11-30-weekly-rc1` (8 slides, still + animated Story, fresh data, 0 QA errors, three-model visual review done),
-waiting for the owner's review. The biggest-puzzle pick now uses approved puzzles only (a pending kids' puzzle had
+`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~17:52): Weekly Numbers ep. 7 (week 48) PUBLISHED** (https://www.instagram.com/p/DgX4KtBDjq-/,
+`2026-11-30-weekly-rc1`, owner approved in chat). First 10-slide episode: new slides **last week's events**, **new in
+the app** (own slide + GitHub line; features from the new `app-news` agent reading main commits) and **new on MSP**
+(34 solo records on puzzles with 20+ solvers, PBs, first solves, the question; replaces the old PB slide). 1 photo tag
+refused (@meltownsend_, invalid user id). Checks `check-weekly7-24` Tue 1 Dec 17:25 (also the Story) and
+`check-weekly7-48` Wed 2 Dec 17:55 (pin verdict). Story to be posted by hand tonight. Token refreshed (valid to 29 Jan). The biggest-puzzle pick now uses approved puzzles only (a pending kids' puzzle had
 its product number 19682 as the piece count). **Before that (Mon 30 Nov ~07:20, unattended weekly review,
 `content/reports/weekly-review-2026-11-30.md`):** 3 carousels, no Reels, no Stories (none since 16 Nov). **Teamwork
 1297 reach = 1.18× the carousel median 1102 at +5.4 d** (15 sends, 6 saves, 4 follows; +201 reach and +4 sends after

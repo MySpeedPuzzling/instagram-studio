@@ -98,10 +98,11 @@ Updated 2026-10-17.
 - [ ] Weekly template ideas from the events/app/records review (ep. 7): events as a world strip or Mon–Sun timeline;
       records as before/after bars; winners on the events slide once round results are published on MSP (query has
       `results_rounds`).
-- [ ] **Weekly ep. 7 (week 48) drafted Mon 30 Nov** (`2026-11-30-weekly-rc1`, 8 slides + animated Story, data 30 Nov
-      ~17:20): owner review, then `check-tags.ts --remove`, publish, Story in the evening, +24 h / +48 h checks.
-      Fixed while drafting: long biggest-puzzle names cut in code (QA measures text, not the CSS ellipsis); biggest
-      puzzle from approved puzzles only; slide 5 "last week"; avatar off the box text on the days slide.
+- [x] **Weekly ep. 7 (week 48) PUBLISHED Mon 30 Nov ~17:52 Prague** (https://www.instagram.com/p/DgX4KtBDjq-/,
+      `2026-11-30-weekly-rc1`, 10 slides, owner approved in chat). Checks: `check-weekly7-24` Tue 1 Dec 17:25 (also the
+      Story), `check-weekly7-48` Wed 2 Dec 17:55 (pin verdict). Story by hand tonight (owner). Tag @meltownsend_ refused.
+      Fixed while drafting: long names cut in code; biggest puzzle from approved puzzles only; slide 5 "last week";
+      avatar off the box text; + events / app / news slides (owner 2026-11-30).
 - [ ] Weekly template ideas from the ep. 7 three-model review (all three agreed on the first): fill the empty band on
       the fastest-1000s slide with the week's median solo 1000 (needs a query); wrap long puzzle names onto two lines
       instead of cutting them; lay four-person teams out 2 + 2; bars as stacked generator pieces (Opus/Sonnet idea).

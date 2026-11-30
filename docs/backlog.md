@@ -95,6 +95,13 @@ Updated 2026-10-17.
     `tools/scheduled/pull.sh` retry once or twice a minute apart, so post checks keep their overnight snapshot.
   - [ ] Cobble Hill and PuzzleTwist (record boxes on slide 6) went out untagged; ask the owner for handles for next time.
   - [ ] The owner's slide-3 aside lives in gitignored `content/local/teamwork.json` (names stay out of the repo); reuse this pattern for owner jokes that name people.
+- [ ] **Weekly ep. 7 (week 48) drafted Mon 30 Nov** (`2026-11-30-weekly-rc1`, 8 slides + animated Story, data 30 Nov
+      ~17:20): owner review, then `check-tags.ts --remove`, publish, Story in the evening, +24 h / +48 h checks.
+      Fixed while drafting: long biggest-puzzle names cut in code (QA measures text, not the CSS ellipsis); biggest
+      puzzle from approved puzzles only; slide 5 "last week"; avatar off the box text on the days slide.
+- [ ] Weekly template ideas from the ep. 7 three-model review (all three agreed on the first): fill the empty band on
+      the fastest-1000s slide with the week's median solo 1000 (needs a query); wrap long puzzle names onto two lines
+      instead of cutting them; lay four-person teams out 2 + 2; bars as stacked generator pieces (Opus/Sonnet idea).
 - [x] Weekly ep. 6 (week 47) PUBLISHED Mon 23 Nov 19:42 Prague (https://www.instagram.com/p/DgGDMVNiN6-/, `2026-11-23-weekly-rc1`). Checks: `check-weekly6-24` Tue 24 Nov 18:45 (also the Story), `check-weekly6-48` Wed 25 Nov 19:45 (pin verdict).
   - [x] +24 h check done Tue 24 Nov 18:45 (`content/reports/weekly6-check-24h.md`): reach 700 at +23.0 h (0.64× median;
     ep. 5 at the same age 763), **4 sends** (ep. 5: 9), 0 comments, 2 follows. The evening slot was a bit worse on early

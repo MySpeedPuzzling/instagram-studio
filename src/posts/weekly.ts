@@ -107,7 +107,7 @@ const weekday = (d: string) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday
 
 // Board geometry, shared by the slides and the photo tags so each tag sits on its puzzler's row.
 const FAST_TOP = 262, SEC_H = 52, SEC_GAP = 28, FAST_ROW = 104, ACT_ROW = 98, SHOUT_ROW = 236;
-const ACTIVE_TITLE = 'Most solves this week', ACTIVE_DEK = 'Puzzles finished last week; a pair or team counts only the same members playing together.';
+const ACTIVE_TITLE = 'Most solves last week', ACTIVE_DEK = 'Puzzles finished last week; a pair or team counts only the same members playing together.';
 const shoutDek = (s: WeeklySpec) => `${s.shout.length === 1 ? 'One puzzler' : `${s.shout.length === 2 ? 'Two' : 'Three'} puzzlers`}, drawn at random from everyone who finished a puzzle last week, pairs and teams included. Every solve counts.`;
 /** Top of each board row (y), given each section's row heights. */
 function rowTops(top: number, heights: number[][], gap = SEC_GAP): number[][] {
@@ -246,13 +246,13 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
       const biggestCard = (y: number) => {
         const b = s.week.biggest, who = b.people.length ? `${whoLine(b.people)}` : '';
         return `<div class="h-abs" style="top:${y}px; display:flex; align-items:center; gap:0">
-          <div style="position:relative; flex:none; width:${b.avatar ? 236 : 190}px; height:132px">
+          <div style="position:relative; flex:none; width:${b.avatar ? 250 : 190}px; height:132px">
             ${b.img ? `<span class="wk-thumb" style="position:absolute; left:0; top:0; width:176px; height:132px; margin:0"><img src="${b.img}" alt=""></span>` : ''}
-            ${b.avatar ? `<img src="${b.avatar}" alt="" style="position:absolute; left:128px; top:34px; width:96px; height:96px; border-radius:50%; object-fit:cover; border:5px solid #ffffff; box-shadow:0 12px 26px -12px rgba(10,14,24,0.6); background:#ffffff">` : ''}
+            ${b.avatar ? `<img src="${b.avatar}" alt="" style="position:absolute; left:146px; top:40px; width:96px; height:96px; border-radius:50%; object-fit:cover; border:5px solid #ffffff; box-shadow:0 12px 26px -12px rgba(10,14,24,0.6); background:#ffffff">` : ''}
           </div>
           <div style="flex:1; min-width:0; padding-left:24px">
             <p class="wk-sec" style="height:auto; border:0; padding:0; font-size:30px">Biggest puzzle finished</p>
-            <p style="font-size:36px; font-weight:700; line-height:1.2; color:var(--g-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${h(b.puzzle)}</p>
+            <p style="font-size:36px; font-weight:700; line-height:1.2; color:var(--g-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${h(cut(b.puzzle, 32))}</p>
             <p class="wk-note" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${h(cut(b.brand, 16))} · <b>${fmtInt(b.pieces)} pieces</b>${who ? ` · by <span style="color:var(--g-ink); font-weight:600">${who}</span>` : ''}</p>
           </div></div>`;
       };
@@ -367,7 +367,7 @@ export function weeklyAlt(s: WeeklySpec): string[] {
     top: () => `The week's five most-solved puzzles with their box images: ${s.top.map(p => `${p.puzzle} by ${p.brand}, ${p.solvers} puzzlers`).join('; ')}.`,
     fast500: () => fastAlt(500),
     fast1000: () => fastAlt(1000),
-    active: () => `Most solves this week. ${(['solo', 'duo', 'team'] as Kind[]).map(k => `${KIND[k]}: ${activeGroups(s.active, k, k === 'solo' ? 3 : 1).map(g => `${andJoin(g.people.map(p => p.name))} ${g.results}`).join(', ')}`).join('. ')}.`,
+    active: () => `Most solves last week. ${(['solo', 'duo', 'team'] as Kind[]).map(k => `${KIND[k]}: ${activeGroups(s.active, k, k === 'solo' ? 3 : 1).map(g => `${andJoin(g.people.map(p => p.name))} ${g.results}`).join(', ')}`).join('. ')}.`,
     shout: () => `Shoutout to puzzlers drawn at random from everyone who finished a puzzle last week: ${s.shout.map(x => `${x.person.name}, ${x.puzzle} by ${x.brand} (${fmtInt(x.pieces)} pieces)${x.seconds ? ` in ${sec(x.seconds)}` : ''} (${KIND_ONE[x.kind].toLowerCase()})`).join('; ')}.`,
     days: () => `${fmtInt(s.week.hours)} hours of puzzling in one week. Bar chart of solves per day: ${s.days.map(d => `${d.weekday} ${fmtInt(d.results)}`).join(', ')}; the busiest day had ${fmtInt(max)}. ${s.week.countries} countries, ${fmtInt(s.week.puzzles)} different puzzles, ${fmtInt(s.personalBests)} personal bests. Biggest puzzle finished: ${s.week.biggest.puzzle} by ${s.week.biggest.brand}, ${fmtInt(s.week.biggest.pieces)} pieces${s.week.biggest.people.length ? `, finished by ${andJoin(s.week.biggest.people.map(p => p.name))}` : ''}.`,
     close: () => `${fmtInt(s.personalBests)} personal bests were set last week. New puzzlers ${fmtInt(s.newPuzzlers)}, puzzlers who added times ${fmtInt(s.puzzlers)}, pieces ${fmtInt(s.pieces)}. ${s.question}`,

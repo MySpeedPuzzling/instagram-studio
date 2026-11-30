@@ -5,11 +5,12 @@
 -- Suspicious results, embargoed puzzles and private profiles excluded (player.is_private; owner decision 2026-10-13).
 WITH w AS (SELECT date_trunc('week', now()) - interval '7 days' AS start, date_trunc('week', now()) AS stop),
 t AS (
-  SELECT t.id, t.puzzle_id, t.seconds_to_solve, t.puzzling_type, t.finished_at, t.team, t.player_id, pz.pieces_count
+  SELECT t.id, t.puzzle_id, t.seconds_to_solve, t.puzzling_type, t.finished_at, t.team, t.player_id, pz.pieces_count, pz.approved
   FROM puzzle_solving_time t JOIN player pl ON pl.id = t.player_id JOIN puzzle pz ON pz.id = t.puzzle_id, w
   WHERE NOT t.suspicious AND NOT pl.is_private AND t.tracked_at >= w.start AND t.finished_at >= w.start AND t.finished_at < w.stop
     AND (pz.hide_until IS NULL OR pz.hide_until <= now())),
-big AS (SELECT puzzle_id FROM t GROUP BY puzzle_id, pieces_count ORDER BY pieces_count DESC, count(*) DESC LIMIT 1),
+-- Approved puzzles only: a pending puzzle's piece count is unchecked (week 48: product number 19682 typed as pieces).
+big AS (SELECT puzzle_id FROM t WHERE approved GROUP BY puzzle_id, pieces_count ORDER BY pieces_count DESC, count(*) DESC LIMIT 1),
 part AS (
   SELECT t.id AS time_id, t.seconds_to_solve, t.puzzling_type, t.finished_at, t.puzzle_id, nullif(e.p->>'player_id', '')::uuid AS pid
   FROM t JOIN big USING (puzzle_id),

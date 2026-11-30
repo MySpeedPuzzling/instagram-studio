@@ -5,12 +5,14 @@
 -- embargoed puzzles excluded.
 WITH w AS (SELECT date_trunc('week', now()) - interval '7 days' AS start, date_trunc('week', now()) AS stop),
 t AS (
-  SELECT t.puzzle_id, t.seconds_to_solve, t.first_attempt, t.puzzling_type, t.tracked_at, pl.country, pl.timezone, pz.pieces_count, pz.name, m.name AS brand
+  SELECT t.puzzle_id, t.seconds_to_solve, t.first_attempt, t.puzzling_type, t.tracked_at, pl.country, pl.timezone, pz.pieces_count, pz.approved, pz.name, m.name AS brand
   FROM puzzle_solving_time t JOIN player pl ON pl.id = t.player_id JOIN puzzle pz ON pz.id = t.puzzle_id
   JOIN manufacturer m ON m.id = pz.manufacturer_id, w
   WHERE NOT t.suspicious AND NOT pl.is_private AND t.tracked_at >= w.start AND t.finished_at >= w.start AND t.finished_at < w.stop
     AND (pz.hide_until IS NULL OR pz.hide_until <= now())),
-big AS (SELECT name, brand, pieces_count, count(*) AS results FROM t GROUP BY 1, 2, 3 ORDER BY pieces_count DESC, results DESC LIMIT 1)
+-- Biggest puzzle: approved puzzles only. A pending puzzle's piece count is unchecked (week 48: a ~48-piece kids' puzzle
+-- was added with its product number 19682 as the piece count).
+big AS (SELECT name, brand, pieces_count, count(*) AS results FROM t WHERE approved GROUP BY 1, 2, 3 ORDER BY pieces_count DESC, results DESC LIMIT 1)
 SELECT
   round(sum(seconds_to_solve) / 3600.0) AS hours,
   count(DISTINCT lower(country)) FILTER (WHERE country IS NOT NULL AND country <> '') AS countries,

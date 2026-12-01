@@ -2,7 +2,16 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~02:00, unattended +48 h check of the Piece Cruncher clubs
+`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~07:40, unattended first monthly review,
+`content/reports/monthly-review-2026-12-01.md`, for a sit-down talk on post types):** 17 Oct–30 Nov, lifetime
+numbers. Carousels n = 15 median reach **1069**; regular Reels n = 8 split in two: **~2080 (21–27 Oct) vs ~787
+(29 Oct–18 Nov)**, none since 18 Nov; **follower growth fell with them** (~13–15 a day late Oct → ~2.4 a day last
+week; +282 since 18 Oct; cause not visible in the API). Funny-facts carousels best (median 1374, n = 3, hunch).
+Weekly Numbers steady, no fatigue (median 1030, sends 92 % of its first episodes; vs other carousels 0.77×).
+No breakout; day/time separates nothing. Proposals: keep Weekly + one funny-facts carousel a week; **3-Reel test in
+December** built like the October winners (success = 2 of 3 above 1260); restart Stories; drop Trial Reels as built,
+long milestone Reels, general send lines; decide Advent this week; small insights-tool changes (posts table,
+follower/non-follower reach, own replies vs puzzler comments). **Before that (Tue 1 Dec ~02:00, unattended +48 h check of the Piece Cruncher clubs
 carousel, `content/reports/pieces-check-48h.md`):** reach **951 at +48.2 h = 0.89× the carousel median 1068** (+88
 on day 2; Teamwork 1096, pile of shame ~1500 at the same age; still above every Weekly episode). **Question: 9 puzzler
 comments (0.95 %), 5 with a piece count; send line: 2 sends (0.21 %), none on day 2.** 68 likes (7.2 %, lowest of the

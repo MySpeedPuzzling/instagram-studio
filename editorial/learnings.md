@@ -2,6 +2,29 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Monthly review 2026-12-01 (17 Oct–30 Nov, lifetime numbers; report `content/reports/monthly-review-2026-12-01.md`)
+- **Formats (pipeline posts):** carousels n = 15, median reach **1069**, sends 0.51 % of reach, saves 2, follows 3,
+  likes 7.2 %. Regular Reels n = 8, reach 1260 as a median but really two groups, sends 0.19 %, avg watch 11.1 s,
+  skip 49.6 %. Trial Reels n = 2: 169 / 93. Stories with full-day numbers n = 3: median 401. **No breakout** (best
+  2.3× the carousel median).
+- **The Reels lost their reach; carousels didn't.** Reels 21–27 Oct (n = 4) median ~2080; 29 Oct–18 Nov (n = 4) ~787
+  (−62 %), across feature, humour and milestone topics alike. Carousels held roughly level once the pinned posts are
+  left out. Cause unknown: the API split by follower/non-follower isn't pulled. Hunch (4 vs 4), but a large gap.
+- **Follower growth followed the Reels (hunch):** ~13–15 a day 18–29 Oct (four Reels at 1702–2401 + new pins), ~4 a
+  day 29 Oct–12 Nov, ~9 in the pile-of-shame week, ~3 and ~2.4 in the last two weeks (no Reel since 18 Nov). +282
+  since 18 Oct. The 13 non-pinned carousels brought 39 follows in total, the two pins 103: about half the growth can't
+  be credited to any post (Reels have no follows metric). Pins convert visitors; they don't bring them.
+- **Funny-facts carousels are the best carousels** (n = 3: median 1374 = 1.29×, sends 0.87 %, saves 6, follows 5). Hunch.
+- **Mechanics (all hunches, n = 2–4):** surprise/myth with a number median reach 1702 and 18 sends (n = 3); identity
+  1238 / 11 (n = 4); humour 868 / 1 (n = 6); a send line naming another person and why 18 / 47 / 18 sends vs general or
+  reader-trait lines 6 / 0 / 0 / 2.
+- **Weekly Numbers: steady, no fatigue.** n = 6, median 1030 (range 792–1284), sends 0.58 %. Rolling eps. 3–6 vs
+  eps. 1–4: sends 92 %, likes 109 % (rule: retool below 75 %). **Correction:** "6 of 6 below the carousel median" no
+  longer holds against the pipeline median 1069 (ep. 1 is above); the real gap is **Weekly 1030 vs the other
+  carousels 1341 (0.77×, n = 6 vs 9)**.
+- **Day and time don't separate the top and bottom posts; the date does** (4 of the top 5 are from 17–24 Oct). Only
+  hint: daytime Weekly episodes median 1054 vs evening 936 (n = 3 each).
+
 ## Piece Cruncher clubs carousel at +48 h (2026-12-01; report `content/reports/pieces-check-48h.md`)
 - **Funny-facts at +48 h (n = 3, a hunch): pile of shame ~1500 > Teamwork 1096 > clubs 951** (0.89× the carousel
   median 1068). All three are still above every Weekly episode and the import launch at the same age (756–864).

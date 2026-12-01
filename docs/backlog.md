@@ -22,10 +22,15 @@ Updated 2026-10-17.
       (0.21 %, none on day 2), 16 comments (no new ones), 68 likes (7.2 %), 4 saves, 2 follows. **Pins kept** (weakest
       pin 2474 reach / 33 follows). Report `content/reports/pieces-check-48h.md`. No more checks; judge at +7 d in the
       7 Dec weekly review.
-- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel and the 3 new
-      tag comments on Weekly ep. 7 (texts in `content/reports/pieces-check-48h.md`).
-- [ ] Owner: the API saw 0 live Stories at Tue 1 Dec 02:00, so the week-48 Story planned for Mon evening wasn't seen.
-      Check whether it went out (the `check-weekly7-24` run at 17:25 will also look).
+- [x] `check-weekly7-24` done Tue 1 Dec ~17:25 (+23.5 h): reach **398** (0.37× median 1071; eps. 5/6 had 763/700 at
+      the same age), stalled during Tuesday (+55); **0 sends**, 0 follows, 1 save, 3 tag comments, 0 answers to the
+      question, likes 11.8 %. No per-slide data in the API. Report `content/reports/weekly7-check-24h.md`.
+- [ ] Owner: in the app, ep. 7 → View insights → Reach: followers vs non-followers. If nearly all followers, rethink
+      the 10-slide recap before ep. 8 (Mon 7 Dec). The `check-weekly7-48` run Wed 2 Dec 17:55 gives the day-2 number.
+- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel and the 3
+      tag comments on Weekly ep. 7 (replies in `content/reports/weekly7-check-24h.md`; still open at 17:25).
+- [ ] Owner: **no week-48 Story was posted** (no Story in any of the 5 pulls since Mon 20:10; none since 16 Nov).
+      Weeks 47 and 48 had no Story; the "own music at a normal hour" test moves to week 49.
 - [ ] Next funny-facts carousel: send line names *another* person and why (not a trait of the reader); keep one
       number question with "guess first, then check"; avoid the night slot.
 - [x] Slashed zeros dropped house-wide (owner 29 Nov): `HOUSE_CSS` and the clock Reel kit; old lab galleries untouched.

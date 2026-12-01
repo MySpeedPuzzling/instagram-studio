@@ -2,6 +2,18 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 7 at +23.5 h (2026-12-01; report `content/reports/weekly7-check-24h.md`)
+- **The first 10-slide episode stalled: reach 398 at +23.5 h (0.37× the carousel median 1071)**, about half of eps.
+  5 and 6 at the same age (763, 700) and the lowest +24 h reading of any carousel with a same-age number. 343 by
+  07:40, then only +55 during Tuesday (ep. 6: about +240 in the same hours). Posted 17:52, between ep. 5's and
+  ep. 6's slots, which were only 8 % apart, so the slot alone doesn't explain it.
+- **0 sends, 0 follows, 1 save, 3 tag comments, 0 answers to the question**; likes 11.8 % of reach (eps. 5–6: 8.1 %,
+  6.7 %). High like rate with low reach reads as "shown mostly to followers". Not measured: the follower/non-follower
+  split isn't pulled.
+- **The new slides (events, new in the app, records + PBs + question) show no effect you can measure.** The API has
+  no per-slide or swipe data for carousels. n = 1: whether the length, the account-wide slowdown or no sends caused
+  the drop is a hunch at most; the +48 h check and ep. 8 will tell more.
+
 ## Monthly review 2026-12-01 (17 Oct–30 Nov, lifetime numbers; report `content/reports/monthly-review-2026-12-01.md`)
 - **Formats (pipeline posts):** carousels n = 15, median reach **1069**, sends 0.51 % of reach, saves 2, follows 3,
   likes 7.2 %. Regular Reels n = 8, reach 1260 as a median but really two groups, sends 0.19 %, avg watch 11.1 s,

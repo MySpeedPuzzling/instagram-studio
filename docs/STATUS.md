@@ -2,7 +2,15 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~07:40, unattended first monthly review,
+`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~17:25, unattended +24 h check of Weekly ep. 7,
+`content/reports/weekly7-check-24h.md`):** the first 10-slide episode **stalled: reach 398 at +23.5 h = 0.37× the
+carousel median 1071**, about half of eps. 5/6 at the same age (763/700) and the lowest +24 h carousel reading we
+have; only +55 during Tuesday. **0 sends** (first time), 0 follows, 1 save, 3 tag comments (unanswered, replies
+proposed), 0 answers to the question; likes 11.8 % of reach (high: probably shown mostly to followers, not
+measurable via the API). No per-slide/swipe data exists in the API. Cause unclear at n = 1 (length, no sends,
+account-wide slowdown). **No week-48 Story posted** (none in any pull since Monday; weeks 47–48 without a Story).
+Owner: check follower vs non-follower reach in the app. Next: `check-weekly7-48` Wed 2 Dec 17:55 (pin verdict).
+**Before that (Tue 1 Dec ~07:40, unattended first monthly review,
 `content/reports/monthly-review-2026-12-01.md`, for a sit-down talk on post types):** 17 Oct–30 Nov, lifetime
 numbers. Carousels n = 15 median reach **1069**; regular Reels n = 8 split in two: **~2080 (21–27 Oct) vs ~787
 (29 Oct–18 Nov)**, none since 18 Nov; **follower growth fell with them** (~13–15 a day late Oct → ~2.4 a day last

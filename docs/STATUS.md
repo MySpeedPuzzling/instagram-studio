@@ -2,7 +2,13 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 30 Nov ~17:52): Weekly Numbers ep. 7 (week 48) PUBLISHED** (https://www.instagram.com/p/DgX4KtBDjq-/,
+`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~02:00, unattended +48 h check of the Piece Cruncher clubs
+carousel, `content/reports/pieces-check-48h.md`):** reach **951 at +48.2 h = 0.89× the carousel median 1068** (+88
+on day 2; Teamwork 1096, pile of shame ~1500 at the same age; still above every Weekly episode). **Question: 9 puzzler
+comments (0.95 %), 5 with a piece count; send line: 2 sends (0.21 %), none on day 2.** 68 likes (7.2 %, lowest of the
+three funny-facts posts), 4 saves, 2 follows. **Pins kept** (weakest pin 2474 reach / 33 follows). No new clubs
+comments; import comment still unanswered; 3 new tag comments on ep. 7, replies proposed. 0 live Stories seen (the
+week-48 Story wasn't in the pull). No more checks for this post. **Before that (Mon 30 Nov ~17:52): Weekly Numbers ep. 7 (week 48) PUBLISHED** (https://www.instagram.com/p/DgX4KtBDjq-/,
 `2026-11-30-weekly-rc1`, owner approved in chat). First 10-slide episode: new slides **last week's events**, **new in
 the app** (own slide + GitHub line; features from the new `app-news` agent reading main commits) and **new on MSP**
 (34 solo records on puzzles with 20+ solvers, PBs, first solves, the question; replaces the old PB slide). 1 photo tag

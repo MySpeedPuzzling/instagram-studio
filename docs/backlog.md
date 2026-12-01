@@ -14,8 +14,14 @@ Updated 2026-10-17.
 - [x] `check-pieces-24` done Mon 30 Nov ~02:00 (+24.2 h): reach 863 (0.78× median 1102), 9 puzzler comments (1.04 %,
       5 piece counts), 2 sends (0.23 %: send line flopped), 61 likes, 3 saves, 0 follows. Report
       `content/reports/pieces-check-24h.md`.
-- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel (text in
-      `content/reports/pieces-check-24h.md`).
+- [x] `check-pieces-48` done Tue 1 Dec ~02:00 (+48.2 h): reach 951 (0.89× median 1068; +88 on day 2), 2 sends
+      (0.21 %, none on day 2), 16 comments (no new ones), 68 likes (7.2 %), 4 saves, 2 follows. **Pins kept** (weakest
+      pin 2474 reach / 33 follows). Report `content/reports/pieces-check-48h.md`. No more checks; judge at +7 d in the
+      7 Dec weekly review.
+- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel and the 3 new
+      tag comments on Weekly ep. 7 (texts in `content/reports/pieces-check-48h.md`).
+- [ ] Owner: the API saw 0 live Stories at Tue 1 Dec 02:00, so the week-48 Story planned for Mon evening wasn't seen.
+      Check whether it went out (the `check-weekly7-24` run at 17:25 will also look).
 - [ ] Next funny-facts carousel: send line names *another* person and why (not a trait of the reader); keep one
       number question with "guess first, then check"; avoid the night slot.
 - [x] Slashed zeros dropped house-wide (owner 29 Nov): `HOUSE_CSS` and the clock Reel kit; old lab galleries untouched.

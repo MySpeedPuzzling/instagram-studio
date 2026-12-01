@@ -2,6 +2,17 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Piece Cruncher clubs carousel at +48 h (2026-12-01; report `content/reports/pieces-check-48h.md`)
+- **Funny-facts at +48 h (n = 3, a hunch): pile of shame ~1500 > Teamwork 1096 > clubs 951** (0.89× the carousel
+  median 1068). All three are still above every Weekly episode and the import launch at the same age (756–864).
+- **A personal-number topic gets comments, not sends or reach.** Clubs: 9 puzzler comments (0.95 % of reach, 5 with a
+  count) but 2 sends (0.21 %, none on day 2) and the lowest likes/reach of the three (7.2 % vs 8.5–8.9 %). It is fun
+  mainly for people who already log on MSP. n = 1.
+- **The night slot is not the whole story:** clubs (01:51) and pile of shame (02:16) both went out at night; pile of
+  shame still led. Its extras were a teaser Story and a Trial Reel. Day 2 didn't make up the lost hours (+88, Teamwork
+  +95). n = 2 night posts: a hunch.
+- **Not pin-worthy:** 2 follows from 7 profile visits vs 33 on the weakest pin; its counts are dated.
+
 ## Weekly review 2026-11-30 (week 23–29 Nov; report `content/reports/weekly-review-2026-11-30.md`)
 - **Funny-facts is the only series above the carousel median (n = 3: a hunch).** Lifetime reach: pile of shame 2077,
   Teamwork 1297 (1.18× the median 1102), clubs 879 at +28 h (too young). Weekly Numbers: **6 of 6 below the median**

@@ -50,3 +50,24 @@ test('data older than 24 h blocks publishing', () => {
   assert.equal(factsAge(DRAFT).ok, true);
   rmSync(join(ROOT, 'content/drafts', DRAFT), { recursive: true, force: true });
 });
+
+test('story: one 9:16 video with AAC audio, no caption needed; silent or too long fails', async () => {
+  writeFacts(new Date().toISOString());
+  mkdirSync(dir, { recursive: true });
+  const { execFileSync } = await import('node:child_process');
+  const mk = (name: string, secs: number, audio: boolean) => {
+    const out = join(dir, name);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=navy:s=108x192:d=${secs}`, ...(audio ? ['-f', 'lavfi', '-i', `sine=d=${secs}`, '-c:a', 'aac'] : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-shortest', out]);
+    return `content/test-preflight/${name}`;
+  };
+  const story = (file: string): Draft => ({ ...base([{ file, alt: '' }], 'story'), caption: '' });
+  assert.deepEqual(await preflight(story(mk('ok.mp4', 4, true))), []);
+  const silent = (await preflight(story(mk('silent.mp4', 4, false)))).map(i => i.problem).join('\n');
+  assert.match(silent, /no audio track/);
+  const long = (await preflight(story(mk('long.mp4', 61, true)))).map(i => i.problem).join('\n');
+  assert.match(long, /outside 3–60 s/);
+  const still = await jpeg('story.jpg', 1080, 1920);
+  assert.deepEqual(await preflight(story(still)), []);
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(join(ROOT, 'content/drafts', DRAFT), { recursive: true, force: true });
+});

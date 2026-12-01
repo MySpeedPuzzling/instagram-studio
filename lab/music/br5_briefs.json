@@ -1,0 +1,26 @@
+{
+ "note": "BR5: Story 'Android puzzlers, test our app' (call for Android app testers, 12.0 s loop). Story beats: the finished card holds 0-0.75, the 15 pieces lift out of the phone (0.75), then drop back in one every 0.375 s = an eighth note at 80 BPM (1.65-6.9, 15 snaps: a rhythm that builds as testers join); the last piece is the key cue 6.9 (the drop, the puzzle is complete); '15', '14' and the call to action pulse one beat apart (7.65, 8.4, 9.15); calm outro from 9.9 that ends on the last frame (the loop). Mood: a friendly invitation, hopeful, a little playful, never salesy or celebratory pop. A = playful pizzicato build with woodblock snaps; B = the proven cozy lo-fi base, sharpened with a build.",
+ "directions": {
+  "A-snap-build": {
+   "caption": "playful pizzicato strings and marimba, dry woodblock clicks on every eighth note like puzzle pieces snapping into place, starts sparse and quiet, builds layer by layer, warm bright full groove after the build, friendly and hopeful, light, calm descending ending, instrumental",
+   "bpm": 80,
+   "key": "C major",
+   "tags": ["[Intro - sparse pizzicato, short]", "[Build - woodblock clicks, layer by layer]", "[Drop - warm full groove]", "[Breakdown - light marimba]", "[Outro - calm, descending]", "[Fade Out]"],
+   "duration": 20,
+   "seeds": [202, 303],
+   "use": "Android testers Story (pieces snapping in, one per tester)"
+  },
+  "B-cozy-build": {
+   "caption": "lo-fi chillhop, felt piano, soft plucks, brushed drums, mellow upright bass, woodblock clicks like puzzle pieces snapping in, starts with only plucks and builds steadily, warm groove after the build, cozy, hopeful, soft tape texture, calm descending ending, instrumental",
+   "bpm": 80,
+   "key": "F major",
+   "tags": ["[Intro - soft plucks, short]", "[Build - woodblock, rising]", "[Drop - warm groove]", "[Breakdown - light]", "[Outro - calm, descending]", "[Fade Out]"],
+   "duration": 20,
+   "seeds": [202, 303],
+   "use": "Android testers Story (cozy invitation)"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 20
+}

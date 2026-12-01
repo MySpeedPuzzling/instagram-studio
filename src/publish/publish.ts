@@ -48,10 +48,12 @@ export async function preflight(d: Draft): Promise<PreflightIssue[]> {
   const n = d.slides.length;
   if (d.format === 'carousel' && (n < 2 || n > 10)) issues.push({ problem: `carousel needs 2–10 slides, has ${n}` });
   if (d.format === 'single' && n !== 1) issues.push({ problem: `single image needs exactly 1 slide, has ${n}` });
-  if (d.format === 'story') issues.push({ problem: 'story publishing is not implemented yet' });
   if (d.format === 'reel') issues.push(...reelIssues(d));
+  if (d.format === 'story') issues.push(...storyIssues(d));
+  const video = d.format === 'reel' || (d.format === 'story' && /\.mp4$/.test(d.slides[0]?.file ?? ''));
   let firstRatio: number | undefined;
-  for (const [i, s] of d.format === 'reel' ? [] : d.slides.entries()) {
+  for (const [i, s] of video ? [] : d.slides.entries()) {
+    if (d.format === 'story') continue; // a Story image is 9:16 and takes no alt text or tags (checked in storyIssues)
     const file = join(ROOT, s.file);
     const meta = await sharp(file).metadata();
     const ratio = (meta.width ?? 0) / (meta.height ?? 1);
@@ -69,9 +71,11 @@ export async function preflight(d: Draft): Promise<PreflightIssue[]> {
     }
     if ((s.user_tags?.length ?? 0) > 20) issues.push({ slide: i + 1, problem: 'more than 20 photo tags' });
   }
-  const lint = lintCaption(d.caption, d.format === 'carousel' ? 'carousel' : d.format === 'reel' ? 'reel' : 'single', { searchPhrases: d.search_phrases, properNouns: d.proper_nouns });
-  for (const e of lint.errors) issues.push({ problem: `caption: ${e}` });
-  if (!d.caption.trim()) issues.push({ problem: 'caption is empty' });
+  if (d.format !== 'story') { // Stories take no caption: all their text is in the frame
+    const lint = lintCaption(d.caption, d.format === 'carousel' ? 'carousel' : d.format === 'reel' ? 'reel' : 'single', { searchPhrases: d.search_phrases, properNouns: d.proper_nouns });
+    for (const e of lint.errors) issues.push({ problem: `caption: ${e}` });
+    if (!d.caption.trim()) issues.push({ problem: 'caption is empty' });
+  }
   if ((d.collaborators?.length ?? 0) > 3) issues.push({ problem: 'more than 3 collaborators' });
   return issues;
 }
@@ -95,6 +99,37 @@ export function reelIssues(d: Draft): PreflightIssue[] {
   return issues;
 }
 
+/** Stories (Graph API, media_type STORIES): one 9:16 frame, a JPEG or an MP4 (H.264 + AAC, 3–60 s, ≤ 100 MB) with
+ *  the music baked in. The API takes no caption, alt text, stickers or tags for a Story: every word is in the frame
+ *  (memory: the "Add text…" field didn't show, 13 Nov), and a call to action is "reply" / "DM us", never a sticker. */
+export function storyIssues(d: Draft): PreflightIssue[] {
+  if (d.slides.length !== 1) return [{ problem: `story needs exactly 1 frame (one draft per Story frame), has ${d.slides.length}` }];
+  const file = join(ROOT, d.slides[0].file);
+  if (!existsSync(file)) return [{ slide: 1, problem: `story file missing: ${d.slides[0].file}` }];
+  const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height:format=duration,format_name', '-of', 'json', file], { encoding: 'utf8' }));
+  const v = probe.streams.find((x: any) => x.codec_type === 'video'), a = probe.streams.find((x: any) => x.codec_type === 'audio');
+  const issues: PreflightIssue[] = [];
+  if (v && Math.abs(v.width / v.height - 9 / 16) > 0.01) issues.push({ slide: 1, problem: `aspect ${v.width}×${v.height}, needs 9:16` });
+  if (!/\.mp4$/.test(file)) {
+    if (!/\.jpe?g$/.test(file) || v?.codec_name !== 'mjpeg') issues.push({ slide: 1, problem: 'story image must be a JPEG' });
+    if (statSync(file).size > 8 * 1024 * 1024) issues.push({ slide: 1, problem: 'larger than 8 MB' });
+    return issues;
+  }
+  const dur = Number(probe.format.duration);
+  if (v?.codec_name !== 'h264') issues.push({ slide: 1, problem: `video codec ${v?.codec_name}, needs h264` });
+  if (!a) issues.push({ slide: 1, problem: 'no audio track: attach the music first (tools/sound.ts)' });
+  else if (a.codec_name !== 'aac') issues.push({ slide: 1, problem: `audio codec ${a.codec_name}, needs aac` });
+  if (!(dur >= 3 && dur <= 60)) issues.push({ slide: 1, problem: `duration ${dur} s outside 3–60 s` });
+  if (statSync(file).size > 100 * 1024 * 1024) issues.push({ slide: 1, problem: 'larger than 100 MB' });
+  return issues;
+}
+
+/** A Story that went out since `since` (Stories have no caption to match, so crash recovery looks at me/stories). */
+async function recentStory(ig: ReturnType<typeof igClient>, since: string): Promise<{ id: string; permalink?: string } | undefined> {
+  const live = (await ig.get('me/stories', { fields: 'id,permalink,timestamp' })).data ?? [];
+  return live.find((m: any) => m.timestamp >= since.slice(0, 19));
+}
+
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 async function waitFinished(ig: ReturnType<typeof igClient>, container: string, video = false) {
@@ -114,7 +149,7 @@ async function waitFinished(ig: ReturnType<typeof igClient>, container: string, 
  * after a container reports FINISHED (seen on the first pipeline post, 2026-10-17). Before every retry, check that the
  * post didn't go out anyway (same caption, created after `since`), so a retry can never post twice.
  */
-async function publishContainer(ig: ReturnType<typeof igClient>, container: string, caption: string, since: string): Promise<string> {
+async function publishContainer(ig: ReturnType<typeof igClient>, container: string, caption: string, since: string, story = false): Promise<string> {
   const waits = [5, 10, 20, 30, 45];
   for (let i = 0; ; i++) {
     try {
@@ -122,6 +157,7 @@ async function publishContainer(ig: ReturnType<typeof igClient>, container: stri
     } catch (e) {
       if (i >= waits.length || !/not available|9007/i.test((e as Error).message)) throw e;
       await sleep(waits[i] * 1000);
+      if (story) { const hit = await recentStory(ig, since); if (hit) return hit.id; continue; }
       const recent = await ig.get('me/media', { fields: 'id,caption,timestamp', limit: 5 });
       const hit = recent.data?.find((m: any) => (m.caption ?? '').trim() === caption.trim() && m.timestamp >= since.slice(0, 19));
       if (hit) return hit.id as string;
@@ -159,7 +195,14 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
       status === 'published' ? new Date().toISOString() : null, f.error ?? null, new Date().toISOString());
 
   // Crash recovery: a container was created earlier. If a post with this caption appeared since, it went out.
-  if (log?.container_id) {
+  if (log?.container_id && d.format === 'story') {
+    const hit = await recentStory(ig, log.updated_at);
+    if (hit) {
+      record('published', { media: hit.id, permalink: hit.permalink });
+      d.status = 'published'; d.media_id = hit.id; d.permalink = hit.permalink; saveDraft(d);
+      return `recovered: the Story was already published (${hit.permalink ?? hit.id})`;
+    }
+  } else if (log?.container_id) {
     const recent = await ig.get('me/media', { fields: 'id,caption,permalink,timestamp', limit: 5 });
     const hit = recent.data?.find((m: any) => (m.caption ?? '').trim() === d.caption.trim() && m.timestamp >= log.updated_at.slice(0, 19));
     if (hit) {
@@ -181,7 +224,7 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
   try {
     const urls: string[] = [];
     for (const [i, s] of d.slides.entries()) {
-      const video = d.format === 'reel';
+      const video = /\.mp4$/.test(s.file);
       const key = `${prefix}/slide-${String(i + 1).padStart(2, '0')}.${video ? 'mp4' : 'jpg'}`;
       urls.push(await host.put(key, join(ROOT, s.file), video ? 'video/mp4' : 'image/jpeg'));
       keys.push(key);
@@ -190,7 +233,10 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
     // Photo tags go on each image container (on carousels: the child, never the CAROUSEL container).
     const tags = (i: number): Record<string, string> => (d.slides[i].user_tags?.length ? { user_tags: JSON.stringify(d.slides[i].user_tags) } : {});
     let container: string;
-    if (d.format === 'reel') {
+    if (d.format === 'story') {
+      const video = /\.mp4$/.test(d.slides[0].file);
+      container = (await ig.post('me/media', { media_type: 'STORIES', ...(video ? { video_url: urls[0] } : { image_url: urls[0] }) })).id;
+    } else if (d.format === 'reel') {
       // thumb_offset: the cover frame in ms (the motion's coverAt; frame 0 is the payoff by house rule)
       container = (await ig.post('me/media', { media_type: 'REELS', video_url: urls[0], caption: d.caption, share_to_feed: 'true',
         thumb_offset: String(d.tags?.cover_ms ?? 50), ...collab })).id;
@@ -205,8 +251,8 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
       container = (await ig.post('me/media', { media_type: 'CAROUSEL', children: children.join(','), caption: d.caption, ...collab })).id;
     }
     record('created', { container });
-    await waitFinished(ig, container, d.format === 'reel');
-    const media = await publishContainer(ig, container, d.caption, startedAt);
+    await waitFinished(ig, container, /\.mp4$/.test(d.slides[0].file));
+    const media = await publishContainer(ig, container, d.caption, startedAt, d.format === 'story');
     const info = await ig.get(media, { fields: 'permalink,timestamp' });
     record('published', { container, media, permalink: info.permalink });
 
@@ -215,9 +261,10 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
     d.permalink = info.permalink;
     saveDraft(d);
     addFeedback(id, { author: 'claude', kind: 'resolved', text: `published ${info.permalink}` });
-    db.prepare(`INSERT INTO media (id, timestamp, media_type, permalink, caption_chars, hashtags, children, source, draft_id, tags)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 'pipeline', ?, ?) ON CONFLICT(id) DO UPDATE SET source = 'pipeline', draft_id = excluded.draft_id, tags = excluded.tags`)
-      .run(media, info.timestamp, d.format === 'single' ? 'IMAGE' : d.format === 'reel' ? 'VIDEO' : 'CAROUSEL_ALBUM', info.permalink, [...d.caption].length,
+    db.prepare(`INSERT INTO media (id, timestamp, media_type, media_product_type, permalink, caption_chars, hashtags, children, source, draft_id, tags)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pipeline', ?, ?) ON CONFLICT(id) DO UPDATE SET source = 'pipeline', draft_id = excluded.draft_id, tags = excluded.tags`)
+      .run(media, info.timestamp, d.format === 'single' ? 'IMAGE' : d.format === 'carousel' ? 'CAROUSEL_ALBUM' : /\.mp4$/.test(d.slides[0].file) ? 'VIDEO' : 'IMAGE',
+        d.format === 'story' ? 'STORY' : d.format === 'reel' ? 'REELS' : 'FEED', info.permalink, [...d.caption].length,
         (d.caption.match(/#[\p{L}\d_]+/gu) ?? []).length, d.format === 'carousel' ? d.slides.length : null, id, JSON.stringify({ pillar: d.pillar, ...d.tags }));
     return `published: ${info.permalink}`;
   } catch (e) {

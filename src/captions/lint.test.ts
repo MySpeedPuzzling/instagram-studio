@@ -25,6 +25,23 @@ test('AI tells and bait are caught', () => {
   }
 });
 
+test('humanizer tells are warnings, plain puzzle talk is not', () => {
+  const tells = [
+    'Honestly? The hour is the wall.',
+    'The hard part is the sky.',
+    'At its core, puzzling is patience.',
+    'To be clear, every pace is welcome.',
+    'The message was clear: practice works.',
+    'The future looks bright for solo 500s.',
+    'The leaderboard serves as a goal.',
+    'Great question, the median is 83 minutes.',
+    'She quietly logged 400 puzzles.',
+  ];
+  for (const t of tells) assert.ok(lintCaption(t, 'story').warnings.some(w => w.includes('humanizer')), `expected a humanizer warning for: ${t}`);
+  const plain = lintCaption('Look at the edge pieces first. Which part of the sky took you longest?', 'story');
+  assert.ok(!plain.warnings.some(w => w.includes('humanizer')), plain.warnings.join('\n'));
+});
+
 test('score ranges with an en dash between digits are fine', () => {
   const r = lintCaption('The middle half of solo 500s finish in 52–83 minutes, based on 355,234 results logged on MySpeedPuzzling. What is yours? #speedpuzzling #jigsawpuzzle', 'single');
   assert.ok(!r.errors.some(e => e.includes('dash')));

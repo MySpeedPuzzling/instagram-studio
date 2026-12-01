@@ -400,3 +400,10 @@ Docker and other unneeded apps turned off.
 - **Audiobox Aesthetics (CC-BY-4.0) allowed as an internal ranking tie-breaker** (owner, 18 Nov): its attribution
   sits only in a repo licence notice, never in a post; its weights are never committed; nothing of it goes into the
   music. Per-post generation for the three report briefs approved for 18 Nov night (Docker off, one at a time).
+
+## 2026-12-01: humanizer pass on every text
+
+- **Every text a reader sees goes through the `humanizer` skill** (owner): github.com/blader/humanizer v4.0.0,
+  installed globally in `~/.claude/skills/humanizer` (update: `git -C ~/.claude/skills/humanizer pull`, then read the
+  diff before using it). MSP rules win where they differ: facts, hook, closing question, hashtags and 0–3 functional
+  emoji stay (`msp-captions` skill). The caption lint warns on the humanizer tells it can detect.

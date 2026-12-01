@@ -5,7 +5,9 @@ approving every post.
 
 **Before drafting or revising any post, read `editorial/standing-feedback.md`** and **`editorial/audience.md`** (who
 uses MSP and why; add the owner's new context about users there). Standing feedback = the owner's standing rules from
-every review, applied to all future posts; add new general feedback there.
+every review, applied to all future posts; add new general feedback there. **Every text a reader will see** (captions,
+alt text, slide and Story copy, replies, DMs) gets a pass with the global `humanizer` skill, using the MSP overrides in
+the `msp-captions` skill.
 
 **Start every session with `docs/STATUS.md`** (where we are, what exists, next steps), then
 `docs/decisions.md` (owner decisions; they override everything) and `docs/backlog.md` (todos and open

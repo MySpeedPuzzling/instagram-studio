@@ -213,6 +213,9 @@ How to maintain it:
 - **Credit and tag the brand** whose boxes a post shows: @mention in the caption and a photo tag on the slide with the
   boxes (e.g. @ravensburgerglobal). (owner, 2026-10-17)
 - **No AI disclosure statement.** (owner, 2026-10-13)
+- **Every text goes through the `humanizer` skill** (global skill, github.com/blader/humanizer) before the owner sees
+  it: captions, alt text, slide and Story copy, replies, DMs. The MSP overrides in the `msp-captions` skill win (facts,
+  hook, question, hashtags and functional emoji stay); the caption lint warns on the tells it can spot. (owner, 2026-12-01)
 
 ## Giveaways and campaigns
 

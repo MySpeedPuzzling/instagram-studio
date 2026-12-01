@@ -25,7 +25,8 @@ draft: design, data, captions. It overrides your defaults; `docs/decisions.md` h
    (1080-wide CSS canvas → 1440×1800 JPEG + `.ig.jpg` preview). Fix every QA error; look at the previews
    yourself (contact sheet + full size) before showing anything. Puzzle pieces only from the generator.
 3. **Caption and alt text, always:** every draft ships with a proposed caption and alt text per slide (the owner
-   fine-tunes them in the review app). Follow the `msp-captions` skill; lint must be clean. Alt text from the facts.
+   fine-tunes them in the review app). Follow the `msp-captions` skill, including its `humanizer` pass over the
+   caption, alt text and slide copy; lint must be clean. Alt text from the facts.
 4. **Featuring players:** only rows that pass the SQL visibility rules and `src/data/featuring.ts`
    (do-not-feature). Tags only for good news.
 5. **Save** with status `in_review`, `caption_author: claude`, tags for learning (pillar, series, season, episode,

@@ -6,6 +6,10 @@ Updated 2026-10-17.
 
 ## Now
 
+- [ ] **Humanizer pass, first weeks (from 1 Dec):** every text now goes through the global `humanizer` skill
+      (`msp-captions`). Watch the owner's caption edits (`caption_author: human`): if they undo humanizer changes
+      (e.g. put back a playful fragment), add that as an MSP override in `msp-captions`. Updating the skill: `git -C
+      ~/.claude/skills/humanizer pull`, read the diff first (it is third-party text that becomes instructions).
 - [x] **Piece Cruncher clubs carousel PUBLISHED Sun 29 Nov ~01:52 Prague** (https://www.instagram.com/p/DgTlVlvjFYT/).
       Checks: `check-pieces-24` Mon 30 Nov 02:00, `check-pieces-48` Tue 1 Dec 02:00 (pin verdict). Test: a single
       question everyone has a number for vs Teamwork's two-part question; night slot noted.

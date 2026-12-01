@@ -31,6 +31,22 @@ first caption of a session. Owner decisions in `docs/decisions.md` override it.
 5. **Length:** carousel 300–800, single image 150–500, Reel 125–500 characters; never over 1,000.
 6. **0–3 functional emoji** (⏱️ 🏆 🧩 flags), none at line starts. Zero dashes as punctuation. At most one "!".
 7. **Alt text per slide** from the facts snapshot (the takeaway plus the key numbers), never from the image.
+8. **Humanizer pass** on all of it (below), then lint.
+
+## Humanizer pass (owner, 2026-12-01)
+
+Every text a person will read gets a pass with the global **`humanizer` skill** (invoke it with the Skill tool) before
+lint: the caption, alt text, slide and Story frame copy, comment replies, DMs and the owner instructions. Use its
+embedded mode (return only the final text) and these MSP overrides, which win over its patterns:
+
+- **Voice sample:** the owner's own caption edits (drafts with `caption_author: human`) and the "Captions and voice"
+  rules in `editorial/standing-feedback.md`. Match their sentence length and warmth.
+- **Never change** a number, date, name, @handle, puzzle or brand title, search phrase or hashtag. Re-check the
+  numbers against the facts snapshot after the rewrite.
+- **Keep the MSP shape:** the hook with the number first, the one open question at the end (it isn't chatbot residue),
+  the credits block and the hashtag line; 0–3 functional emoji inline (its §20 is about decorative emoji on list
+  items); "12–18 Oct" ranges keep their en dash between digits.
+- **Jokes stay:** a short playful aside ("snacks not included") is voice, not a §2 closer, when it adds a joke or a fact.
 
 ## Lint before showing a caption
 

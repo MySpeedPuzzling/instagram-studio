@@ -36,6 +36,16 @@ const STRUCTURES: Array<[RegExp, string]> = [
   [/\b(?:in (?:this|today'?s) (?:video|reel|post)|we'?re going to show you)\b/i, 'preamble ("in this post…"): start at the payoff'],
   [/(?:^|\n)\s*(?:in summary|to summarize|to sum up)\b/i, 'essay closer ("in summary")'],
   [/\b(?:thoughts\?|agree\?|who else\b[^?]*\?|am i wrong\?|let me know in the comments)/i, 'generic question; ask one only we could ask, about this post'],
+  // Humanizer skill v4 (github.com/blader/humanizer, owner 2026-12-01): tells not covered above. Section numbers = its §.
+  [/(?:^|[.!?]\s+)(?:honestly|look|real talk|let'?s be honest|the thing is)\s*[?,:.]/im, 'staged run-up ("Honestly?", "Look,"): make the point (humanizer §4)'],
+  [/\bthe (?:hard|tricky|fun|new|interesting|surprising|wild) part (?:is|was)\b|\bthe part (?:that matters|worth)\b/i, '"the X part is": name the thing (humanizer §4)'],
+  [/\b(?:at its core|the real question is|what really matters|the heart of the matter|fundamentally)\b/i, 'saying that sounds deep: state the specific claim (humanizer §3)'],
+  [/\b(?:to be clear|i'?m not saying|we'?re not saying|don'?t get me wrong|make no mistake|you might think)\b/i, 'arguing with no one: drop the defence (humanizer §5)'],
+  [/\b(?:the message (?:is|was) clear|that'?s the real win|that distinction matters|says it all)\b/i, 'one-line closer that names what the reader just saw (humanizer §2)'],
+  [/\b(?:the future looks bright|exciting times ahead|a step in the right direction|plays? an? (?:key|crucial|vital|important) role|marking a (?:new|pivotal))\b/i, 'inflated significance: end on the concrete fact (humanizer §13)'],
+  [/\b(?:serves|stands|functions) as\b/i, '"serves as / stands as": use is/has (humanizer §18)'],
+  [/\b(?:i hope this helps|great question|certainly!|of course!|you'?re absolutely right)/i, 'chatbot residue (humanizer §22)'],
+  [/\bquietly\b/i, '"quietly" is a stock AI word (humanizer §12)'],
 ];
 // Zero-width and other invisible format characters that ride along in copy-paste. ZWJ inside emoji sequences is fine.
 const INVISIBLE = /[\u00AD\u061C\u180E\u200B\u200C\u200E\u200F\u2060-\u2064\uFEFF\u{E0000}-\u{E007F}]|(?<!\p{Extended_Pictographic}\uFE0F?)\u200D|\u200D(?!\p{Extended_Pictographic})/u;

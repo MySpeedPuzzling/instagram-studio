@@ -14,7 +14,11 @@ import { igClient } from '../src/ig/api.ts';
 
 const { values: o } = parseArgs({ options: {
   story: { type: 'string' }, since: { type: 'string' }, csv: { type: 'string' }, send: { type: 'boolean' },
+  cap: { type: 'string' }, offset: { type: 'string' },
 } });
+// --cap N: at most N testers in all (owner 2 Dec: 40, then the Story comes down); --offset M counts volunteers who came
+// by e-mail and aren't in the CSV. Later volunteers go to a waiting list and get the "full" reply instead.
+const CAP = o.cap ? Number(o.cap) : Infinity, OFFSET = Number(o.offset ?? 0);
 if (!o.story || !o.since) { console.error('usage: node tools/testers.ts --story <media-id> --since <ISO> [--csv file] [--send]'); process.exit(2); }
 const CSV = (o.csv ?? join(homedir(), 'Documents/MSP Android testers.csv')).replace(/^~/, homedir());
 const HEAD = 'instagram,email,note,signed_up_at,replied_at\n';
@@ -25,6 +29,8 @@ export function replyText(now = new Date()): string {
   const when = now.getHours() < 6 ? 'tomorrow' : 'later today';
   return `Thank you so much, you're a treasure! 🧩 You're on our tester list, and I'll send you the invite ${when}. Happy puzzling!`;
 }
+
+export const FULL_TEXT = `Thank you so much for offering! 🧩 We're already full for this round of testing, but I've kept your e-mail in case a spot opens up. Happy puzzling!`;
 
 const csvCell = (s: string) => /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 function parseCsv(text: string): string[][] {
@@ -64,6 +70,17 @@ for (const c of convs) {
   }
   if (!storyReply && !known.has(them.username)) { toOwner.push(`@${them.username} (not a Story reply, has an e-mail; not added): ${theirs.map((m: any) => m.message ?? '').join(' / ')}`); continue; }
   const k = known.get(them.username);
+  if (!k && known.size + OFFSET >= CAP) {
+    const WAIT = CSV.replace(/\.csv$/, ' - waiting list.csv');
+    if (!existsSync(WAIT)) writeFileSync(WAIT, HEAD);
+    const waiting = new Set(parseCsv(readFileSync(WAIT, 'utf8')).slice(1).map(r => r[0]));
+    if (waiting.has(them.username)) continue;
+    if (!o.send) { toOwner.push(`@${them.username} would go to the waiting list (cap ${CAP} reached)`); continue; }
+    if (!weReplied) await ig.post('me/messages', { recipient: JSON.stringify({ id: them.id }), message: JSON.stringify({ text: FULL_TEXT }) });
+    appendFileSync(WAIT, [them.username, emails.join(' '), notes, theirs[0].created_time, weReplied ? 'by hand' : new Date().toISOString()].map(csvCell).join(',') + '\n');
+    console.log(`waiting list + "full" reply: @${them.username} ${emails.join(' ')}`);
+    continue;
+  }
   if (!k) {
     known.set(them.username, { email: emails.join(' '), replied: '' });
     appendFileSync(CSV, [them.username, emails.join(' '), notes, theirs[0].created_time, ''].map(csvCell).join(',') + '\n');
@@ -83,5 +100,6 @@ for (const c of convs) {
     writeFileSync(CSV, rows.filter(r => r.length > 1).map(r => r.map(csvCell).join(',')).join('\n') + '\n');
   }
 }
+if (known.size + OFFSET >= CAP) console.log(`CAP REACHED: ${known.size} in the list + ${OFFSET} by e-mail = ${known.size + OFFSET} of ${CAP}. Owner: delete the Story now.`);
 console.log(`${new Date().toISOString().slice(0, 16)}Z · ${known.size} testers in ${CSV}${newTesters.length ? `\nnew: ${newTesters.join('\n     ')}` : ' · none new'}`);
 if (toOwner.length) console.log(`for the owner (no e-mail, not answered):\n  ${toOwner.join('\n  ')}`);

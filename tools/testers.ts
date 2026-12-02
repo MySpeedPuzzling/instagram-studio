@@ -65,6 +65,8 @@ for (const c of convs) {
   const weReplied = msgs.some((m: any) => (m.from?.id === me.user_id || m.from?.username === me.username) && m.created_time > (theirs.at(-1)?.created_time ?? ''));
   const notes = theirs.map((m: any) => (m.message ?? '').replace(EMAIL, '').trim()).filter(Boolean).join(' / ');
   if (!emails.length) {
+    // already on the list (after the Story is archived or deleted, Instagram returns its replies with empty text)
+    if (known.has(them.username)) continue;
     if (storyReply || theirs.length) toOwner.push(`@${them.username}${storyReply ? ' (Story reply)' : ''}: ${theirs.map((m: any) => m.message ?? '[attachment]').join(' / ')}`);
     continue;
   }

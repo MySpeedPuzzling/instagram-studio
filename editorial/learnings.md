@@ -2,6 +2,17 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 7 at +48 h (2026-12-02; report `content/reports/weekly7-check-48h.md`)
+- **Ep. 7 ended day 2 at reach 433 (0.40× the carousel median 1073), half of eps. 5/6 at the same age (840/864).**
+  Day 2 added +35 (ep. 6 +164, ep. 5 +77). 0 sends, 1 save, 0 follows, 9 profile visits in 48 h; likes 11.3 % of
+  reach, the series' highest. Eps. 1–6 ended in a narrow band (794–1284 lifetime, median ~1030), so ep. 7 is a
+  different level, not a weak episode. n = 1: the cause (no non-follower distribution, no sends, the 10-slide length,
+  the new slides) can't be separated; the app's follower/non-follower split is the missing number.
+- **The question on the records slide got 0 answers in 48 h**, like the questions in eps. 5–6: Weekly comments come
+  only from people cheering featured players. A question at the end of a 10-slide recap doesn't draw answers (n = 3).
+- **Correction to "every Weekly episode is below the carousel median":** against today's median 1073, ep. 1 (1284)
+  is above and ep. 4 (1073) level; 5 of 7 are below.
+
 ## Weekly Numbers ep. 7 at +23.5 h (2026-12-01; report `content/reports/weekly7-check-24h.md`)
 - **The first 10-slide episode stalled: reach 398 at +23.5 h (0.37× the carousel median 1071)**, about half of eps.
   5 and 6 at the same age (763, 700) and the lowest +24 h reading of any carousel with a same-age number. 343 by

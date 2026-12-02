@@ -2,7 +2,15 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Wed 2 Dec ~01:20): Android testers Story PUBLISHED through the API**
+`docs/backlog.md` (what to do next). **Newest (Wed 2 Dec ~17:55, unattended +48 h check of Weekly ep. 7,
+`content/reports/weekly7-check-48h.md`):** reach **433 at +48.0 h = 0.40× the carousel median 1073**, half of eps.
+5/6 at the same age (840/864); **day 2 added only +35**. 0 sends, 1 save, 0 follows, 9 profile visits, likes 11.3 %
+(series high: reads as shown mostly to followers; the split isn't in the API). Eps. 1–6 ended at 794–1284, so ep. 7
+is a different level. The records-slide question: 0 answers. The new slides show no sign of helping; n = 1, can't be
+separated from the 10-slide length or missing non-follower reach. **Pins kept** (weakest pin 2477 reach / 33 follows;
+ep. 7 is a dated recap). No new comments; 3 ep. 7 tag replies + 2 older ones still proposed. Recommendation for ep. 8
+(Mon 7 Dec): back to 8 slides, keep the records slide, ~15:00, Story the same evening. Owner: check ep. 7's
+follower/non-follower reach in the app. No more checks for ep. 7. **Before that (Wed 2 Dec ~01:20): Android testers Story PUBLISHED through the API**
 (https://www.instagram.com/stories/myspeedpuzzling/4042895264234564523, draft `2026-12-02-story-android-testers`, lab
 AT1): the first Story the publisher posted itself (Story support added: 9:16 JPEG or MP4 3–60 s with baked-in audio,
 no caption or stickers, crash recovery via me/stories; runbook updated). 12 s loop: 14 pieces drop into a phone while

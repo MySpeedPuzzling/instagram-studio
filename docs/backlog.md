@@ -43,10 +43,17 @@ Updated 2026-10-17.
 - [x] `check-weekly7-24` done Tue 1 Dec ~17:25 (+23.5 h): reach **398** (0.37× median 1071; eps. 5/6 had 763/700 at
       the same age), stalled during Tuesday (+55); **0 sends**, 0 follows, 1 save, 3 tag comments, 0 answers to the
       question, likes 11.8 %. No per-slide data in the API. Report `content/reports/weekly7-check-24h.md`.
+- [x] `check-weekly7-48` done Wed 2 Dec ~17:55 (+48.0 h): reach **433** (0.40× median 1073; eps. 5/6 had 840/864),
+      day 2 only +35; 0 sends, 1 save, 0 follows, likes 11.3 %, question 0 answers. **Pins kept** (weakest pin 2477 /
+      33 follows). Report `content/reports/weekly7-check-48h.md`. No more checks; judge at +7 d in the 7 Dec review.
 - [ ] Owner: in the app, ep. 7 → View insights → Reach: followers vs non-followers. If nearly all followers, rethink
-      the 10-slide recap before ep. 8 (Mon 7 Dec). The `check-weekly7-48` run Wed 2 Dec 17:55 gives the day-2 number.
-- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel and the 3
-      tag comments on Weekly ep. 7 (replies in `content/reports/weekly7-check-24h.md`; still open at 17:25).
+      the 10-slide recap before ep. 8 (Mon 7 Dec).
+- [ ] **Ep. 8 (Mon 7 Dec): decide the length.** Recommendation from the +48 h check: back to 8 slides (keep the
+      records slide; merge events + new in the app, or drop an older slide), ~15:00, Story the same evening. If reach
+      returns to ~900, the length was the problem (n = 1 each, a hunch).
+- [ ] Owner: reply to the import-praise comment in the "I bet you it's @…" thread on the clubs carousel, the 3 tag
+      comments on Weekly ep. 7 and the Teamwork "slower in pair" comment (replies in
+      `content/reports/weekly7-check-48h.md`; still open at 2 Dec 17:55).
 - [ ] Owner: **no week-48 Story was posted** (no Story in any of the 5 pulls since Mon 20:10; none since 16 Nov).
       Weeks 47 and 48 had no Story; the "own music at a normal hour" test moves to week 49.
 - [ ] Next funny-facts carousel: send line names *another* person and why (not a trait of the reader); keep one

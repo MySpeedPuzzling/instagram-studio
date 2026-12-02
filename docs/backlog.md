@@ -511,6 +511,7 @@ Design `docs/ideas/advent-of-puzzle.md`, evidence `research_notes/…/giveaways_
 - [ ] Insights page follow-ups: tidy the tags on old drafts (series/mechanic spelt consistently) so the group tables are cleaner; a small growth chart per post once a few weeks of twice-daily snapshots exist.
 
 ## 2026-11-25: "Puzzle o'clock" Reel (demo, owner: "some random Reel for the audience")
-- [ ] Draft `2026-11-25-reel-owls` in review (23 s; 24-hour dial of stopwatch starts from `bs-stopwatch-hours`, peak 20:00, 12 starts 02–05; closing card paper-cut owl, lab OW1 Z-Image Turbo seed 402, run on battery with the owner's ComfyUI OK). `node tools/motion.ts owls <id> [--fresh]`.
-- [ ] Music: no bed yet. Brief: lo-fi night jazz / soft clock-tick groove, quiet start under the sweep, the drop on the peak-hour flash (`key` cue ~4.45 s), sleepy owl outro. ACE-Step run only after the owner's go; then `tools/sound.ts`.
-- [ ] Data is from 25 Nov 16:25 UTC: re-run with `--fresh` if it goes out after 26 Nov ~16:00.
+- [x] Draft `2026-11-25-reel-owls` v2 **published Wed 2 Dec ~21:00** (https://www.instagram.com/reel/DgdXSlEBDaY/), after fresh data, a three-model review and music BR6 A night jazz s202 (owner's pick of 4; lab gallery `/content/labs/BR6/`).
+- [ ] Checks: `check-owls-24` Thu 3 Dec 21:00 → `content/reports/owls-check-24h.md`; `check-owls-48` Fri 4 Dec 21:05 (pin verdict) → `owls-check-48h.md`. Read both and tell the owner.
+- [ ] Owner: say whether BR6 A night jazz s202 joins the house library (a cozy night bed). B lullaby beds had silent gaps (ACE-Step XL: 3 of 4 beds failed QA under memory pressure; next time run with Docker off).
+- [ ] Idea from the review (Opus/Sonnet): a puzzle-piece ring version of the dial, or a puzzle on the owl's desk, for a sequel.

@@ -334,3 +334,9 @@ young). Posts are 2–12 days old, so the youngest will still grow. n = 4 per fo
   (no morphing) but soft at 480p; too slow for routine use on the M3 Max.
 - Prompt words "no puzzle pieces" made puzzles appear (no negative prompt in the Turbo graph): 3 of 8 paper stills had
   puzzle cuts. Leave puzzle words out entirely.
+
+- **A call-to-action Story with a concrete ask and a reply-only action beat every earlier Story on replies** (2 Dec
+  2026, Android testers Story, n = 1): 36 replies and 45 shares from 278 reach in 6.9 h, published by the API at
+  01:18 with baked-in music; the spreadsheets call (13 Nov) had 1 reply from 489 reach. Hunch: a small, specific
+  thing to give (your Google Play e-mail) for something people want early (the app) works, and the open "you" slot
+  framed it as an invitation. The 40-tester cap was reached in ~8 h, mostly overnight Europe/US.

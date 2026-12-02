@@ -11,10 +11,16 @@ Updated 2026-10-17.
       Story published by `src/publish/publish.ts` (Story support added the same night). 12 s loop (lab AT1), music
       BR5-B-cozy-build-xl-turbo-s303 (owner's pick of 4), recap SFX, signature S1-fall-5321. Facts from the app session
       (branch mobile-apps): 15+ testers, 14 days, Android 9+, Google Play e-mail; iPhone "coming too". Check
-      `check-android-story` Wed 2 Dec 23:45 → `content/reports/android-story-check.md`.
-- [ ] **Owner: collect the tester e-mails** from Story replies (DMs) and e-mail, pass them to the app team (goal 15–20,
-      Google's minimum is 12 for 14 days). Optional: add the Story to a highlight (the API can't), or re-share it in an
-      evening slot if replies are few (it went out at 01:18).
+      **Archived by the owner ~09:00 on 2 Dec at the 40-tester cap** (check `check-android-story` removed: the API
+      can't read an archived Story). Last live snapshot (+6.9 h): reach 278, views 489, **36 replies**, **45 shares**,
+      4 profile visits, 0 follows; exits 94, taps forward 213. Testers: 39 of the owner's cap of 40 by ~09:00
+      (35 by Story reply + 4 by e-mail), every one thanked automatically by `tools/testers.ts` (CSV in ~/Documents,
+      outside the repo); later volunteers go to a waiting list with a "we're full" reply. E-mail volunteers got
+      Mailordomo drafts #461–#464 (owner approves).
+- [ ] **Owner: pass ~/Documents/MSP Android testers.csv to the app team** and send the invites (promised "tomorrow /
+      later today" in the DM thank-yous and "within 24 hours" in the e-mails). Drafted Instagram replies still wait
+      for the owner's OK (@viki_puzzles iPhone question, @puzzle_bites, @btriz.puzzling, @wiktord.puzzler,
+      @peacepuzzlepieces, @brun0fernandes, @blackcatpuzzles).
 - [ ] Owner: listen to BR5 (`content/labs/BR5/out/`) and say whether the cozy-build bed should join the house library.
 
 - [ ] **Humanizer pass, first weeks (from 1 Dec):** every text now goes through the global `humanizer` skill

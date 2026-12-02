@@ -1,0 +1,26 @@
+{
+ "note": "BR6: Reel 'Puzzle o'clock' (night owls, 22.9 s loop). Beats: the splash holds, a hand sweeps a 24-hour dial and the bars of stopwatch starts fill two hours per tick (0.38-4.05, one tick every 0.333 s: an eighth-note triplet feel at 80 BPM is close enough, the ticks are SFX-free); the key cue 4.45 is the drop: the 8 pm bar lights up coral (busiest hour); the peak lines rise one by one (5.5); the night corner (2-5 am, 12 starts) counts up at 11.2 (key + 9 beats at 80 BPM); the paper-cut owl scene and the question arrive at 16.4 (key + 4 bars at 80 BPM, 50 ms off), calm outro under the question that ends on the last frame, then the 0.6 s rewind loops it. Mood: evening cosiness, a little playful and nerdy, a wink at night owls; never spooky, never celebratory pop. A = late-night lo-fi jazz with a clock tick; B = a sleepy pizzicato/celesta clock groove.",
+ "directions": {
+  "A-night-jazz": {
+   "caption": "late-night lo-fi jazz, soft felt piano, mellow upright bass, brushed drums, a quiet ticking clock as the rhythm, starts with only the ticking clock and piano, warm full groove after the build, cozy evening mood, soft tape texture, sleepy calm descending ending, instrumental",
+   "bpm": 80,
+   "key": "D minor",
+   "tags": ["[Intro - ticking clock and piano, short]", "[Build - rising]", "[Drop - warm jazz groove]", "[Breakdown - light piano]", "[Outro - sleepy, calm, descending]", "[Fade Out]"],
+   "duration": 30,
+   "seeds": [202, 303],
+   "use": "Owls Reel (24-hour dial, peak at 8 pm, night owls)"
+  },
+  "B-clock-lullaby": {
+   "caption": "gentle playful night music, pizzicato strings, celesta and marimba, soft wooden clock ticks as the rhythm, mellow bass, starts sparse with only the ticks, builds steadily, warm bright groove after the build, cozy and a little mischievous, calm lullaby ending that slows down, instrumental",
+   "bpm": 80,
+   "key": "F major",
+   "tags": ["[Intro - clock ticks, sparse, short]", "[Build - layer by layer]", "[Drop - warm groove]", "[Breakdown - celesta]", "[Outro - lullaby, slowing down]", "[Fade Out]"],
+   "duration": 30,
+   "seeds": [202, 303],
+   "use": "Owls Reel (cozy, playful night owls)"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 30
+}

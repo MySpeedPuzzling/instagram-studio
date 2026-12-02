@@ -2,7 +2,15 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Tue 1 Dec ~17:25, unattended +24 h check of Weekly ep. 7,
+`docs/backlog.md` (what to do next). **Newest (Wed 2 Dec ~01:20): Android testers Story PUBLISHED through the API**
+(https://www.instagram.com/stories/myspeedpuzzling/4042895264234564523, draft `2026-12-02-story-android-testers`, lab
+AT1): the first Story the publisher posted itself (Story support added: 9:16 JPEG or MP4 3–60 s with baked-in audio,
+no caption or stickers, crash recovery via me/stories; runbook updated). 12 s loop: 14 pieces drop into a phone while
+the coral "you" piece hovers over its open slot; "15+ testers needed", "14 days with the app installed", Android 9+,
+"Reply to this Story with the e-mail of your Google Play account" or e-mail. Facts from the app session
+(speedpuzzling-cz, branch mobile-apps). Three-model review fixed the "already full" misread. Music written for it
+(BR5, ACE-Step XL, 4 beds, ~3 min each, ran with Docker up: swap 28 GB after); owner picked B cozy s303. Owner collects
+the e-mails by hand for the app team. Check `check-android-story` Wed 2 Dec 23:45. **Before that (Tue 1 Dec ~17:25, unattended +24 h check of Weekly ep. 7,
 `content/reports/weekly7-check-24h.md`):** the first 10-slide episode **stalled: reach 398 at +23.5 h = 0.37× the
 carousel median 1071**, about half of eps. 5/6 at the same age (763/700) and the lowest +24 h carousel reading we
 have; only +55 during Tuesday. **0 sends** (first time), 0 follows, 1 save, 3 tag comments (unanswered, replies

@@ -6,6 +6,17 @@ Updated 2026-10-17.
 
 ## Now
 
+- [x] **Android testers Story `2026-12-02-story-android-testers` PUBLISHED 2 Dec ~01:18 Prague through the API**
+      (https://www.instagram.com/stories/myspeedpuzzling/4042895264234564523, media 18121339151008166): the first
+      Story published by `src/publish/publish.ts` (Story support added the same night). 12 s loop (lab AT1), music
+      BR5-B-cozy-build-xl-turbo-s303 (owner's pick of 4), recap SFX, signature S1-fall-5321. Facts from the app session
+      (branch mobile-apps): 15+ testers, 14 days, Android 9+, Google Play e-mail; iPhone "coming too". Check
+      `check-android-story` Wed 2 Dec 23:45 → `content/reports/android-story-check.md`.
+- [ ] **Owner: collect the tester e-mails** from Story replies (DMs) and e-mail, pass them to the app team (goal 15–20,
+      Google's minimum is 12 for 14 days). Optional: add the Story to a highlight (the API can't), or re-share it in an
+      evening slot if replies are few (it went out at 01:18).
+- [ ] Owner: listen to BR5 (`content/labs/BR5/out/`) and say whether the cozy-build bed should join the house library.
+
 - [ ] **Humanizer pass, first weeks (from 1 Dec):** every text now goes through the global `humanizer` skill
       (`msp-captions`). Watch the owner's caption edits (`caption_author: human`): if they undo humanizer changes
       (e.g. put back a playful fragment), add that as an MSP override in `msp-captions`. Updating the skill: `git -C

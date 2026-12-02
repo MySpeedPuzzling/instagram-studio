@@ -97,7 +97,11 @@ first: both apply to every draft.
    "Media ID is not available", after checking the post didn't go out. Verify afterwards: one new post on the account,
    carousel slide count, caption; photo tags can only be checked in the app.
 4. **Photo tags:** `slides[i].user_tags = [{ username, x, y }]` (0–1 from the left/top), e.g. the brand on slide 1.
-5. **Stories** are posted by hand (stickers can't be added via the API). The draft tool renders the frames; give the
+5. **Stories without stickers are published by the API** (since 2 Dec 2026): a draft with `format: story` and one
+   slide (a 9:16 JPEG, or an MP4 3–60 s with the music baked in by `tools/sound.ts` / `lab/music/fit.py`), no caption,
+   `facts.json` (`{"no_data": true}` when it has no numbers). Every word is in the frame; the call to action is "Reply
+   to this Story" (= a DM) or an e-mail. One draft per Story frame. **Stories with stickers** (poll, link) are posted
+   by hand (stickers can't be added via the API). The draft tool renders the frames; give the
    owner the image links (LAN URL + token), a guide image with a life-size sticker, and step-by-step instructions
    (which sticker, exact text, where to place it). Use a **poll** (not a quiz) when the answer comes later. Post the
    feed post first, then the Story. Bands: key text and stickers in y 200–1720.

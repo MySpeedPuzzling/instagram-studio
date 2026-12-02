@@ -13,14 +13,15 @@ Updated 2026-10-17.
       (branch mobile-apps): 15+ testers, 14 days, Android 9+, Google Play e-mail; iPhone "coming too". Check
       **Archived by the owner ~09:00 on 2 Dec at the 40-tester cap** (check `check-android-story` removed: the API
       can't read an archived Story). Last live snapshot (+6.9 h): reach 278, views 489, **36 replies**, **45 shares**,
-      4 profile visits, 0 follows; exits 94, taps forward 213. Testers: 39 of the owner's cap of 40 by ~09:00
-      (35 by Story reply + 4 by e-mail), every one thanked automatically by `tools/testers.ts` (CSV in ~/Documents,
-      outside the repo); later volunteers go to a waiting list with a "we're full" reply. E-mail volunteers got
-      Mailordomo drafts #461–#464 (owner approves).
+      4 profile visits, 0 follows; exits 94, taps forward 213. **Final tester count (DM loop ended 2 Dec 13:37):
+      40 of the owner's cap of 40** (35 by Story reply + 5 by e-mail), plus 1 volunteer thanked by hand whose e-mail
+      is still missing; waiting list empty. Story-reply testers were thanked automatically by `tools/testers.ts`
+      (CSV in ~/Documents, outside the repo); e-mail volunteers got Mailordomo drafts #461–#465 (#461–#464 sent by
+      the owner, #465 waits for approval).
 - [ ] **Owner: pass ~/Documents/MSP Android testers.csv to the app team** and send the invites (promised "tomorrow /
-      later today" in the DM thank-yous and "within 24 hours" in the e-mails). Drafted Instagram replies still wait
-      for the owner's OK (@viki_puzzles iPhone question, @puzzle_bites, @btriz.puzzling, @wiktord.puzzler,
-      @peacepuzzlepieces, @brun0fernandes, @blackcatpuzzles).
+      later today" in the DM thank-yous and "within 24 hours" in the e-mails). 7 drafted Instagram replies to
+      questions (iPhone, Android version, a partner's phone, different e-mails) still wait for the owner's OK in the
+      2 Dec session; add the missing volunteer's e-mail to the CSV when the owner has it.
 - [ ] Owner: listen to BR5 (`content/labs/BR5/out/`) and say whether the cozy-build bed should join the house library.
 
 - [ ] **Humanizer pass, first weeks (from 1 Dec):** every text now goes through the global `humanizer` skill

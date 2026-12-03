@@ -2,6 +2,20 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Owls Reel "Puzzle o'clock" at +24 h (2026-12-03; report `content/reports/owls-check-24h.md`)
+- **Reach 719 at +24.0 h = 0.90× the 2026 Reel median (798)**, the best November Reel at the same age (Unlucky 13
+  576, 300M 531), but 0.35× the October Reels (~2080). If day 2 adds the usual 31–42 %, it ends ~940–1020, under the
+  3-Reel test bar of 1260. Test: 1 of 3 Reels done, probably a miss (n = 1).
+- **Watching was among our best:** avg watch 10.1 s of 23 s (44 %, second to 1000 vs 500's 51 %), skip rate 46.0 %
+  (best follower Reels 45.5–46.1 %), 1.67 views per person on the loop. A good opening didn't bring reach, so the
+  limit was distribution beyond followers (not measurable via the API).
+- **The one-number question doesn't carry to Reels:** 0 comments in 24 h, with the question on the end card and in
+  the caption (carousels with the same mechanic: 9 at +24 h and 60). Regular Reels have drawn 0–12 comments, 7 of 9
+  at 0–3. Belief (n = 9 Reels, hunch on the mechanic): ask questions on carousels, not Reels.
+- **A send line that names a rare person gets nothing:** "your night-owl puzzle buddy" → 0 sends of 719, and the Reel
+  itself shows night owls are rare (12 starts 2–5 am). Hunch (n = 1), adds to the clubs lesson: name someone else
+  that most viewers actually have.
+
 ## Weekly Numbers ep. 7 at +48 h (2026-12-02; report `content/reports/weekly7-check-48h.md`)
 - **Ep. 7 ended day 2 at reach 433 (0.40× the carousel median 1073), half of eps. 5/6 at the same age (840/864).**
   Day 2 added +35 (ep. 6 +164, ep. 5 +77). 0 sends, 1 save, 0 follows, 9 profile visits in 48 h; likes 11.3 % of

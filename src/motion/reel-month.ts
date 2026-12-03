@@ -22,7 +22,7 @@ import sharp from 'sharp';
 import { STICKER_STORY_SAFE, X0, f1, frame, type Variant } from '../design/house.ts';
 import { escapeHtml as h, fmtInt } from '../design/page.ts';
 import { colourField, pieceCells, tileUrl, type Cell } from '../posts/mosaic.ts';
-import type { MonthBox, MonthlySpec } from '../posts/monthly.ts';
+import { record, type MonthBox, type MonthlySpec } from '../posts/monthly.ts';
 import { FRAMES } from '../render/render.ts';
 import { ROOT } from '../render/server.ts';
 import { composition } from './kit.ts';
@@ -166,7 +166,12 @@ export function reelMonthMotion(v: Variant, r: ReelMonthSpec, o: { story?: boole
       </div>`,
     };
   });
-  const fact = `<p id="fact" class="mm-c mm-beat" style="top:300px; visibility:hidden"><span><b class="hot">${fmtInt(s.results)}</b> puzzles logged<br>in ${month}</span></p>`;
+  // The one fact is the month's record: results (October 2026) or puzzlers who took part (November 2026).
+  const rec = record(s);
+  const factHtml = rec.isRecord && rec.metric === 'participants'
+    ? `<b class="hot">${fmtInt(s.participants)}</b> puzzlers,<br>the most ever`
+    : `<b class="hot">${fmtInt(s.results)}</b> puzzles logged<br>in ${month}`;
+  const fact = `<p id="fact" class="mm-c mm-beat" style="top:300px; visibility:hidden"><span>${factHtml}</span></p>`;
   const cue = story ? `<p class="mm-c mm-cue" style="top:${STORY_FLOOR - 50}px">The full ${month} report <span class="hot">↓</span></p>` : '';
   const body = `${splash}${board}${homeWrap}${rings}${freeLayer}${boxes.map(b => b.html).join('')}${fact}${cue}`;
   const frameHtml = `<div class="bare">${frame({ ground: 'navy', kind: 'story', kicker: `${month} in ${fmtInt(n)} puzzles`, device: v.device, src: 'myspeedpuzzling.com', rows: { headTop: 296 }, masthead: true, body })}</div>`;

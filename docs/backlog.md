@@ -6,6 +6,15 @@ Updated 2026-10-17.
 
 ## Now
 
+- [x] **November monthly report PUBLISHED Thu 3 Dec ~01:20 Prague** (https://www.instagram.com/p/Dgd0-YBCFVv/, `2026-12-03-monthly`,
+      5 slides, 0 QA errors, lint clean, tags @ravensburgerglobal on slides 3–4). Checks `check-monthly11-24` Fri 4 Dec
+      01:25 (+ Story) and `check-monthly11-48` Sat 5 Dec 01:30 (pin verdict).
+- [ ] **Owner: post the November Story Thu 3 Dec morning** (`content/drafts/2026-12-03-monthly/stories/story-month.mp4`,
+      guide `story-month-sticker-guide.jpg`): link sticker to https://www.instagram.com/p/Dgd0-YBCFVv/ centred at
+      y 1500–1630, then add to Recaps and remove the October monthly Story. Music: owner's call (generate a bed or add one in the app).
+- [ ] Monthly recap next: run `node tools/draft.ts monthly` on Fri 1 Jan (December); the builder picks the record type itself.
+- [ ] Monthly Reel as a regular Reel? Not made for November (Trial Reels dropped in the 1 Dec review; the Story carries the animation).
+
 - [x] **Android testers Story `2026-12-02-story-android-testers` PUBLISHED 2 Dec ~01:18 Prague through the API**
       (https://www.instagram.com/stories/myspeedpuzzling/4042895264234564523, media 18121339151008166): the first
       Story published by `src/publish/publish.ts` (Story support added the same night). 12 s loop (lab AT1), music
@@ -116,7 +125,7 @@ Updated 2026-10-17.
 - [ ] Reel watch-time at 57 s vs earlier 30–40 s Reels → learnings after the checks.
 - [ ] Ideas kept from the 13 Nov brainstorm: pile-of-shame Black Friday sequel (27 Nov), night owls, re-run the pile Trial Reel with the 929-box wall in frame 1, edges-first poll Story.
 - [x] Weekly Numbers ep. 3 published 2 Nov 19:59 (https://www.instagram.com/p/DfQAZ3yCMhw/). Story posted 2 Nov evening. Next: Story insights before Tue 3 Nov evening; post insights Wed 4 Nov ~20:00 (`node tools/insights.ts`).
-- [ ] Monthly report: "puzzlers" counts only who logged a result (`monthly-totals`); switch to everyone who took part, like the weekly (2 Nov).
+- [x] Monthly report: "puzzlers" now counts everyone who took part (`monthly-totals.participants`, `monthly-history.participants`, 3 Dec).
 - [ ] Weekly: week total (weekly-totals) and the day chart differ by ~3 solves (results logged before the week began but finished in it count in one, not the other); align the two filters.
 - [x] Weekly ep. 4 published 9 Nov ~20:25 (https://www.instagram.com/p/DfiE1_1ERhA/), owner picked the boxes cover (B).
 - [x] Boxes cover is the weekly default (`weekly-rc1`, 9 Nov).

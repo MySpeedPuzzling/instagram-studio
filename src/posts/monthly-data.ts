@@ -11,6 +11,7 @@ export async function buildMonthlySpec(o: { fresh: boolean; note?: string }): Pr
   const names = ['monthly-totals', 'monthly-history', 'monthly-boxes'] as const;
   const q = Object.fromEntries(names.map(n => [n, query(n, { fresh: o.fresh })])) as Record<typeof names[number], QueryResult>;
   const t = q['monthly-totals'].rows[0];
+  if (!t?.participants) throw new Error('monthly: monthly-totals has no participants column (re-run --fresh)');
   const month = t?.month_start.slice(0, 7);
   if (!t || q['monthly-boxes'].rows.length < 1000 || !q['monthly-history'].rows.some(r => r.month === month)) throw new Error('monthly: a query came back incomplete');
   const imgs = await fetchBoxes(q['monthly-boxes'].rows.map(r => r.image), 'puzzle_medium');
@@ -22,9 +23,9 @@ export async function buildMonthlySpec(o: { fresh: boolean; note?: string }): Pr
   const asOf = new Date(q['monthly-totals'].queried_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Prague' });
   const spec: MonthlySpec = {
     key: 'month', month,
-    results: num(t.results), puzzlers: num(t.puzzlers), puzzles: num(t.puzzles), pieces: num(t.pieces), hours: num(t.hours),
+    results: num(t.results), puzzlers: num(t.puzzlers), participants: num(t.participants), puzzles: num(t.puzzles), pieces: num(t.pieces), hours: num(t.hours),
     countries: num(t.countries), newPuzzlers: num(t.new_puzzlers), personalBests: num(t.personal_bests), resultsYearAgo: num(t.results_year_ago),
-    history: q['monthly-history'].rows.map(r => ({ month: r.month, results: num(r.results) })),
+    history: q['monthly-history'].rows.map(r => ({ month: r.month, results: num(r.results), participants: num(r.participants) })),
     boxes, tones, note: o.note, src: `Data: myspeedpuzzling.com · ${asOf}`,
   };
   return { spec, facts: q };

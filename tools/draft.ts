@@ -27,7 +27,7 @@ import { aboutAlt, aboutSlides, plus, tens } from '../src/posts/about.ts';
 import { buildAboutSpec } from '../src/posts/about-data.ts';
 import { weeklyAlt, weeklyCaption, weeklyNames, weeklySlides, weeklyStories, weeklyTags, type Segment } from '../src/posts/weekly.ts';
 import { buildWeeklySpec } from '../src/posts/weekly-data.ts';
-import { monthlyAlt, monthlyCaption, monthlySlides } from '../src/posts/monthly.ts';
+import { monthlyAlt, monthlyCaption, monthlySlides, monthlyTags } from '../src/posts/monthly.ts';
 import { buildMonthlySpec } from '../src/posts/monthly-data.ts';
 import { fasterAlt, fasterSlides, fasterStories, type Contender, type FasterSpec } from '../src/posts/faster.ts';
 import { buildTierSpec, tierAlt, tierCaption, tierSlides } from '../src/posts/tier-list.ts';
@@ -83,7 +83,7 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
   // Monthly recap (owner 2026-11-01): carousel on the 1st, built on the DL4 colour mosaic (H4-26/27/28).
   monthly: async () => {
     // Owner's context for the month's caption (owner 2026-11-01: the October jump came from achievement backfills).
-    const NOTES: Record<string, string> = { '2026-10': 'Many of you also logged older solves to earn badges 🏅' };
+    const NOTES: Record<string, string> = { '2026-10': 'Many of you also logged older solves to earn badges 🏅', '2026-11': '' };
     const prevMonth = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
     const { spec, facts } = await buildMonthlySpec({ fresh: !process.argv.includes('--cached'), note: NOTES[prevMonth] });
     activateVariant(HOUSE);
@@ -93,7 +93,7 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
     return {
       id: `${new Date().toISOString().slice(0, 10)}-monthly`, title: `Monthly report, ${spec.month}`, pillar: 'data', format: 'carousel',
       tags: { series: 'monthly-report', season: 1, episode: (y - 2026) * 12 + m - 9, slot: 'monthly-recap', mechanic: 'recap+find-yours', template: 'monthly-mosaic', style: 'H4', month: spec.month },
-      facts, slides, alt: monthlyAlt(spec), caption: monthlyCaption(spec), captionPillar: 'carousel',
+      userTags: monthlyTags(spec), facts, slides, alt: monthlyAlt(spec), caption: monthlyCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['puzzles', 'puzzling'], properNouns: [spec.boxes[0].puzzle],
     };
   },

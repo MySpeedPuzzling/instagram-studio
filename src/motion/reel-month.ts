@@ -264,6 +264,9 @@ D.boxes.forEach((bx, k) => {
 });
 
 // ---- burst, the one fact, edges first, the colour waves
+cue('key', T.burst, { what: 'the boxes burst' });
+cue('reveal', T.fill, { what: 'the colour waves fill the piece' });
+cue('outro', T.done, { what: 'the piece is complete' });
 drive({ burst: 1 }, T.burst, 0.8);
 show('#fact', T.fact, 0.01);
 tl.fromTo('#fact', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)', immediateRender: false }, T.fact);

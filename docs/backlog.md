@@ -11,7 +11,9 @@ Updated 2026-10-17.
       01:25 (+ Story) and `check-monthly11-48` Sat 5 Dec 01:30 (pin verdict).
 - [ ] **Owner: post the November Story Thu 3 Dec morning** (`content/drafts/2026-12-03-monthly/stories/story-month.mp4`,
       guide `story-month-sticker-guide.jpg`): link sticker to https://www.instagram.com/p/Dgd0-YBCFVv/ centred at
-      y 1500–1630, then add to Recaps and remove the October monthly Story. Music: owner's call (generate a bed or add one in the app).
+      y 1500–1630, then add to Recaps and remove the October monthly Story. **Post `story-month-sound.mp4`** (music baked in:
+      BR7 B cozy-recap s303, owner OK'd the generation 3 Dec ~01:40; alternative `story-month-sound-alt.mp4` = A colour-sort
+      s303; gallery /content/labs/BR7/). Don't add Instagram music on top. Then tell Claude which bed you kept (house library).
 - [ ] Monthly recap next: run `node tools/draft.ts monthly` on Fri 1 Jan (December); the builder picks the record type itself.
 - [ ] Monthly Reel as a regular Reel? Not made for November (Trial Reels dropped in the 1 Dec review; the Story carries the animation).
 

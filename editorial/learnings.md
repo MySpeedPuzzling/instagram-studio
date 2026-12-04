@@ -14,6 +14,16 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
 - **October has no +24 h snapshot** (store starts at +11 d), so monthly-vs-monthly comparisons at the same age wait
   for January.
 
+## Owls Reel "Puzzle o'clock" at +48 h (2026-12-04; report `content/reports/owls-check-48h.md`)
+- **Reach 785 at +48.1 h = 0.98× the 2026 Reel median (798)**, 0.38× the October Reels (~2080), 62 % of the 1260
+  test bar; likely ends ~850–950. **3-Reel test: Reel 1 misses**, so Reels 2 and 3 both need 1260.
+- **Day 2 grew by the same share as every November Reel (+9–10 %)**: a better day 1 doesn't change the shape. The
+  Reels since 29 Oct all flatten after ~36 h (hunch, n = 3 at this age).
+- **Questions on Reels: 0 comments at +48 h** (end card + caption). Adds to the +24 h belief; still n = 1 for the
+  mechanic.
+- Day 2 brought the only send and save (1 each, 0.13 %). Account follower pace unchanged (~3 a day); follows per Reel
+  aren't returned, so a Reel's effect on growth can't be measured via the API.
+
 ## Owls Reel "Puzzle o'clock" at +24 h (2026-12-03; report `content/reports/owls-check-24h.md`)
 - **Reach 719 at +24.0 h = 0.90× the 2026 Reel median (798)**, the best November Reel at the same age (Unlucky 13
   576, 300M 531), but 0.35× the October Reels (~2080). If day 2 adds the usual 31–42 %, it ends ~940–1020, under the

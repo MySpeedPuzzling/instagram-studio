@@ -22,7 +22,7 @@ Updated 2026-10-17.
 - [ ] **Next monthly (Fri 1 Jan): afternoon slot, Story the same day, not within hours of another post** (November: 01:20,
       4 h after a Reel, no Story → 490 at +24 h; October: 13:25 → 1341).
 - [ ] **Owner: Owls Reel follower / non-follower split** in the app (Reel → View insights); the API doesn't give it.
-- [ ] **3-Reel test, Reels 2 and 3** (Owls = Reel 1: 719 at +24 h, likely ~940–1020 final, under 1260): build them with
+- [ ] **3-Reel test, Reels 2 and 3 must BOTH clear 1260** (Owls = Reel 1: 785 at +48 h, likely ~850–950 final, a miss): build them with
       the payoff number on screen in the first second, ~30 s; no comment question on Reels; a send line naming someone
       most viewers have.
 - [ ] Monthly recap next: run `node tools/draft.ts monthly` on Fri 1 Jan (December); the builder picks the record type itself.
@@ -535,6 +535,6 @@ Design `docs/ideas/advent-of-puzzle.md`, evidence `research_notes/…/giveaways_
 ## 2026-11-25: "Puzzle o'clock" Reel (demo, owner: "some random Reel for the audience")
 - [x] Draft `2026-11-25-reel-owls` v2 **published Wed 2 Dec ~21:00** (https://www.instagram.com/reel/DgdXSlEBDaY/), after fresh data, a three-model review and music BR6 A night jazz s202 (owner's pick of 4; lab gallery `/content/labs/BR6/`).
 - [x] `check-owls-24` ran Thu 3 Dec 21:00 → `content/reports/owls-check-24h.md`: reach 719 (0.90× Reel median 798), 0 comments, 0 sends, avg watch 10.1 s of 23 s, skip 46.0 %.
-- [ ] `check-owls-48` Fri 4 Dec 21:05 (pin verdict) → `owls-check-48h.md`. Read it and tell the owner.
+- [x] `check-owls-48` ran Fri 4 Dec 21:05 → `content/reports/owls-check-48h.md`: reach 785 (0.98× Reel median 798, 62 % of the 1260 test bar, likely ends ~850–950), 1 send, 1 save, 0 comments, avg watch 10.4 s, skip 45.4 %; pins kept. Tell the owner at the next session. No more checks.
 - [ ] Owner: say whether BR6 A night jazz s202 joins the house library (a cozy night bed). B lullaby beds had silent gaps (ACE-Step XL: 3 of 4 beds failed QA under memory pressure; next time run with Docker off).
 - [ ] Idea from the review (Opus/Sonnet): a puzzle-piece ring version of the dial, or a puzzle on the owl's desk, for a sequel.

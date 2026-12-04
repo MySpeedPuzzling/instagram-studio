@@ -2,7 +2,16 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Thu 3 Dec ~21:00, unattended +24 h check of the Owls Reel,
+`docs/backlog.md` (what to do next). **Newest (Fri 4 Dec ~01:25, unattended +24 h check of the November monthly
+report, `content/reports/monthly11-check-24h.md`):** reach **490 at +24.1 h = 0.46× the carousel median 1073**, about
+a third of October's lifetime 1341 (October has no +24 h snapshot); above ep. 7 at that age (398), well below the
+clubs carousel, also a night post (863). Likes 59 = **12.0 %** (highest carousel rate at this age: reads as shown only
+to followers), 3 comments (2 answer the question: a Ravensburger puzzle, a 99-piece; 1 🔥), all unanswered, replies
+proposed; 1 send, 0 saves, 1 follow, 5 profile visits. Likely ~530–590 after day 2. **The monthly Story was never
+posted** (no Story in any pull since 2 Dec): owner, post it today. Likely causes (hunches): 01:20 slot 4 h after the
+Owls Reel, no Story push, recaps lately staying with followers (ep. 7 too). Next monthly: afternoon + Story the same
+day. Owner: check the follower/non-follower split in the app. Next: `check-monthly11-48` Sat 5 Dec 01:30 (pin
+verdict); `check-owls-48` Fri 4 Dec 21:05. **Before that (Thu 3 Dec ~21:00, unattended +24 h check of the Owls Reel,
 `content/reports/owls-check-24h.md`):** reach **719 at +24.0 h = 0.90× the 2026 Reel median 798**, the best November
 Reel at that age (Unlucky 13 576, 300M 531) but 0.35× the October Reels (~2080); on the usual day-2 gain it ends
 ~940–1020, **probably under the 1260 test bar** (Reel 1 of 3; Reels 2 and 3 both need 1260 now). Watching among our

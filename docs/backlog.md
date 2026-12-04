@@ -14,8 +14,13 @@ Updated 2026-10-17.
       y 1500–1630, then add to Recaps and remove the October monthly Story. **Post `story-month-sound.mp4`** (music baked in:
       BR7 B cozy-recap s303, owner OK'd the generation 3 Dec ~01:40; alternative `story-month-sound-alt.mp4` = A colour-sort
       s303; gallery /content/labs/BR7/). Don't add Instagram music on top. Then tell Claude which bed you kept (house library).
-      *Not live at the 21:00 pull on Thu 3 Dec (`owls-check-24h.md`): probably not posted yet.*
-- [ ] **Owner: answer the 3 new comments on the monthly report** (replies proposed in `content/reports/owls-check-24h.md`).
+      *Not live at the 21:00 pull on Thu 3 Dec nor at 01:25 Fri 4 Dec (`monthly11-check-24h.md`): not posted. Post it
+      today: the carousel is at 0.46× the median and got no Story push.*
+- [ ] **Owner: answer the 3 comments on the monthly report** (replies proposed in `content/reports/monthly11-check-24h.md`).
+- [ ] **Owner: monthly report follower / non-follower split** in the app (post → View insights); reach 490 at +24 h
+      (0.46×), likes 12.0 %: reads as shown only to followers.
+- [ ] **Next monthly (Fri 1 Jan): afternoon slot, Story the same day, not within hours of another post** (November: 01:20,
+      4 h after a Reel, no Story → 490 at +24 h; October: 13:25 → 1341).
 - [ ] **Owner: Owls Reel follower / non-follower split** in the app (Reel → View insights); the API doesn't give it.
 - [ ] **3-Reel test, Reels 2 and 3** (Owls = Reel 1: 719 at +24 h, likely ~940–1020 final, under 1260): build them with
       the payoff number on screen in the first second, ~30 s; no comment question on Reels; a send line naming someone

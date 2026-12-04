@@ -2,6 +2,18 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## November monthly report at +24 h (2026-12-04; report `content/reports/monthly11-check-24h.md`)
+- **Reach 490 at +24.1 h = 0.46× the carousel median (1073)**, about a third of the October monthly's lifetime 1341.
+  Likes 12.0 % of reach (highest carousel rate at this age), 3 comments (2 answer the question), 1 send, 0 saves,
+  1 follow, 5 profile visits. Posted 01:20, 4 h after the Owls Reel, and its Story was never posted.
+- **The night slot alone doesn't explain it:** the clubs carousel at 01:52 had 357 at +6 h and 863 at +24 h; this one
+  231 and 490. Hunch (n = 2 night posts).
+- **Recaps since 30 Nov stay with followers (hunch, n = 2):** ep. 7 (0.37×, likes 11.8 %) and this one (0.46×, likes
+  12.0 %): low reach with the highest like rates reads as follower-only distribution. October's monthly (same kind of
+  content, 13:25 slot) reached 1341, so it's not the topic alone. Ep. 8 is the next data point.
+- **October has no +24 h snapshot** (store starts at +11 d), so monthly-vs-monthly comparisons at the same age wait
+  for January.
+
 ## Owls Reel "Puzzle o'clock" at +24 h (2026-12-03; report `content/reports/owls-check-24h.md`)
 - **Reach 719 at +24.0 h = 0.90× the 2026 Reel median (798)**, the best November Reel at the same age (Unlucky 13
   576, 300M 531), but 0.35× the October Reels (~2080). If day 2 adds the usual 31–42 %, it ends ~940–1020, under the

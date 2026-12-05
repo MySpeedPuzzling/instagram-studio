@@ -6,8 +6,8 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep).** Tell
-      the app session (first reply was held by its permission mode). 3 candidates in
+- [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
+      to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,
       C dial = 12 red ticks, no logo); 1.0 s loops, 24 fps, frames/WebP/APNG/Lottie/preview/static each. Generator
       `lab/spinner/build.ts`. Rebuild with tweaks on request.

@@ -29,6 +29,7 @@ export const LABS: Array<{ id: string; label: string; group: LabGroup }> = [
   { id: 'AD1', label: 'Advent (AD1)', group: 'Reels & posts' },
   { id: 'DL4', label: 'House system (DL4)', group: 'Look & design' },
   { id: 'LM1', label: 'Logo motion (LM1)', group: 'Look & design' },
+  { id: 'SP1', label: 'App loading spinner (SP1)', group: 'Look & design' },
   { id: 'IL1', label: 'Illustrations (IL1)', group: 'Look & design' },
   { id: 'DL1', label: 'Styles (DL1)', group: 'Look & design' },
   { id: 'DL2', label: 'Formats (DL2)', group: 'Look & design' },

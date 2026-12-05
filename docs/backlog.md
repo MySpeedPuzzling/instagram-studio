@@ -6,6 +6,10 @@ Updated 2026-10-17.
 
 ## Now
 
+- [ ] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan):** 3 candidates in
+      `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,
+      C dial = 12 red ticks, no logo); 1.0 s loops, 24 fps, frames/WebP/APNG/Lottie/preview/static each. Generator
+      `lab/spinner/build.ts`. Waiting for Jan's pick via the app session; rebuild with tweaks on request.
 - [x] **November monthly report PUBLISHED Thu 3 Dec ~01:20 Prague** (https://www.instagram.com/p/Dgd0-YBCFVv/, `2026-12-03-monthly`,
       5 slides, 0 QA errors, lint clean, tags @ravensburgerglobal on slides 3–4). Checks `check-monthly11-24` Fri 4 Dec
       01:25 (+ Story) and `check-monthly11-48` Sat 5 Dec 01:30 (pin verdict).

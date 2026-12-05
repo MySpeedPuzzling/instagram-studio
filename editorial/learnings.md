@@ -2,6 +2,16 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## November monthly report at +48 h (2026-12-05; report `content/reports/monthly11-check-48h.md`)
+- **Reach 538 at +48.2 h = 0.50× the carousel median (1073)**, 40 % of the October monthly's lifetime 1341; likely
+  ends ~580–650. Likes 11.7 % (October 11.5 %), 3 comments (1 names a puzzle), 1 send, 0 saves, 1 follow, 5 profile
+  visits (October lifetime: 0 / 3 / 8 / 21). Pins kept.
+- **Day 2 added only reach (+48, +10 %) and 4 likes;** every comment, send, follow and profile visit came on day 1.
+  With 1 send and 0 saves there was nothing to carry it further (clubs night carousel +88 on day 2, ep. 7 +35).
+- **Same like rate as October, a third of the reach:** the content landed with whoever saw it; distribution is what
+  differed (01:20 slot, 4 h after a Reel, no Story; October 13:25). n = 1 per setup, so which factor mattered is a
+  hunch. The monthly Story was never posted, so there is still no data on a Story push for a monthly.
+
 ## November monthly report at +24 h (2026-12-04; report `content/reports/monthly11-check-24h.md`)
 - **Reach 490 at +24.1 h = 0.46× the carousel median (1073)**, about a third of the October monthly's lifetime 1341.
   Likes 12.0 % of reach (highest carousel rate at this age), 3 comments (2 answer the question), 1 send, 0 saves,

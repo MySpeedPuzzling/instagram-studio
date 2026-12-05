@@ -2,7 +2,16 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Fri 4 Dec ~21:05, unattended +48 h check of the Owls Reel,
+`docs/backlog.md` (what to do next). **Newest (Sat 5 Dec ~01:30, unattended +48 h check of the November monthly
+report, `content/reports/monthly11-check-48h.md`):** reach **538 at +48.2 h = 0.50× the carousel median 1073**, 40 %
+of October's lifetime 1341; above ep. 7 at that age (433), below the clubs night carousel (951); likely ends
+~580–650. **Day 2 added only +48 reach and 4 likes**: no new comments, sends, saves, follows or profile visits. Likes
+63 = 11.7 % (October 11.5 %): same response from whoever saw it, a third of the reach. 3 comments (1 names a
+puzzle), 1 send, 0 saves, 1 follow, 5 profile visits. **The monthly Story was never posted** (no Story in any pull
+since 2 Dec); post it today only if quick, else drop it. **Pins kept** (538 / 1 follow vs the weakest pin's 2477 /
+33). The 3 comment replies are still proposed (in the report). Next monthly (Fri 1 Jan): afternoon, Story the same
+day, no other post within hours; add a reason to send or save. No more checks for this post; next data point is
+ep. 8 (Mon 7 Dec). **Before that (Fri 4 Dec ~21:05, unattended +48 h check of the Owls Reel,
 `content/reports/owls-check-48h.md`):** reach **785 at +48.1 h = 0.98× the 2026 Reel median 798**, 0.38× the October
 Reels (~2080), 62 % of the test bar; day 2 +66 (+9 %, the same share as the November Reels); likely ends ~850–950.
 **3-Reel test: Reel 1 misses 1260, so Reels 2 and 3 both need it.** Day 2 brought 1 send and 1 save; still 0

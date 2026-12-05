@@ -20,12 +20,18 @@ Updated 2026-10-17.
       BR7 B cozy-recap s303, owner OK'd the generation 3 Dec ~01:40; alternative `story-month-sound-alt.mp4` = A colour-sort
       s303; gallery /content/labs/BR7/). Don't add Instagram music on top. Then tell Claude which bed you kept (house library).
       *Not live at the 21:00 pull on Thu 3 Dec nor at 01:25 Fri 4 Dec (`monthly11-check-24h.md`): not posted. Post it
-      today: the carousel is at 0.46× the median and got no Story push.*
-- [ ] **Owner: answer the 3 comments on the monthly report** (replies proposed in `content/reports/monthly11-check-24h.md`).
-- [ ] **Owner: monthly report follower / non-follower split** in the app (post → View insights); reach 490 at +24 h
-      (0.46×), likes 12.0 %: reads as shown only to followers.
+      today: the carousel is at 0.46× the median and got no Story push.* *Still not posted at +48 h (Sat 5 Dec 01:30):
+      post it Saturday only if quick, otherwise drop it before the ep. 8 Story on Monday.*
+- [ ] **Owner: answer the 3 comments on the monthly report** (replies proposed in `content/reports/monthly11-check-48h.md`).
+- [ ] **Owner: monthly report follower / non-follower split** in the app (post → View insights); reach 538 at +48 h
+      (0.50×), likes 11.7 %: reads as shown only to followers.
 - [ ] **Next monthly (Fri 1 Jan): afternoon slot, Story the same day, not within hours of another post** (November: 01:20,
-      4 h after a Reel, no Story → 490 at +24 h; October: 13:25 → 1341).
+      4 h after a Reel, no Story → 538 at +48 h, likely ~580–650 final; October: 13:25 → 1341). Also try a slide people
+      want to send or save (November: 1 send, 0 saves, so day 2 added only +48).
+- [x] `check-monthly11-24` ran Fri 4 Dec 01:25 → `content/reports/monthly11-check-24h.md` (reach 490, 0.46×).
+- [x] `check-monthly11-48` ran Sat 5 Dec 01:30 → `content/reports/monthly11-check-48h.md`: reach 538 (0.50× carousel
+      median 1073), likes 11.7 %, 3 comments (1 names a puzzle), 1 send, 0 saves, 1 follow; Story never posted; pins
+      kept. Tell the owner at the next session. No more checks.
 - [ ] **Owner: Owls Reel follower / non-follower split** in the app (Reel → View insights); the API doesn't give it.
 - [ ] **3-Reel test, Reels 2 and 3 must BOTH clear 1260** (Owls = Reel 1: 785 at +48 h, likely ~850–950 final, a miss): build them with
       the payoff number on screen in the first second, ~30 s; no comment question on Reels; a send line naming someone

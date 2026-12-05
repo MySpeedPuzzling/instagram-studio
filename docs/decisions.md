@@ -407,3 +407,9 @@ Docker and other unneeded apps turned off.
   installed globally in `~/.claude/skills/humanizer` (update: `git -C ~/.claude/skills/humanizer pull`, then read the
   diff before using it). MSP rules win where they differ: facts, hook, closing question, hashtags and 0–3 functional
   emoji stay (`msp-captions` skill). The caption lint warns on the humanizer tells it can detect.
+
+## 2026-12-05: app loading spinner
+
+**SP1 candidate A (Sweep) chosen** for the iOS + Android apps' page-loading spinner: the exact logo, only its minute
+hand and ghost trail run one lap per 1.0 s; the still frame is the plain logo. Files in `content/labs/SP1/A-sweep/`
+(generator `lab/spinner/build.ts`); handed to the speedpuzzling.cz app session.

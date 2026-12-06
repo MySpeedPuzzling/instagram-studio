@@ -6,10 +6,12 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **TV visit Reel (lab TV1, plan + storyboard in `content/labs/TV1/PLAN.md`)**: overnight build in quiet hours
-      (memory-safe overlay pass, three-model review, music after the owner's go, caption, draft with 2 collaborators);
-      owner reviews Mon 7 Dec morning, then publish (owner OK) + checks. Then the clip series (puzzle chess, the sky,
-      hosts vs champions, 2.5-minute sort, how a competition works, how champions train), ~2 per week, 2 as Trial Reels.
+- [ ] **TV visit Reel (lab TV1, `content/labs/TV1/PLAN.md`), publish Tue 8 Dec ~12:00 (owner)**: cut v3 done after
+      3 reviews, draft `2026-12-08-reel-tv` (collab both, preflight clean). Open: (1) music run waits for Docker off
+      (`var/scheduled/tv1-music.log`), then fit 96 BPM to `reel-tv.cues.json`, duck under speech (~−26 dB under voices,
+      ~−12 dB in gaps), −14 LUFS, 2–3 mixes for the owner to pick by ear; (2) owner watches the cut and the caption;
+      (3) publish-day: re-check both profiles' eligibility, publish with the owner's OK, Story share, checks +24 h/+48 h,
+      pins. (4) clip series C1–C6 from the same builder (C1, C4, C5, C6 as Trial Reels), schedule in PLAN.md.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

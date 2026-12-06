@@ -413,3 +413,17 @@ Docker and other unneeded apps turned off.
 **SP1 candidate A (Sweep) chosen** for the iOS + Android apps' page-loading spinner: the exact logo, only its minute
 hand and ghost trail run one lap per 1.0 s; the still frame is the plain logo. Files in `content/labs/SP1/A-sweep/`
 (generator `lab/spinner/build.ts`); handed to the speedpuzzling.cz app session.
+
+## 2026-12-06: Czech TV visit Reel (lab TV1)
+
+- **Real-footage Reel from the ČT2 *Dobré ráno* visit (9 Nov)** (owner): two team world champions from the MSP
+  community on live TV (500-piece solve, a 99-piece duel against the hosts, puzzle chess), plus the owner's backstage
+  clips and photos. Story: TV banned advertising on air, so MSP couldn't be named and sent the champions instead.
+- **Original Czech voices with English subtitles**; music under the montage, ducked under the voices (owner).
+- **Both champions are invited as collaborators** and tagged; handles from their MSP profiles (owner).
+- **Broadcast footage: the owner confirms it may be used**; credited on screen ("ČT2 · Dobré ráno") and in the caption.
+- Look (from research, `lab/tv/build.ts`): broadcast in a square panel over a blurred copy, our own footage full-bleed
+  (cutting between them keeps the Reel original for Instagram), phrase subtitles, hard cuts with 2–3 whips + whoosh,
+  ~110 % punch-ins on key lines, split-screen VS at 6× speed for the duel, hard cut to the brand end card.
+- **Built in quiet hours** (owner, 23:15): the overlay pass hit the memory limit with Docker's VM up; the owner reviews
+  in the morning. One story, many pieces: main Reel first, then a clip series (one moment each) over ~2 weeks.

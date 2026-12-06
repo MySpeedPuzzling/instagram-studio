@@ -19,7 +19,7 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { chromium } from 'playwright';
 
-const W = 1080, H = 1920, FPS = 30, PANEL_Y = 400, VS_TOP = 350, VS_H = 600, VS_GAP = 10;
+const W = 1080, H = 1920, FPS = 30, PANEL_Y = 400, VS_TOP = 320, VS_H = 560, VS_GAP = 100;
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '../..');
 const args = process.argv.slice(2);
 const edl = JSON.parse(readFileSync(resolve(args[0]), 'utf8'));
@@ -32,8 +32,8 @@ type Piece = { src: string; in: number; d: number; layout: 'panel' | 'full' | 'v
   punch?: [number, number]; speed?: number; hold?: number; blur?: boolean; whipIn?: boolean; whipOut?: boolean };
 type Seg = { id: string; v: Piece[]; a: { src: string; in: number; len?: number; gain?: number } | null; tag?: boolean };
 const segs: Seg[] = edl.segments;
-const src = (k: string) => { const p = edl.sources[k]; if (!p) throw new Error(`unknown source ${k}`); return p.replace(/^~/, process.env.HOME!); };
-const isImg = (k: string) => /\.(jpe?g|png)$/i.test(src(k));
+const src = (k: string) => { if (k === 'navy') return 'navy'; const p = edl.sources[k]; if (!p) throw new Error(`unknown source ${k}`); return p.replace(/^~/, process.env.HOME!); };
+const isImg = (k: string) => k !== 'navy' && /\.(jpe?g|png)$/i.test(src(k));
 const ff = (a: string[]) => execFileSync('ffmpeg', ['-hide_banner', '-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] });
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
 const pdur = (p: Piece) => p.d + (p.hold ?? 0);
@@ -52,7 +52,9 @@ function pieceFilter(p: Piece): string {
   const zoomed = (w: number, h: number) => `scale=${w * 2}:${h * 2}:flags=lanczos,crop=w=${w * 2}/${zexpr}:h=${h * 2}/${zexpr}:x=(in_w-out_w)/2:y=(in_h-out_h)/2,scale=${w}:${h}:flags=lanczos`;
   const c = (k: Crop) => `crop=${k.w}:${k.h}:${k.x}:${k.y}`;
   let body: string;
-  if (p.layout === 'full') {
+  if (p.src === 'navy') {
+    body = `format=yuv420p`;
+  } else if (p.layout === 'full') {
     body = `${head}${c(p.crop)},${zoomed(W, H)}${p.blur ? ',boxblur=30:3,eq=brightness=-0.25' : ''}`;
   } else if (p.layout === 'vs') {
     const k2 = p.crop2!;
@@ -74,7 +76,8 @@ function pieceFilter(p: Piece): string {
 }
 function renderPiece(p: Piece, file: string) {
   const speed = p.speed ?? 1;
-  const input = isImg(p.src) ? ['-i', src(p.src)] : ['-ss', String(p.in), '-t', String(p.d * speed + 0.3), '-i', src(p.src)];
+  const input = p.src === 'navy' ? ['-f', 'lavfi', '-i', `color=c=0x222a38:s=${W}x${H}:r=${FPS}:d=${p.d}`]
+    : isImg(p.src) ? ['-i', src(p.src)] : ['-ss', String(p.in), '-t', String(p.d * speed + 0.3), '-i', src(p.src)];
   ff([...input, '-filter_complex', pieceFilter(p), '-map', '[v]', '-t', String(pdur(p)), '-r', String(FPS),
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-an', file]);
 }
@@ -82,7 +85,7 @@ function renderPiece(p: Piece, file: string) {
 // ---- texts (PNG cards rendered with the house font) ----
 type Txt = { style: 'title' | 'note' | 'sub' | 'tag' | 'end' | 'name' | 'label' | 'vs'; text: string; seg?: string; a: number; b: number; y?: number; x?: number };
 const CSS = `
-@font-face { font-family: Rubik; src: url('file://${ROOT}/assets/fonts/rubik/Rubik[wght].ttf'); font-weight: 300 900; }
+@font-face { font-family: Rubik; src: url('data:font/ttf;base64,${readFileSync(`${ROOT}/assets/fonts/rubik/Rubik[wght].ttf`).toString('base64')}'); font-weight: 300 900; }
 html, body { margin: 0; background: transparent; }
 body { width: ${W}px; font-family: Rubik, sans-serif; }
 .wrap { width: ${W}px; display: flex; justify-content: center; padding: 18px 0; }
@@ -98,12 +101,12 @@ em { font-style: normal; }
 .tag .dot { width: 14px; height: 14px; border-radius: 50%; background: #ec726f; display: inline-block; }
 .tag .wrap { justify-content: flex-start; padding-left: 28px; }
 .end .card { background: rgba(29,36,51,.92); color: #fff; font-weight: 800; font-size: 72px; line-height: 1.12; padding: 38px 44px 42px; }
-.end .small { display: block; font-weight: 600; font-size: 40px; color: #dfe3ea; margin-top: 20px; }
+.end .small { display: block; font-weight: 600; font-size: 50px; color: #dfe3ea; margin-top: 20px; }
 .end .site { display: block; font-weight: 700; font-size: 44px; color: #ffb0ab; margin-top: 14px; }
 .end img { display: block; margin: 0 auto 26px; height: 150px; }
 .name .card, .label .card, .vs .card { display: inline-block; }
-.name .card { background: #ec726f; color: #1d2433; font-weight: 800; font-size: 50px; padding: 10px 26px 14px; border-radius: 16px; }
-.label .card { background: rgba(14,18,27,.78); color: #fff; font-weight: 750; font-size: 40px; padding: 8px 20px 12px; border-radius: 14px; letter-spacing: 1px; }
+.name .card { background: #ec726f; color: #1d2433; font-weight: 800; font-size: 58px; padding: 10px 26px 14px; border-radius: 16px; }
+.label .card { background: rgba(14,18,27,.78); color: #fff; font-weight: 750; font-size: 36px; padding: 8px 20px 12px; border-radius: 14px; letter-spacing: 1px; }
 .label em { color: #ffb0ab; }
 .vs .card { background: #ec726f; color: #fff; font-weight: 900; font-size: 64px; width: 128px; height: 128px; line-height: 124px; border-radius: 50%; padding: 0; border: 6px solid #222a38; }
 `;
@@ -189,15 +192,16 @@ const chunkFilter = (c0: number, c1: number) => {
     const A = at(tx.seg, tx.a), B = at(tx.seg, tx.b);
     if (B <= c0 || A >= c1) return;
     const a = r3(Math.max(A, c0) - c0), b = r3(Math.min(B, c1) - c0), len = r3(c1 - c0);
+    if (b - a < 0.05) return; // a sliver of a text that belongs to the next/previous chunk
     const fd = tx.style === 'sub' ? 0.06 : tx.style === 'name' || tx.style === 'vs' ? 0.1 : 0.16;
     const { w, h } = pngs[i];
     const y = Math.round((tx.y ?? DEFAULT_Y[tx.style]) - (tx.style === 'tag' || tx.style === 'label' ? 0 : h / 2));
     const x = tx.x !== undefined ? Math.round(tx.x - w / 2) : 0;
     k++;
-    ins.push('-loop', '1', '-framerate', String(FPS), '-t', String(len), '-i', pngs[i].file);
     const fin = A > c0 + 0.001 && A > 0 ? `fade=t=in:st=${a}:d=${fd}:alpha=1,` : '';
-    const fout = B < c1 - 0.001 ? `fade=t=out:st=${r3(b - fd)}:d=${fd}:alpha=1` : 'null';
-    chain.push(`[${k}:v]format=rgba,${fin}${fout}[t${k}]`);
+    const fout = B < c1 - 0.001 ? `fade=t=out:st=${Math.max(0, r3(b - fd))}:d=${fd}:alpha=1` : 'null';
+    // in-graph source: decoded once, cloned per frame; no extra demuxer inputs to queue up (memory-safe, no stalls)
+    chain.push(`movie=${pngs[i].file},format=rgba,loop=loop=-1:size=1:start=0,setpts=N/${FPS}/TB,trim=duration=${len},${fin}${fout}[t${k}]`);
     chain.push(`${last}[t${k}]overlay=${x}:${y}:enable='between(t,${a},${b})'[o${k}]`);
     last = `[o${k}]`;
   });
@@ -224,7 +228,7 @@ if (args.includes('--frames')) {
     await ffAsync(['-ss', String(c0), '-i', join(TMP, 'video.mp4'), ...ins, '-filter_complex', fc, '-map', last, '-frames:v', String(frames),
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-an', f]);
   });
-  for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(j => j()));
+  for (const j of jobs) await j(); // sequential: one ffmpeg at a time
   writeFileSync(join(TMP, 'chunks.txt'), parts.map(f => `file '${f}'`).join('\n'));
   ff(['-f', 'concat', '-safe', '0', '-i', join(TMP, 'chunks.txt'), '-i', join(TMP, edl.mix ? 'mix.wav' : 'dialogue.wav'), '-map', '0:v', '-map', '1:a',
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(total), outFile]);

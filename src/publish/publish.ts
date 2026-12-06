@@ -238,8 +238,13 @@ export async function publishDraft(id: string, opts: { host?: MediaHost; now?: D
       container = (await ig.post('me/media', { media_type: 'STORIES', ...(video ? { video_url: urls[0] } : { image_url: urls[0] }) })).id;
     } else if (d.format === 'reel') {
       // thumb_offset: the cover frame in ms (the motion's coverAt; frame 0 is the payoff by house rule)
-      container = (await ig.post('me/media', { media_type: 'REELS', video_url: urls[0], caption: d.caption, share_to_feed: 'true',
-        thumb_offset: String(d.tags?.cover_ms ?? 50), ...collab })).id;
+      // tags.reel_mode: 'feed' (default: Feed + Reels tabs), 'reels-tab' (share_to_feed=false: Reels tab only, not in the
+      // grid/feed), 'trial' (non-followers first; graduates to followers automatically if it performs well),
+      // 'trial-manual' (graduate by hand in the app)
+      const mode = String(d.tags?.reel_mode ?? 'feed');
+      const trial: Record<string, string> = mode.startsWith('trial') ? { trial_params: JSON.stringify({ graduation_strategy: mode === 'trial-manual' ? 'MANUAL' : 'SS_PERFORMANCE' }) } : {};
+      container = (await ig.post('me/media', { media_type: 'REELS', video_url: urls[0], caption: d.caption,
+        share_to_feed: mode === 'reels-tab' ? 'false' : 'true', thumb_offset: String(d.tags?.cover_ms ?? 50), ...trial, ...collab })).id;
     } else if (d.format === 'single') {
       container = (await ig.post('me/media', { image_url: urls[0], caption: d.caption, alt_text: d.slides[0].alt, ...tags(0), ...collab })).id;
     } else {

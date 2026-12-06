@@ -29,7 +29,7 @@ mkdirSync(TMP, { recursive: true });
 
 type Crop = { x: number; y: number; w: number; h: number };
 type Piece = { src: string; in: number; d: number; layout: 'panel' | 'full' | 'vs'; crop: Crop; crop2?: Crop; zoom?: [number, number];
-  punch?: [number, number]; speed?: number; hold?: number; blur?: boolean; whipIn?: boolean; whipOut?: boolean };
+  punch?: [number, number]; pan?: { from: [number, number, number]; to: [number, number, number] }; speed?: number; hold?: number; blur?: boolean; whipIn?: boolean; whipOut?: boolean };
 type Seg = { id: string; v: Piece[]; a: { src: string; in: number; len?: number; gain?: number } | null; tag?: boolean };
 const segs: Seg[] = edl.segments;
 const src = (k: string) => { if (k === 'navy') return 'navy'; const p = edl.sources[k]; if (!p) throw new Error(`unknown source ${k}`); return p.replace(/^~/, process.env.HOME!); };
@@ -54,6 +54,14 @@ function pieceFilter(p: Piece): string {
   let body: string;
   if (p.src === 'navy') {
     body = `format=yuv420p`;
+  } else if (p.layout === 'full' && p.pan) {
+    // moving viewport ("Ken Burns" with a pan): a 9:16 window [x, y, w] in source pixels glides from pan.from to
+    // pan.to with an ease-in-out; rendered at 2x and scaled down so the motion stays smooth
+    const [x0, y0, w0] = p.pan.from, [x1, y1, w1] = p.pan.to;
+    const e = `(0.5-0.5*cos(PI*min(t/${p.d},1)))`;
+    const wt = `(${w0}+(${w1 - w0})*${e})`, k = `(${2 * W}/${wt})`;
+    body = `${head}scale=w='floor(iw*${k}/2)*2':h='floor(ih*${k}/2)*2':eval=frame:flags=bicubic,`
+      + `crop=${2 * W}:${2 * H}:x='(${x0}+(${x1 - x0})*${e})*${k}':y='(${y0}+(${y1 - y0})*${e})*${k}',scale=${W}:${H}:flags=lanczos`;
   } else if (p.layout === 'full') {
     body = `${head}${c(p.crop)},${zoomed(W, H)}${p.blur ? ',boxblur=30:3,eq=brightness=-0.25' : ''}`;
   } else if (p.layout === 'vs') {
@@ -83,7 +91,8 @@ function renderPiece(p: Piece, file: string) {
 }
 
 // ---- texts (PNG cards rendered with the house font) ----
-type Txt = { style: 'title' | 'note' | 'sub' | 'tag' | 'end' | 'name' | 'label' | 'vs'; text: string; seg?: string; a: number; b: number; y?: number; x?: number };
+type Txt = { style: 'title' | 'note' | 'sub' | 'tag' | 'end' | 'name' | 'team' | 'label' | 'vs'; text: string; seg?: string; a: number; b: number; y?: number; x?: number };
+const SUBSTYLE = args.includes('--sub-style') ? args[args.indexOf('--sub-style') + 1] : (edl.subStyle ?? 'card');
 const CSS = `
 @font-face { font-family: Rubik; src: url('data:font/ttf;base64,${readFileSync(`${ROOT}/assets/fonts/rubik/Rubik[wght].ttf`).toString('base64')}'); font-weight: 300 900; }
 html, body { margin: 0; background: transparent; }
@@ -93,10 +102,17 @@ body { width: ${W}px; font-family: Rubik, sans-serif; }
 em { font-style: normal; }
 .title .card { background: rgba(29,36,51,.88); color: #fff; font-weight: 800; font-size: 70px; line-height: 1.12; padding: 26px 40px 30px; letter-spacing: -0.5px; }
 .title em, .end em { color: #ffb0ab; }
+.title .small { display: block; font-size: 52px; font-weight: 700; margin: 4px 0; }
 .note .card { background: #ec726f; color: #1d2433; font-weight: 750; font-size: 50px; line-height: 1.15; padding: 16px 30px 20px; }
 .note em { color: #fff; }
 .sub .card { background: rgba(14,18,27,.82); color: #fff; font-weight: 650; font-size: 56px; line-height: 1.2; padding: 14px 28px 18px; max-width: 900px; }
 .sub em { color: #ffb0ab; }
+.s-stroke .sub .card { background: none; padding: 6px 20px 10px; max-width: 1000px; font-weight: 800; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px;
+  -webkit-text-stroke: 12px #10141c; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+.s-stroke .sub em { color: #ff9f9a; }
+.s-box .sub .card { background: none; padding: 0; font-weight: 700; font-size: 60px; line-height: 1.42; }
+.s-box .sub .card span.ln { background: #fff; color: #1d2433; padding: 4px 18px 8px; border-radius: 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.s-box .sub em { color: #d8504c; }
 .tag .card { background: rgba(14,18,27,.66); color: #fff; font-weight: 600; font-size: 28px; padding: 9px 18px 11px; border-radius: 999px; display: flex; align-items: center; gap: 12px; }
 .tag .dot { width: 14px; height: 14px; border-radius: 50%; background: #ec726f; display: inline-block; }
 .tag .wrap { justify-content: flex-start; padding-left: 28px; }
@@ -104,7 +120,8 @@ em { font-style: normal; }
 .end .small { display: block; font-weight: 600; font-size: 50px; color: #dfe3ea; margin-top: 20px; }
 .end .site { display: block; font-weight: 700; font-size: 44px; color: #ffb0ab; margin-top: 14px; }
 .end img { display: block; margin: 0 auto 26px; height: 150px; }
-.name .card, .label .card, .vs .card { display: inline-block; }
+.name .card, .team .card, .label .card, .vs .card { display: inline-block; }
+.team .card { background: #222a38; color: #ffb0ab; font-weight: 800; font-size: 52px; padding: 10px 28px 14px; border-radius: 16px; border: 4px solid #ec726f; }
 .name .card { background: #ec726f; color: #1d2433; font-weight: 800; font-size: 58px; padding: 10px 26px 14px; border-radius: 16px; }
 .label .card { background: rgba(14,18,27,.78); color: #fff; font-weight: 750; font-size: 36px; padding: 8px 20px 12px; border-radius: 14px; letter-spacing: 1px; }
 .label em { color: #ffb0ab; }
@@ -117,9 +134,10 @@ async function renderTexts(texts: Txt[]) {
   const out: { file: string; w: number; h: number }[] = [];
   for (const [i, t] of texts.entries()) {
     const body = t.style === 'tag' ? `<span class="dot"></span>${t.text}` : t.text.replace(/\n/g, '<br>').replace(/\{logo\}/g, `<img src="${logo}">`);
-    await page.setContent(`<style>${CSS}</style><div class="${t.style}"><div class="wrap"><div class="card">${body}</div></div></div>`);
+    const html = SUBSTYLE === 'box' && t.style === 'sub' ? `<span class="ln">${body}</span>` : body;
+    await page.setContent(`<style>${CSS}</style><div class="s-${SUBSTYLE}"><div class="${t.style}"><div class="wrap"><div class="card">${html}</div></div></div></div>`);
     await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(im => im.decode().catch(() => {}))); });
-    const placed = ['name', 'label', 'vs'].includes(t.style);
+    const placed = ['name', 'team', 'label', 'vs'].includes(t.style);
     const el = await page.$(placed ? '.card' : '.wrap');
     const f = join(TMP, `txt-${String(i).padStart(3, '0')}.png`);
     await el!.screenshot({ path: f, omitBackground: true });
@@ -129,7 +147,7 @@ async function renderTexts(texts: Txt[]) {
   await browser.close();
   return out;
 }
-const DEFAULT_Y: Record<Txt['style'], number> = { title: 760, note: 310, sub: 1330, tag: PANEL_Y + 14, end: 820, name: 1120, label: 0, vs: VS_TOP + VS_H + VS_GAP / 2 };
+const DEFAULT_Y: Record<Txt['style'], number> = { title: 760, note: 310, sub: 1330, tag: PANEL_Y + 14, end: 820, name: 1120, team: 1240, label: 0, vs: VS_TOP + VS_H + VS_GAP / 2 };
 
 // ---- main ----
 const starts: Record<string, number> = {};

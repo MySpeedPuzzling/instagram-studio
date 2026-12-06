@@ -1,26 +1,71 @@
 {
- "note": "TV1: Reel 'We couldn't say our name on TV' (75.4 s, real broadcast footage, Czech voices subtitled; music sits UNDER speech, ducked ~14 dB, so it must stay sparse in the mids and never fight a voice). Beats: hook 0-9.9 (backstage, curious, a little cheeky: 'no advertising'), reveal 9.9 (host: 'these are world champions', first lift), 6 AM / flip / hallway 22-37 (light morning groove), finished 500 + the hosts' challenge 37-55 (building), KEY 55.0 = the drop: split-screen hosts vs champions at 6x speed (energetic race), 67.5 'you're better' (a proud lift), outro 72.6 = brand card (resolve), ends on the last frame 75.4. 96 BPM puts key, punch-main and outro on bar starts (worst 39 ms). Mood: a friendly morning-TV feel, playful competition, proud of our community; never celebratory pop, never a news jingle. A = bright morning-show groove; B = playful quiz-duel. S = the clip-series bed (C1-C6 short clips), same family as A, loop-friendly.",
+ "note": "TV1: Reel 'We couldn't say our name on TV' (96.3 s, real broadcast footage, Czech voices subtitled; music sits UNDER speech, ducked ~14 dB, so it must stay sparse in the mids and never fight a voice). Beats: hook 0-9.9 (backstage, curious, a little cheeky: 'no advertising'), reveal 9.9 (host: 'these are world champions', first lift), 6 AM / flip / hallway 22-37 (light morning groove), finished 500 + the hosts' challenge 37-55 (building), KEY 55.0 = the drop: split-screen hosts vs champions at 6x speed (energetic race), 67.5 'you're better' (a proud lift), outro 72.6 = brand card (resolve), ends on the last frame 75.4. 96 BPM puts key, punch-main and outro on bar starts (worst 39 ms). Mood: a friendly morning-TV feel, playful competition, proud of our community; never celebratory pop, never a news jingle. A = bright morning-show groove; B = playful quiz-duel. S = the clip-series bed (C1-C6 short clips), same family as A, loop-friendly.",
  "directions": {
   "A-morning-show": {
    "caption": "bright friendly morning TV show music, warm electric piano, plucked acoustic guitar, soft marimba, light shaker and soft kick, gentle bass, starts light and curious with only plucks, builds steadily, energetic playful groove after the drop, proud warm lift near the end, confident ending that resolves on one chord, instrumental",
-   "bpm": 96, "key": "C major",
-   "tags": ["[Intro - light, curious, plucks only]", "[Verse - warm morning groove]", "[Build - rising]", "[Drop - energetic playful groove]", "[Bridge - proud lift]", "[Outro - confident, resolving, one chord]", "[Fade Out]"],
-   "duration": 94, "seeds": [202, 303], "use": "TV visit Reel (main)"
+   "bpm": 96,
+   "key": "C major",
+   "tags": [
+    "[Intro - light, curious, plucks only]",
+    "[Verse - warm morning groove]",
+    "[Build - rising]",
+    "[Drop - energetic playful groove]",
+    "[Bridge - proud lift]",
+    "[Outro - confident, resolving, one chord]",
+    "[Fade Out]"
+   ],
+   "duration": 106,
+   "seeds": [
+    202,
+    303
+   ],
+   "use": "TV visit Reel (main)"
   },
   "B-quiz-duel": {
    "caption": "playful competitive quiz show music, pizzicato strings, marimba and woodblock, ticking stopwatch rhythm, light bass, starts sparse and cheeky, builds tension step by step, bouncy fast race groove after the drop, warm proud ending that resolves on one chord, instrumental",
-   "bpm": 96, "key": "F major",
-   "tags": ["[Intro - sparse, cheeky, ticking]", "[Verse - light pizzicato]", "[Build - tension rising]", "[Drop - bouncy race groove]", "[Bridge - proud, warm]", "[Outro - resolving, one chord]", "[Fade Out]"],
-   "duration": 94, "seeds": [202, 303], "use": "TV visit Reel (main)"
+   "bpm": 96,
+   "key": "F major",
+   "tags": [
+    "[Intro - sparse, cheeky, ticking]",
+    "[Verse - light pizzicato]",
+    "[Build - tension rising]",
+    "[Drop - bouncy race groove]",
+    "[Bridge - proud, warm]",
+    "[Outro - resolving, one chord]",
+    "[Fade Out]"
+   ],
+   "duration": 106,
+   "seeds": [
+    202,
+    303
+   ],
+   "use": "TV visit Reel (main)"
   },
   "S-clip-series": {
    "caption": "bright light morning groove, warm electric piano, plucked guitar and soft marimba, light shaker, gentle bass, steady and friendly, loopable, easy under speech, ends on one soft chord, instrumental",
-   "bpm": 96, "key": "C major",
-   "tags": ["[Intro - short]", "[Verse - light groove]", "[Chorus - warm]", "[Outro - one soft chord]", "[Fade Out]"],
-   "duration": 34, "seeds": [202, 303], "use": "TV clip series C1-C6 (short Reels)"
+   "bpm": 96,
+   "key": "C major",
+   "tags": [
+    "[Intro - short]",
+    "[Verse - light groove]",
+    "[Chorus - warm]",
+    "[Outro - one soft chord]",
+    "[Fade Out]"
+   ],
+   "duration": 34,
+   "seeds": [
+    202,
+    303
+   ],
+   "use": "TV clip series C1-C6 (short Reels)"
   }
  },
- "endings": {"own": []},
- "seeds": [202, 303],
- "duration": 94
+ "endings": {
+  "own": []
+ },
+ "seeds": [
+  202,
+  303
+ ],
+ "duration": 106
 }

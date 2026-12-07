@@ -87,7 +87,8 @@ Updated 2026-10-17.
       33 follows). Report `content/reports/weekly7-check-48h.md`. No more checks; judge at +7 d in the 7 Dec review.
 - [ ] Owner: in the app, ep. 7 → View insights → Reach: followers vs non-followers. If nearly all followers, rethink
       the 10-slide recap before ep. 8 (Mon 7 Dec).
-- [ ] **Ep. 8 drafted 7 Dec** (`2026-12-07-weekly-rc1`, 10 slides by owner call, music BR8 B s303 proposed): owner reviews slides, caption and the 3 beds; publish ~15–17:00, then post the Story the same evening (send line test: `cta: send-to-puzzle-partner`). Ideas from the review not done: wrap long puzzle names, 9000-piece box as a hero, "where do you land" median ruler.
+- [x] **Ep. 8 PUBLISHED Mon 7 Dec ~15:50** (https://www.instagram.com/p/DgprpG9juld/). Checks `check-weekly8-24` Tue 8 Dec 15:55, `check-weekly8-48` Wed 9 Dec 16:00. Owner: post `stories/story-1-sound.mp4` tonight with the link sticker; tag Marina by hand if wanted (@ilovepuzzle_ refused). Lesson: run `check-tags.ts` before handing a draft over, not only before publishing.
+- [x] **Ep. 8 drafted 7 Dec** (`2026-12-07-weekly-rc1`, 10 slides by owner call, music BR8 B s303 proposed): owner reviews slides, caption and the 3 beds; publish ~15–17:00, then post the Story the same evening (send line test: `cta: send-to-puzzle-partner`). Ideas from the review not done: wrap long puzzle names, 9000-piece box as a hero, "where do you land" median ruler.
 - [x] **Ep. 8 (Mon 7 Dec): decide the length.** Owner: keep 10. Recommendation from the +48 h check: back to 8 slides (keep the
       records slide; merge events + new in the app, or drop an older slide), ~15:00, Story the same evening. If reach
       returns to ~900, the length was the problem (n = 1 each, a hunch).

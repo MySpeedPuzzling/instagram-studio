@@ -118,11 +118,11 @@ const weekday = (d: string) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday
 const FAST_TOP = 262, SEC_H = 52, SEC_GAP = 28, FAST_ROW = 104, ACT_ROW = 98, SHOUT_ROW = 236;
 const ACTIVE_TITLE = 'Most solves last week', ACTIVE_DEK = 'Puzzles finished last week; a pair or team counts only the same members playing together.';
 const shoutDek = (s: WeeklySpec) => `${s.shout.length === 1 ? 'One puzzler' : `${s.shout.length === 2 ? 'Two' : 'Three'} puzzlers`}, drawn at random from everyone who finished a puzzle last week, pairs and teams included. Every solve counts.`;
-const EV_ROW = 100, REC_ROW = 104, NEWS_TITLE = 'New on MSP last week', APP_TITLE = 'New in the app', EVENTS_TITLE = "Last week's events";
+const EV_ROW = 100, REC_ROW = 104, NEWS_TITLE = 'Records and firsts last week', APP_TITLE = 'New in the app', EVENTS_TITLE = "Last week's events";
 /** Event names lose this year's number ("… Championship 2026"): the dates already say when. */
 const evName = (n: string) => cut(n.replace(/\s+20\d\d$/, '').replace(/ - /g, ' – '), 42);
-/** Time a record was cut by: "−39 s" under a minute, else "−3:53". */
-const gainOf = (x: { seconds: number; prevSeconds: number }) => { const g = x.prevSeconds - x.seconds; return `−${g < 60 ? `${g} s` : sec(g)}`; };
+/** Time a record was cut by, always m:ss ("−0:39", "−3:53"). */
+const gainOf = (x: { seconds: number; prevSeconds: number }) => `−${sec(x.prevSeconds - x.seconds)}`; // one format (ep. 8 review: "−28 s" next to "−4:35")
 const newsBoardTop = () => underTitle(NEWS_TITLE) + 124; // the dek can wrap to two lines
 /** Top of each board row (y), given each section's row heights. */
 function rowTops(top: number, heights: number[][], gap = SEC_GAP): number[][] {
@@ -179,7 +179,7 @@ const CSS = `<style>
 .wk-note { font-size: 30px; line-height: 1.3; color: var(--g-soft); }
 .wk-evflag { flex: none; width: 64px; height: 64px; margin-right: 24px; }
 .wk-ev .nm { font-size: 30px; }
-.wk-ev .wk-time { width: 110px; }
+.wk-ev .wk-time { width: 80px; }
 .wk-rec .wk-time { width: 170px; }
 .wk-was { display: block; font-size: 30px; font-weight: 500; color: var(--g-soft); margin-top: 2px; }
 .wk-app { font-size: 32px; line-height: 1.3; color: var(--g-soft); margin-top: 14px; }
@@ -320,8 +320,8 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
           <div class="wk-sec"><span>Event</span><span>MSP puzzlers</span></div>
           ${rows.map((e, i) => `<div class="h-br ${i === 0 ? 'hot' : ''}" style="height:${EV_ROW - 2}px">
             ${e.country ? `<img class="wk-evflag" src="${flagUrl(e.country)}" alt="">` : '<span class="wk-evflag"></span>'}
-            <div class="who"><p class="nm">${h(evName(e.name))}</p><p class="sub">${h(e.dates)}${e.place === 'Online' ? ' · Online' : ''}</p></div>
-            <span class="wk-time">${e.mspPuzzlers ? fmtInt(e.mspPuzzlers) : '<span class="wk-none">–</span>'}</span></div>`).join('')}
+            <div class="who"><p class="nm">${h(evName(e.name))}</p><p class="sub">${h(e.dates)}${e.place === 'Online' ? ' · Online' : ''}${e.mspPuzzlers ? '' : ' · no MSP times yet'}</p></div>
+            <span class="wk-time">${e.mspPuzzlers ? fmtInt(e.mspPuzzlers) : ''}</span></div>`).join('')}
         </div>` }).html;
     },
 
@@ -420,7 +420,7 @@ export function weeklyStories(v: Variant, s: WeeklySpec): string[] {
     <div class="h-abs h-strip" style="top:${SEAM + 120}px">
       <div><p class="k">Solves</p><p class="v">${fmtInt(s.results)}</p></div>
       <div><p class="k">Puzzlers</p><p class="v">${fmtInt(s.participants)}</p></div>
-      <div><p class="k">PBs</p><p class="v">${fmtInt(s.personalBests)}</p></div>
+      <div><p class="k">New bests</p><p class="v">${fmtInt(s.personalBests)}</p></div>
     </div>
     <div class="h-abs" style="top:${SEAM + 300}px; display:flex; align-items:center">
       <span class="wk-thumb" style="width:200px; height:150px"><img src="${p.img}" alt=""></span>

@@ -1,0 +1,26 @@
+{
+ "note": "BR8: Story Weekly Numbers ep. 8 (week 49, 16.1 s, link sticker to the carousel). Beats: the 7 day bars rise and Saturday lights up (1.3-2.35), whoosh, the key cue 3.65 is the poster landing with three count-ups (solves, puzzlers, new bests), the 5 most-solved boxes drop with bounces (6.1-7.3), a stopwatch counts the fastest 500 (8.8-10.6, flash), a slot machine draws the 3 shoutout puzzlers (11.15-12.1), the outro cue 13.35 = key + 4 bars at 99 BPM, calm ending under the cue to the full report. Mood: a weekly round-up told warmly, quick and a little nerdy; recap/data family (owner 16 Nov: data electronic, cozy lo-fi or playful marimba; celebratory pop is a no-go). A = stopwatch electronic with wooden clicks; B = playful marimba and pizzicato.",
+ "directions": {
+  "A-stopwatch": {
+   "caption": "modern electronic with a soft ticking stopwatch as the rhythm, dry wooden clicks like puzzle pieces snapping in, light plucked synths, starts sparse and curious, builds quickly layer by layer, warm satisfying groove after the drop, playful bouncy middle, calm resolving ending that settles on one soft chord, optimistic, instrumental",
+   "bpm": 99,
+   "key": "G major",
+   "tags": ["[Intro - ticking, sparse plucks, short]", "[Build - layer by layer]", "[Drop - warm groove]", "[Bridge - bouncy, playful]", "[Outro - calm, resolving, one soft chord]", "[Fade Out]"],
+   "duration": 24,
+   "seeds": [202, 303],
+   "use": "Story Weekly Numbers ep. 8"
+  },
+  "B-marimba-roundup": {
+   "caption": "playful marimba and pizzicato strings, light brushed drums and soft hand claps, warm upright bass, starts sparse with marimba only, builds quickly, cheerful warm groove after the build, a little nerdy and cozy, gentle ending that slows and settles, instrumental",
+   "bpm": 99,
+   "key": "C major",
+   "tags": ["[Intro - marimba only, short]", "[Build - rising]", "[Drop - warm cheerful groove]", "[Bridge - pizzicato]", "[Outro - gentle, settling]", "[Fade Out]"],
+   "duration": 24,
+   "seeds": [202, 303],
+   "use": "Story Weekly Numbers ep. 8"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 24
+}

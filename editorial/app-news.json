@@ -18,5 +18,25 @@
       "text": "Now also lists blurry or small box pictures, with filters for what's missing and for your own collection.",
       "source": "#481 (+1039/−129); merged Mon 23 Nov; everyone, collection filter when signed in"
     }
+  ],
+  "2026-11-30": [
+    {
+      "title": "Artist pages",
+      "text": "Every puzzle artist can have a page, and you can filter the puzzle database by artist.",
+      "where": "Puzzles → Artists",
+      "source": "git (app-news agent) 2026-12-07: #514–#519 (~+9500 lines); merged Tue 1 Dec; everyone, claims signed in"
+    },
+    {
+      "title": "New search",
+      "text": "Find puzzles, players, brands, organizers and events in one search, with counts for each.",
+      "where": "Search button in the top bar",
+      "source": "#609 (+5862/−424), #617, #625, #612, #632, #635; merged 5–6 Dec; everyone"
+    },
+    {
+      "title": "Event results first",
+      "text": "Event pages open on the results: final standings and the top 3 for multi-round events.",
+      "where": "Events",
+      "source": "#608 (+1233/−29), #606 (+1327/−56); merged Sat 5 Dec; everyone"
+    }
   ]
 }

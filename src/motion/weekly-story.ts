@@ -94,7 +94,7 @@ export function weeklyStoryMotion(v: Variant, s: WeeklySpec): Motion {
     <div class="h-abs h-strip" id="stats" style="top:${SEAM + 120}px">
       <div><p class="k">Solves</p><p class="v" id="n1">${fmtInt(s.results)}</p></div>
       <div><p class="k">Puzzlers</p><p class="v" id="n2">${fmtInt(s.participants)}</p></div>
-      <div><p class="k">PBs</p><p class="v" id="n3">${fmtInt(s.personalBests)}</p></div>
+      <div><p class="k">New bests</p><p class="v" id="n3">${fmtInt(s.personalBests)}</p></div>
     </div>
     <span class="mo-card" id="most-thumb" style="left:${thumb.x}px; top:${thumb.y}px; width:${thumb.w}px; height:${thumb.h}px"><img src="${p.img}" alt=""></span>
     <div class="h-abs" id="most-txt" style="left:${X0 + thumb.w + 24}px; width:${CW - thumb.w - 24}px; top:${thumb.y + 12}px">

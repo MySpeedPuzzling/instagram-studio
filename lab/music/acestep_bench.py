@@ -51,6 +51,8 @@ def main() -> None:
     ap.add_argument("--grid", help="JSON grid (lab/music/mu2_briefs.json): directions x endings x seeds, lyrics = section tags")
     ap.add_argument("--lab", default="MU1")
     a = ap.parse_args()
+    if a.grid:
+        a.grid = str(Path(a.grid).resolve())  # before chdir(ACE): relative grid paths are relative to the caller
     sys.path.insert(0, str(ACE))
     os.chdir(ACE)
     import torch

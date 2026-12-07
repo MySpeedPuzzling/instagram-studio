@@ -2,6 +2,22 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly review 2026-12-07 (week 30 Nov–6 Dec; report `content/reports/weekly-review-2026-12-07.md`)
+- **Funny-facts carousels keep growing after day 2; recaps barely do.** Second week (+5.4 d → +12.4 d): Teamwork
+  1297 → 1610 (+24 %, sends 15 → 20, follows 4 → 6) vs Weekly ep. 6 934 → 964 (+3 %). After +48 h: clubs 951 → 1095
+  by +8.2 d (+15 %) vs ep. 7 433 → 481 by +6.6 d (+11 %) and the monthly 538 → 587 by +4.2 d (+9 %). All 3
+  funny-facts carousels are now at or above the carousel median 1095 (pile 2082, Teamwork 1.47×, clubs 1.00×).
+  n = 3 vs 3: a hunch. Judge funny facts at +14 d, recaps at +7 d.
+- **Both recaps this week stayed at about half the median with the highest like rates:** ep. 7 481 (0.44×, likes
+  10.6 %) at +6.6 d, November monthly 587 (0.54×, 10.9 %) at +4.2 d; carousel median likes ~6.7 %. Reads as
+  follower-only distribution (not measurable via the API). n = 2, both posted without a Story; ep. 8 is the test.
+- **A call-to-action Story with a one-reply ask is our best Story by far:** Android testers 36 replies and 45 shares
+  from 278 reach at +6.9 h; every earlier Story 0–2 replies, 0–4 shares. n = 1. No snapshot after +6.9 h.
+- **Owls Reel ended its first 4 days at the Reel median** (850 at +4.4 d = 1.03× of 828; 1 send, 1 save, 0 comments).
+  Best Reel since October, still under the 1260 test bar.
+- **Followers +15 in the week (~2 a day), the slowest yet**, with a Reel, a Story with 36 replies and two recaps
+  out: none of them visibly brought followers.
+
 ## November monthly report at +48 h (2026-12-05; report `content/reports/monthly11-check-48h.md`)
 - **Reach 538 at +48.2 h = 0.50× the carousel median (1073)**, 40 % of the October monthly's lifetime 1341; likely
   ends ~580–650. Likes 11.7 % (October 11.5 %), 3 comments (1 names a puzzle), 1 send, 0 saves, 1 follow, 5 profile

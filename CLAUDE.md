@@ -88,13 +88,24 @@ automatically, never on request.
   headless (`claude -p`) on `var/scheduled/prompt-<name>.txt` with a narrow allowlist: read files, pull insights,
   list comments (`tools/comments.ts`), edit docs, `git add/commit`. It cannot publish, reply, push or run other
   commands. It writes a report to `content/reports/`, shows a macOS notification and removes its own job.
+- **`com.msp-instagram.publisher`** (owner, 2026-12-08): every 10 min, `tools/scheduled/publisher.sh` runs
+  `tools/scheduled/publisher.ts`, a plain script (no Claude) that publishes **only owner-approved drafts with a time**
+  (status `scheduled`, set by the review app's schedule button or on the owner's approval in chat) through
+  `src/publish/publish.ts`, so the owner can close Claude Code. Per draft, `publish_policy` in draft.yaml: `catch_up`
+  (a missed slot goes out when the Mac is back, 08:00–22:00), `min_gap_hours` (one post per `tags.series`),
+  `eligibility_handles` (featured players re-checked on production right before; a failed check holds the draft),
+  `check_note`. After publishing it schedules the +24 h / +48 h checks itself (Story: +22 h) from
+  `tools/scheduled/prompts/post-check.txt` and notifies the owner. Test with `--dry-run [--now <iso>]`. Log:
+  `var/scheduled/publisher.log`. **Use it for every approved post with a publish time**; drafts that need
+  stickers or other manual steps stay with the owner.
 - **After every post, Reel or Story goes out, schedule its checks without being asked** (owner, 2026-11-12): one at
   about +24 h (for a Story: at least an hour before it expires, its numbers are gone afterwards) and one at +48 h
   with the pin verdict. Write the prompt file, then
   `tools/scheduled/schedule.sh check <name> <month> <day> <hour> <minute>` (local time), and note the job in
   `docs/backlog.md`. Read finished reports in `content/reports/` at the start of a session and tell the owner.
-- The Mac must be on (a job missed during sleep runs on wake). Never widen the allowlist to publishing or replying:
-  those stay with the owner's approval in a live session.
+- The Mac must be on (a job missed during sleep runs on wake). Never widen the unattended Claude checks' allowlist to
+  publishing or replying: the only background path to Instagram is the deterministic publisher above, and only for
+  drafts the owner approved.
 
 ## Instagram
 

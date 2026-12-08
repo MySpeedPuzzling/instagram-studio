@@ -427,3 +427,13 @@ hand and ghost trail run one lap per 1.0 s; the still frame is the plain logo. F
   ~110 % punch-ins on key lines, split-screen VS at 6× speed for the duel, hard cut to the brand end card.
 - **Built in quiet hours** (owner, 23:15): the overlay pass hit the memory limit with Docker's VM up; the owner reviews
   in the morning. One story, many pieces: main Reel first, then a clip series (one moment each) over ~2 weeks.
+
+## 2026-12-08: background publishing of approved posts
+
+The owner wants to close Claude Code and still have approved posts go out on time. A plain launchd job
+(`com.msp-instagram.publisher`, `tools/scheduled/publisher.ts`, no LLM) publishes drafts the owner approved with a time
+(status `scheduled`) through the normal publisher with all its checks; it re-checks featured players right before
+posting, catches up a missed slot when the Mac is back (if the draft allows it, daytime only, one post per series
+every 18 h) and schedules the +24 h / +48 h checks itself. This is the standard for every approved post with a publish
+time from now on. Unattended Claude still never publishes or replies.
+

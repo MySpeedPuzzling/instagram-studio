@@ -91,8 +91,10 @@ first: both apply to every draft.
 2. **Review:** http://127.0.0.1:4173/review (on the phone: `node tools/review.ts --lan`, URL with `?t=<token>`).
    Approve now / schedule / notes per slide / request changes / reject. "Approve and publish now" shows progress and
    keeps any error on screen.
-3. **Publish:** only through `src/publish/publish.ts` (the approve button, or `node src/publish/publish.ts <id>` at the
-   owner's request). Preflight refuses: non-JPEG, aspect outside 4:5–1.91:1, > 10 slides, missing alt text, invalid
+3. **Publish:** only through `src/publish/publish.ts` (the approve button, `node src/publish/publish.ts <id>` at the
+   owner's request, or the background publisher for approved drafts with a time: status `scheduled` +
+   `scheduled_for`, optional `publish_policy`; see CLAUDE.md "Background jobs", dry-run
+   `node tools/scheduled/publisher.ts --dry-run --now <iso>`). Preflight refuses: non-JPEG, aspect outside 4:5–1.91:1, > 10 slides, missing alt text, invalid
    photo tags, caption lint errors, **data older than 24 h**. `media_publish` is retried on Instagram's transient
    "Media ID is not available", after checking the post didn't go out. Verify afterwards: one new post on the account,
    carousel slide count, caption; photo tags can only be checked in the app.

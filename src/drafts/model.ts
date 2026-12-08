@@ -38,12 +38,26 @@ export interface Draft {
   slides: DraftSlide[];
   collaborators?: string[];
   scheduled_for?: string;
+  /** How the background publisher (tools/scheduled/publisher.ts) handles this scheduled draft. */
+  publish_policy?: PublishPolicy;
   created_at: string;
   updated_at: string;
   version: number;
   /** Set by the publisher. */
   media_id?: string;
   permalink?: string;
+}
+
+export interface PublishPolicy {
+  /** Publish a missed slot as soon as the Mac is back, however late (default: refuse after 6 h, needs_reschedule). */
+  catch_up?: boolean;
+  /** Hours to keep between two posts with the same tags.series (a late one waits); default 18 with catch_up. */
+  min_gap_hours?: number;
+  /** Instagram handles of featured players: re-checked on production right before publishing (public profile, not
+   *  opted out of rankings, not in do-not-feature); a failed check holds the post for the owner. */
+  eligibility_handles?: string[];
+  /** Extra context for the +24 h / +48 h check prompts. */
+  check_note?: string;
 }
 
 export interface Feedback {

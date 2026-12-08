@@ -34,6 +34,14 @@ export function query(name: string, opts: { fresh?: boolean } = {}): QueryResult
     const cached = JSON.parse(readFileSync(cacheFile, 'utf8')) as QueryResult;
     if (cached.sql_sha256 === sha) return cached;
   }
+  const result: QueryResult = { name, queried_at: new Date().toISOString(), sql_sha256: sha, rows: runSql(sql, `query ${name}`) };
+  mkdirSync(join(ROOT, 'content/cache'), { recursive: true });
+  writeFileSync(cacheFile, JSON.stringify(result, null, 1) + '\n');
+  return result;
+}
+
+/** Run SQL on production as the read-only role (no cache). Callers build the SQL from trusted, validated values only. */
+export function runSql(sql: string, label = 'query'): Record<string, string>[] {
   const env = loadEnv();
   for (const k of ['MSP_DB_SSH', 'MSP_DB_CONTAINER', 'MSP_DB_ROLE', 'MSP_DB_NAME']) {
     if (!env[k]) throw new Error(`${k} missing in .env`);
@@ -50,12 +58,9 @@ export function query(name: string, opts: { fresh?: boolean } = {}): QueryResult
     });
   } catch (e) {
     const stderr = String((e as { stderr?: string }).stderr ?? '').split('\n').filter(l => /ERROR|error/.test(l)).join(' ');
-    throw new Error(`query ${name} failed: ${stderr.slice(0, 300) || (e as Error).message.split('\n')[0]}`);
+    throw new Error(`${label} failed: ${stderr.slice(0, 300) || (e as Error).message.split('\n')[0]}`);
   }
-  const result: QueryResult = { name, queried_at: new Date().toISOString(), sql_sha256: sha, rows: parseCsv(csv) };
-  mkdirSync(join(ROOT, 'content/cache'), { recursive: true });
-  writeFileSync(cacheFile, JSON.stringify(result, null, 1) + '\n');
-  return result;
+  return parseCsv(csv);
 }
 
 /** Minimal RFC 4180 parser; the first row is the header. */

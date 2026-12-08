@@ -1,0 +1,9 @@
+Unattended +{{HOURS}} h check of the {{KIND}} "{{TITLE}}" (format {{FORMAT}}, reel_mode {{MODE}}, series {{SERIES}}), draft {{ID}}, published {{PUBLISHED}} Prague time by the background publisher (owner-approved, scheduled): {{PERMALINK}} .
+{{NOTE}}
+
+Read docs/STATUS.md, the draft (content/drafts/{{ID}}/draft.yaml: caption, tags, schedule) and the newest reports in content/reports/ for the same series or format first. Pull insights (node tools/insights.ts), list comments (node tools/comments.ts 8). Report in {{REPORT}}, in the style of the earlier checks:
+1. The numbers at about +{{HOURS}} h: reach, views, watch time / completion if returned, sends, saves, comments, follows, likes/reach, against the median of its format from --summary and against earlier posts of the same series at the same age. For a Trial Reel: its reach is non-followers; say whether it seems to have been shared to followers (graduated) if the data shows it. For a Story: replies, link taps, shares. Explain what it suggests as a hunch when n is small.
+2. Comments: new ones and older unanswered ones, with proposed replies (proposals only; names only, no tags of players).
+3. For the owner: what to look at in the app that the API doesn't return.
+4. At +48 h only: PIN VERDICT. Trial Reels and Stories are not on the grid: say "no pin change". Otherwise recommend keep or swap of the three pins (which out, why) with the app steps; the API cannot pin. For a series with a stop rule in docs/backlog.md (e.g. TV clips: two in a row under ~600 reach at +48 h → stop), say whether it triggered.
+Then a short summary for the macOS notification. Update docs/STATUS.md (a short "Before that" entry at the top; no player names or handles: the repo is public) and docs/backlog.md, commit. Nothing is published, replied to or changed on Instagram.

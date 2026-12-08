@@ -12,12 +12,15 @@ Updated 2026-10-17.
 - [ ] **Night Story (owner, by hand, right after the Reel)**: Reel shared to the Story + Aa text + mention stickers for
       both champions + link sticker "Here we can say it 😉" to myspeedpuzzling.com. Steps and guide image in
       `content/drafts/2026-12-08-story-tv-night/POSTING.md` (local). After it's posted: schedule its check before it expires.
-- [ ] **TV visit Reel (lab TV1, `content/labs/TV1/PLAN.md`), publish Tue 8 Dec 19:30 (owner, moved from 12:00 for the teaser Stories)**: cut v4 (96.3 s) has the
-      owner's notes from 6 Dec (logo-wall intro, "One strict rule", panning photos with longer holds, third name pill,
-      softer SFX, outlined subtitles, new name-reveal end `lab/tv/end.ts`); draft `2026-12-08-reel-tv` (collab both,
-      preflight clean). Music done 7 Dec: owner picked TV1M-M1 (A morning show s202, mixed under the voices with `lab/tv/mix.py`), now in the draft. Open: (2) owner: Puzzle Moment handle (credit only
-      if known); (3) publish-day: re-check both profiles' eligibility, publish with the owner's OK, Story share,
-      checks +24 h/+48 h, pins. (4) clip series C1–C6 from the same builder (C1, C4, C5, C6 as Trial Reels).
+- [x] **TV visit Reel PUBLISHED Tue 8 Dec 19:34** (https://www.instagram.com/reel/Dgsp8o6NooK/, draft
+      `2026-12-08-reel-tv`, music TV1M-M1, eligibility re-checked 19:31). Checks `check-reeltv-24` Wed 9 Dec 18:35 (also
+      reads the night Story), `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict).
+- [ ] **Collaborators via the API fail**: `collaborators` [terezak.85, maky.frei] → 400 "Invalid user id" (code 110,
+      subcode 2207018), each handle alone too (unpublished test containers). The Reel went out without; both are @mentioned.
+      Owner can invite them in the app (Edit → Invite collaborators). Find out why (personal accounts? Instagram-Login API
+      limit?) before the next collab post; preflight could test collaborators with a throwaway container.
+- [ ] TV clip series C1–C6 from the same builder (C1, C4, C5, C6 as Trial Reels), plan in `content/labs/TV1/PLAN.md`;
+      decide after `check-reeltv-48`.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

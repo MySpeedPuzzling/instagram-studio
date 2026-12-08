@@ -344,6 +344,9 @@ How to maintain it:
   music lifted, no voices), like the full TV visit Reel. Clips go to non-followers (Trial Reels), and without the card
   they never see who we are. This overrides the no-outro default above for footage clips. (owner, 2026-12-08, TV clip
   series)
+- **Clips cut from a Reel the followers already saw go out as Trial Reels** (automatic graduation), never as regular
+  Reels: followers shouldn't get repeats that feel like filler, and the grid keeps only the full version. (owner,
+  2026-12-08, TV clip series)
 - **Box images:** credit the brand on every slide that shows one; quiz clues say "Mystery puzzle · Brand". No player
   photos. (owner, 2026-10-13)
 

@@ -340,6 +340,10 @@ How to maintain it:
 
 - **Reels:** no logo intro; by default no outro (it breaks the loop); optionally the 0.6 s loop-back sting.
   Decision on logo motion is open (LM1). (research 2026-10-16, owner to confirm)
+- **Footage clip Reels end on the MySpeedPuzzling card** (logo, "Where the champions log their times", URL; ~2 s,
+  music lifted, no voices), like the full TV visit Reel. Clips go to non-followers (Trial Reels), and without the card
+  they never see who we are. This overrides the no-outro default above for footage clips. (owner, 2026-12-08, TV clip
+  series)
 - **Box images:** credit the brand on every slide that shows one; quiz clues say "Mystery puzzle · Brand". No player
   photos. (owner, 2026-10-13)
 

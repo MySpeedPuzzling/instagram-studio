@@ -19,11 +19,12 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { chromium } from 'playwright';
 
-const W = 1080, H = 1920, FPS = 30, PANEL_Y = 400, VS_TOP = 320, VS_H = 560, VS_GAP = 100;
+const W = 1080, H = 1920, FPS = 30, VS_TOP = 320, VS_H = 560, VS_GAP = 100;
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '../..');
 const args = process.argv.slice(2);
 const edl = JSON.parse(readFileSync(resolve(args[0]), 'utf8'));
 const OUT = resolve(ROOT, edl.out);
+const PANEL_Y: number = edl.panelY ?? 400;   // top of the photo panel (Stories put it higher)
 const TMP = join(OUT, 'tmp');
 mkdirSync(TMP, { recursive: true });
 
@@ -126,7 +127,8 @@ em { font-style: normal; }
 .label .card { background: rgba(14,18,27,.78); color: #fff; font-weight: 750; font-size: 36px; padding: 8px 20px 12px; border-radius: 14px; letter-spacing: 1px; }
 .label em { color: #ffb0ab; }
 .vs .card { background: #ec726f; color: #fff; font-weight: 900; font-size: 64px; width: 128px; height: 128px; line-height: 124px; border-radius: 50%; padding: 0; border: 6px solid #222a38; }
-`;
+${edl.css ?? ''}
+`;  // edl.css: per-video overrides (e.g. bigger Story text)
 async function renderTexts(texts: Txt[]) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: 400 }, deviceScaleFactor: 1 });

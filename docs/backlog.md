@@ -14,10 +14,11 @@ Updated 2026-10-17.
       `content/drafts/2026-12-08-story-tv-night/POSTING.md` (local). After it's posted: schedule its check before it expires.
 - [x] **TV visit Reel PUBLISHED Tue 8 Dec 19:34** (https://www.instagram.com/reel/Dgsp8o6NooK/, draft
       `2026-12-08-reel-tv`, music TV1M-M1, eligibility re-checked 19:31). Checks `check-reeltv-24` Wed 9 Dec 18:35 (also
-      reads the night Story), `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict).
+      reads the night Story), `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict). **Pinned by the owner 8 Dec evening** (in place of
+      the postcard quiz; the +48 h check confirms or reverses).
 - [ ] **Collaborators via the API fail**: `collaborators` [terezak.85, maky.frei] → 400 "Invalid user id" (code 110,
       subcode 2207018), each handle alone too (unpublished test containers). The Reel went out without; both are @mentioned.
-      Owner can invite them in the app (Edit → Invite collaborators). Find out why (personal accounts? Instagram-Login API
+      Owner invited both by hand in the app 8 Dec evening (pending their accept). Find out why (personal accounts? Instagram-Login API
       limit?) before the next collab post; preflight could test collaborators with a throwaway container.
 - [ ] TV clip series C1–C6 from the same builder (C1, C4, C5, C6 as Trial Reels), plan in `content/labs/TV1/PLAN.md`;
       decide after `check-reeltv-48`.

@@ -93,6 +93,17 @@ Updated 2026-10-17.
       33 follows). Report `content/reports/weekly7-check-48h.md`. No more checks; judge at +7 d in the 7 Dec review.
 - [ ] Owner: in the app, ep. 7 → View insights → Reach: followers vs non-followers. If nearly all followers, rethink
       the 10-slide recap before ep. 8 (Mon 7 Dec).
+- [x] `check-weekly8-24` done Tue 8 Dec ~15:55 (+24.1 h): reach **1292** (1.17× median 1103; eps. 5/6/7 had
+      763/700/398 at the same age; best +24 h carousel yet), 5 sends (0.39 %, the send line didn't lift the rate),
+      likes 4.3 %, 0 saves, 1 follow. Week-49 Story not posted. Report `content/reports/weekly8-check-24h.md`.
+- [ ] `check-weekly8-48` Wed 9 Dec 16:00: pin verdict, day 2 (expect ~1400–1550).
+- [ ] Owner: ep. 8 → View insights: followers vs non-followers and views by source (a Stories share = someone
+      reshared it, e.g. Ravensburger or a tagged player; that would argue for keeping brand/player tags).
+- [ ] Owner: decide the weekly Story (skipped weeks 47–49 because it needs the app for the link sticker). Proposal:
+      a sticker-free version through `publish.ts` right after the carousel ("link in bio" in the frame).
+- [ ] Owner: ep. 8 comments: like the 😍 and the no-text comment; optionally like the artist's 07:35 reply. Idea: that
+      long-time puzzler turned puzzle artist could feature in an artist-pages post (ask first).
+- [ ] Send line `send-to-puzzle-partner`: keep it one more episode (ep. 9), then judge on two data points.
 - [x] **Ep. 8 PUBLISHED Mon 7 Dec ~15:50** (https://www.instagram.com/p/DgprpG9juld/). Checks `check-weekly8-24` Tue 8 Dec 15:55, `check-weekly8-48` Wed 9 Dec 16:00. Owner: post `stories/story-1-sound.mp4` tonight with the link sticker; tag Marina by hand if wanted (@ilovepuzzle_ refused). Lesson: run `check-tags.ts` before handing a draft over, not only before publishing.
 - [x] **Ep. 8 drafted 7 Dec** (`2026-12-07-weekly-rc1`, 10 slides by owner call, music BR8 B s303 proposed): owner reviews slides, caption and the 3 beds; publish ~15–17:00, then post the Story the same evening (send line test: `cta: send-to-puzzle-partner`). Ideas from the review not done: wrap long puzzle names, 9000-piece box as a hero, "where do you land" median ruler.
 - [x] **Ep. 8 (Mon 7 Dec): decide the length.** Owner: keep 10. Recommendation from the +48 h check: back to 8 slides (keep the
@@ -102,7 +113,8 @@ Updated 2026-10-17.
       comments on Weekly ep. 7 and the Teamwork "slower in pair" comment (replies in
       `content/reports/weekly7-check-48h.md`; still open at 2 Dec 17:55).
 - [ ] Owner: **no week-48 Story was posted** (no Story in any of the 5 pulls since Mon 20:10; none since 16 Nov).
-      Weeks 47 and 48 had no Story; the "own music at a normal hour" test moves to week 49.
+      Weeks 47 and 48 had no Story; the "own music at a normal hour" test moves to week 49. *(8 Dec: week 49 had none
+      either; the test moves to week 50.)*
 - [ ] Next funny-facts carousel: send line names *another* person and why (not a trait of the reader); keep one
       number question with "guess first, then check"; avoid the night slot.
 - [x] Slashed zeros dropped house-wide (owner 29 Nov): `HOUSE_CSS` and the clock Reel kit; old lab galleries untouched.

@@ -6,7 +6,10 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **TV visit Reel (lab TV1, `content/labs/TV1/PLAN.md`), publish Tue 8 Dec ~12:00 (owner)**: cut v4 (96.3 s) has the
+- [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
+      twist kept): check `check-tvteasers-24` on 9 Dec 07:45 (before they expire). Reel at 19:30 by a session timer
+      (needs this Claude session open; otherwise publish by hand with `node src/publish/publish.ts 2026-12-08-reel-tv`).
+- [ ] **TV visit Reel (lab TV1, `content/labs/TV1/PLAN.md`), publish Tue 8 Dec 19:30 (owner, moved from 12:00 for the teaser Stories)**: cut v4 (96.3 s) has the
       owner's notes from 6 Dec (logo-wall intro, "One strict rule", panning photos with longer holds, third name pill,
       softer SFX, outlined subtitles, new name-reveal end `lab/tv/end.ts`); draft `2026-12-08-reel-tv` (collab both,
       preflight clean). Music done 7 Dec: owner picked TV1M-M1 (A morning show s202, mixed under the voices with `lab/tv/mix.py`), now in the draft. Open: (2) owner: Puzzle Moment handle (credit only

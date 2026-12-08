@@ -118,7 +118,8 @@ function phone(d: Draft) {
 
 function indexPage() {
   const drafts = listDrafts();
-  const groups = STATUS_ORDER.map(s => [s, drafts.filter(d => d.status === s)] as const).filter(([, ds]) => ds.length);
+  const unknown = [...new Set(drafts.map(d => String(d.status)).filter(s => !STATUS_ORDER.includes(s)))];  // never hide a draft
+  const groups = [...STATUS_ORDER, ...unknown].map(s => [s, drafts.filter(d => d.status === s)] as const).filter(([, ds]) => ds.length);
   const body = drafts.length ? groups.map(([s, ds]) => `<h2>${s.replace(/_/g, ' ')} (${ds.length})</h2><div class="cards">${ds.map(d => `
     <a class="card" href="/review/d/${d.id}"><img src="${thumbOf(d) || still(url(d.slides[0]?.preview ?? d.slides[0]?.file ?? ''))}" alt="">
     <div><b>${h(d.title)}</b><br><span class="pill">${h(d.format)}</span> <span class="pill">${h(d.pillar ?? '')}</span> <span class="pill">v${d.version}</span></div></a>`).join('')}</div>`).join('')

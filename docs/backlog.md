@@ -24,7 +24,8 @@ Updated 2026-10-17.
       grid keeps only the full TV Reel; automatic graduation to followers if a clip performs). Lab TV2
       (`content/labs/TV2/gen.py` → `lab/tv/build.ts`, bed TV1M-S s303 end-aligned + `lab/tv/mix.py`); every clip ends on
       the 2 s MySpeedPuzzling card (owner). Status `scheduled`; session cron jobs (durable, fire only while Claude Code is
-      open) publish each one, steps in `var/scheduled/publish-tvclip.md` (eligibility re-check, publish, +24/+48 h checks):
+      open; a missed one runs as soon as Claude Code opens again in this project, max one clip a day) publish each one,
+      steps in `var/scheduled/publish-tvclip.md` (eligibility re-check, publish, +24/+48 h checks):
       C3 duel Thu 10 Dec 19:02, C1 chess Fri 11 19:02, C2 sky Sat 12 17:02, C4 sort Sun 13 19:02, C5 competition Tue 15
       19:02, C6 training Thu 17 19:02. Stop the series if two clips in a row stay under ~600 reach at +48 h.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent

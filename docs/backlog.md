@@ -9,7 +9,7 @@ Updated 2026-10-17.
 - [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
       twist kept): check `check-tvteasers-24` on 9 Dec 07:45 (before they expire). Reel at 19:30 by a session timer
       (needs this Claude session open; otherwise publish by hand with `node src/publish/publish.ts 2026-12-08-reel-tv`).
-- [ ] **Night Story (owner, by hand, right after the Reel)**: Reel shared to the Story + Aa text + mention stickers for
+- [x] **Night Story posted ~20:00 by the owner** (final: logo-wall photo + mentions + link to the Reel; read by `check-reeltv-24`): Reel shared to the Story + Aa text + mention stickers for
       both champions + link sticker "Here we can say it 😉" to myspeedpuzzling.com. Steps and guide image in
       `content/drafts/2026-12-08-story-tv-night/POSTING.md` (local). After it's posted: schedule its check before it expires.
 - [x] **TV visit Reel PUBLISHED Tue 8 Dec 19:34** (https://www.instagram.com/reel/Dgsp8o6NooK/, draft

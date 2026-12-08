@@ -63,7 +63,7 @@ export function listDrafts(): Draft[] {
   return readdirSync(DRAFTS)
     .filter(id => existsSync(join(dir(id), 'draft.yaml')))
     .map(loadDraft)
-    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+    .sort((a, b) => String(b.updated_at ?? b.created_at ?? '').localeCompare(String(a.updated_at ?? a.created_at ?? '')));
 }
 
 export function loadDraft(id: string): Draft {

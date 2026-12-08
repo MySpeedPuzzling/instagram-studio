@@ -20,8 +20,12 @@ Updated 2026-10-17.
       subcode 2207018), each handle alone too (unpublished test containers). The Reel went out without; both are @mentioned.
       Owner invited both by hand in the app 8 Dec evening (pending their accept). Find out why (personal accounts? Instagram-Login API
       limit?) before the next collab post; preflight could test collaborators with a throwaway container.
-- [ ] TV clip series C1–C6 from the same builder (C1, C4, C5, C6 as Trial Reels), plan in `content/labs/TV1/PLAN.md`;
-      decide after `check-reeltv-48`.
+- [ ] **TV clip series C1–C6 BUILT 8 Dec evening, waiting for the owner's review** (lab TV2, `content/labs/TV2/gen.py` →
+      `lab/tv/build.ts`, bed TV1M-S s303 end-aligned + `lab/tv/mix.py`; three-model review applied: emoji out of burned
+      text, C3 opens on the race, C5/C4/C6 hooks not doubled by subtitles, C6 own end card, tag "ČT2 · Dobré ráno · 9 Nov").
+      Drafts (preflight clean): C3 duel Thu 10 Dec 19:00 feed, C1 chess Fri 11 trial, C2 sky Sat 12 17:00 feed, C4 sort
+      Sun 13 trial, C5 competition Tue 15 trial, C6 training Thu 17 trial. Each publish: re-check eligibility, checks
+      +24/+48 h. Stop the series if two clips in a row stay under ~600 reach at +48 h.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

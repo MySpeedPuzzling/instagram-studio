@@ -41,3 +41,6 @@ do-not-feature*
 # Claude Code personal settings and third-party skills (restored from skills-lock.json, never vendored)
 .claude/settings.local.json
 .agents/
+
+# impeccable design-hook config (local ignores)
+.impeccable/

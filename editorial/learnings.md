@@ -11,6 +11,10 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
 - **Silent photo cards with a short text and a slow pan get re-read.** Back-taps were 12–15 % of views on cards 2–3
   (1–3 % on every earlier Story), views per account rose 1.29 → 1.41: a set-up across cards ("no advertising… so what
   now?") sends people back a card. Text-only cards don't need music to hold people.
+- **A footage Reel with real people gets responses the data Reels don't** (TV Reel, 9 Dec, +23 h, n = 1): 1071 reach
+  (1.29× the Reel median, 1.5× Owls at the same age), 3 comments, 3 sends, 4 saves where Owls had 0 / 0 / 0. Skip rate
+  46.9 % = the animated Reels, so footage opens as well as a chart; avg watch 26 s of 96 s (27 %), so most people miss
+  a reveal at the end. Like rate 11.7 %: still mostly followers. Followers +1 over the whole TV run.
 
 ## Weekly review 2026-12-07 (week 30 Nov–6 Dec; report `content/reports/weekly-review-2026-12-07.md`)
 - **Funny-facts carousels keep growing after day 2; recaps barely do.** Second week (+5.4 d → +12.4 d): Teamwork

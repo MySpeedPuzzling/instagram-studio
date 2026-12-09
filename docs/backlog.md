@@ -17,8 +17,12 @@ Updated 2026-10-17.
       both champions + link sticker "Here we can say it 😉" to myspeedpuzzling.com. Steps and guide image in
       `content/drafts/2026-12-08-story-tv-night/POSTING.md` (local). After it's posted: schedule its check before it expires.
 - [x] **TV visit Reel PUBLISHED Tue 8 Dec 19:34** (https://www.instagram.com/reel/Dgsp8o6NooK/, draft
-      `2026-12-08-reel-tv`, music TV1M-M1, eligibility re-checked 19:31). Checks `check-reeltv-24` Wed 9 Dec 18:35 (also
-      reads the night Story), `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict). **Pinned by the owner 8 Dec evening** (in place of
+      `2026-12-08-reel-tv`, music TV1M-M1, eligibility re-checked 19:31). Check `check-reeltv-24` **done** Wed 9 Dec 18:35
+      (`content/reports/reeltv-check-24h.md`: 1071 reach at +23 h = 1.29× Reel median, 1.5× Owls; 1260 bar a coin flip;
+      night Story 434 reach); `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict).
+- [ ] **Owner: answer the 3 TV Reel comments** (replies proposed in `content/reports/reeltv-check-24h.md` §3, names
+      only) and check in the app: follower vs non-follower reach, views by source, whether the champions accepted the
+      collab invite, night Story link taps (Story archive). **Pinned by the owner 8 Dec evening** (in place of
       the postcard quiz; the +48 h check confirms or reverses).
 - [ ] **Collaborators via the API fail**: `collaborators` [terezak.85, maky.frei] → 400 "Invalid user id" (code 110,
       subcode 2207018), each handle alone too (unpublished test containers). The Reel went out without; both are @mentioned.

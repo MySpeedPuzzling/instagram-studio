@@ -2,6 +2,16 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV teaser Stories, final read (2026-12-09, +22.6 h; report `content/reports/tvteasers-check-24h.md`)
+- **A 3-card teaser sequence before a Reel keeps its audience.** Three silent photo Stories posted together in the
+  morning, the last one naming the Reel's time: reach 489 → 461 → 419 (86 % reached the last card), exits 5–13 % of
+  views (single Stories 17–25 %). S1 matched our best Story (489). The Reel it announced had 819 reach at +12 h, 1.43×
+  the Owls Reel at the same age, with an 11 % like rate (follower-heavy). n = 1 and the topic, length, @mentions and a
+  night Story changed too: a hunch. Teasers brought 0 follows, 0 shares and 2 profile visits.
+- **Silent photo cards with a short text and a slow pan get re-read.** Back-taps were 12–15 % of views on cards 2–3
+  (1–3 % on every earlier Story), views per account rose 1.29 → 1.41: a set-up across cards ("no advertising… so what
+  now?") sends people back a card. Text-only cards don't need music to hold people.
+
 ## Weekly review 2026-12-07 (week 30 Nov–6 Dec; report `content/reports/weekly-review-2026-12-07.md`)
 - **Funny-facts carousels keep growing after day 2; recaps barely do.** Second week (+5.4 d → +12.4 d): Teamwork
   1297 → 1610 (+24 %, sends 15 → 20, follows 4 → 6) vs Weekly ep. 6 934 → 964 (+3 %). After +48 h: clubs 951 → 1095

@@ -7,8 +7,12 @@ Updated 2026-10-17.
 ## Now
 
 - [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
-      twist kept): check `check-tvteasers-24` on 9 Dec 07:45 (before they expire). Reel at 19:30 by a session timer
-      (needs this Claude session open; otherwise publish by hand with `node src/publish/publish.ts 2026-12-08-reel-tv`).
+      twist kept): check `check-tvteasers-24` **done** 9 Dec 07:45 (`content/reports/tvteasers-check-24h.md`): reach
+      489 → 461 → 419 (86 % saw all three), 0 follows, Reel 819 at +12 h = 1.43× Owls. No more teaser checks.
+- [ ] **Owner: answer the 5 DM replies to the TV teasers** (S1 1, S2 1, S3 3; the check can't read DMs): answer
+      proposals in `content/reports/tvteasers-check-24h.md` §3, each pointing to the Reel.
+- [ ] Idea: test the 3-card teaser sequence again before the next big Reel, **without** a night Story (or the other
+      way round), to see which one lifts the Reel's first 12 h.
 - [x] **Night Story posted ~20:00 by the owner** (final: logo-wall photo + mentions + link to the Reel; read by `check-reeltv-24`): Reel shared to the Story + Aa text + mention stickers for
       both champions + link sticker "Here we can say it 😉" to myspeedpuzzling.com. Steps and guide image in
       `content/drafts/2026-12-08-story-tv-night/POSTING.md` (local). After it's posted: schedule its check before it expires.

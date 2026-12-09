@@ -110,9 +110,15 @@ Updated 2026-10-17.
 - [x] `check-weekly8-24` done Tue 8 Dec ~15:55 (+24.1 h): reach **1292** (1.17× median 1103; eps. 5/6/7 had
       763/700/398 at the same age; best +24 h carousel yet), 5 sends (0.39 %, the send line didn't lift the rate),
       likes 4.3 %, 0 saves, 1 follow. Week-49 Story not posted. Report `content/reports/weekly8-check-24h.md`.
-- [ ] `check-weekly8-48` Wed 9 Dec 16:00: pin verdict, day 2 (expect ~1400–1550).
+- [x] `check-weekly8-48` done Wed 9 Dec ~16:00 (+48.2 h): reach **1341** (1.21× median 1110; eps. 5/6/7 had
+      840/864/433; best episode yet) but day 2 only +49 (early burst, then flat); 5 sends (0.37 %), likes 4.2 %,
+      0 saves, 1 follow. Week-49 Story never posted. **Pins kept.** Report `content/reports/weekly8-check-48h.md`.
+      No more checks; judge at +7 d in the 14 Dec review.
+- [ ] Owner: clubs carousel, new piece-count comment (9 Dec, "200,498"): reply proposed in
+      `content/reports/weekly8-check-48h.md`; the import-praise reply there too.
 - [ ] Owner: ep. 8 → View insights: followers vs non-followers and views by source (a Stories share = someone
-      reshared it, e.g. Ravensburger or a tagged player; that would argue for keeping brand/player tags).
+      reshared it, e.g. Ravensburger or a tagged player; that would argue for keeping brand/player tags). Compare
+      with ep. 7's split: nearly all followers there would confirm the "bad week" reading.
 - [ ] Owner: decide the weekly Story (skipped weeks 47–49 because it needs the app for the link sticker). Proposal:
       a sticker-free version through `publish.ts` right after the carousel ("link in bio" in the frame).
 - [ ] Owner: ep. 8 comments: like the 😍 and the no-text comment; optionally like the artist's 07:35 reply. Idea: that

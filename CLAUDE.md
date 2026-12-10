@@ -70,6 +70,28 @@ is gitignored and loaded automatically. Keep those details out of every committe
 - Every prototype and lab records what it used, so runs are comparable: wall time, peak memory and swap,
   GPU busy time, per-item time, and what else was running.
 
+## Local models (deleted to free disk space on 2026-12-10)
+
+ComfyUI models live in `~/Documents/ComfyUI/models`. If a workflow or a `lab/ai/core.ts` family fails because a model is
+missing, download it again into the folder it expects, then run the job. Ask the owner before downloading more than 10 GB.
+What was deleted, and where it comes from:
+- klein9b family (`core.ts` `klein9b`): `unet/flux-2-klein-9b-Q8_0.gguf` (9.3 GiB, GGUF build of
+  [black-forest-labs/FLUX.2-klein-9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B), gated, non-commercial)
+  and `text_encoders/Qwen3-8B-Q8_0.gguf` (8.1 GiB, a Qwen3-8B GGUF).
+- `diffusion_models/z_image_bf16.safetensors` (11 GiB, only for LoRA training):
+  [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/z_image_turbo).
+- `model_patches/Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors` (canny/depth control for Z-Image).
+- LoRAs: `zit_3d_glassmorphism`, `zit_game_ui_icon`, `zit_vector_icons_game_assets`, `Icons_Redmond_ZImageTurbo`,
+  `z_image_turbo_distill_patch_lora_bf16`, `Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16` (superseded by 2511).
+- Legacy SDXL: `checkpoints/sd_xl_base_1.0`, `controlnet/controlnet-union-sdxl-promax`, `loras/sdxl_*`,
+  `loras/Vector_illustration_XL`; also `vae/wan_2.1_vae` and `background_removal/birefnet` (ComfyUI's RemoveBackground
+  node).
+- ACE-Step: `~/ai/ACE-Step-1.5/checkpoints/acestep-v15-turbo` (4.5 GiB, used only by `lab/music/acestep_bench.py`'s
+  turbo run): [ACE-Step/Ace-Step1.5](https://huggingface.co/ACE-Step/Ace-Step1.5). XL-turbo, the 5Hz LM and the VAE stay.
+Already missing before the clean-up: the `qwen` family's `qwen-image-edit-2511-Q6_K.gguf`,
+`Qwen2.5-VL-7B-Instruct-Q8_0.gguf` and its mmproj ([unsloth/Qwen-Image-Edit-2511-GGUF](https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF)).
+Sources and sizes of the rest: `research_notes/MSP Instagram content pipeline/local_image_generation.md`.
+
 ## Background jobs (they run without an open Claude session)
 
 macOS launchd user agents, installed and listed with `tools/scheduled/schedule.sh` (`list`, `pull`, `check …`,

@@ -115,6 +115,8 @@ def main() -> None:
             hit(c["t"], "tick", S["count"] + 6, pitch=0 if c.get("v", 0) % 2 else -5)
         elif kd == "bonk":
             hit(c["t"], "bonk", S["impact"])
+        elif kd == "knock":                                                # a knock on a door (Advent Reel): two soft wooden thuds
+            hit(c["t"], "thud", S["impact_soft"] + 2, pitch=3); hit(c["t"] + 0.18, "thud", S["impact_soft"] + 1, pitch=3.5)
         elif kd == "jiggle":
             hit(c["t"], "rattle", S["land"])
         elif kd == "rattle":                                               # a shaken box (gift Reel): rattles back to back

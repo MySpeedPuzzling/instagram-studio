@@ -1,14 +1,16 @@
 // Reel "Knock knock" (owner 2026-12-10: a funny Christmas greeting; it finally feels like Advent for the developer,
 // because a big feature shipped every day: "knock knock, who's there? <the developer> with new features every day"). The copy,
 // names included, comes from the lab's gitignored copy.json (this repo is public); the features from the app's main
-// commits (app-news agent), one per December day.
+// commits (app-news agent): released features of 1–10 Dec (door 2 = result photos of 7 Dec, the owner's pick:
+// on 2 Dec only a small change went live).
 //   0.0–2.8   splash, complete from frame 0: logo, myspeedpuzzling.com, "Knock knock." over the closed 24-door jigsaw
 //             Advent calendar; door 1 knocks ("knock knock" tag) → the splash leaves, the line moves up
 //   r1        "Who's there?" → door 1 opens, its card ("Door 1 · new feature") pops out → "<name>, our developer!"
 //   r2        door 2 knocks ("Who's there?" stays) → "<name>, again." + card 2
 //   fast      doors 3–10 knock and open, faster and faster (each card ≥ 0.6 s): "Still <name>!"
 //   total     "10 days." / "10 new features." over the opened calendar
-//   next      door 11 (dashed coral outline) knocks three times: "Door 11?" / "<name>'s still on it."
+//   next      plot twist (owner 2026-12-10): doors 11–24 get dashed coral outlines and all knock together, three
+//             times, louder each time: "Plot twist:" / "the biggest ones" / "are still coming." (music dips)
 //   greet     (key cue = the music drop) the calendar lifts away, the paper-cut tree (peeking in at the bottom since
 //             frame 0) rises: the greeting + the P.S.
 // Text only in the Reel safe area (x 60–960, y 220–1250); art may run to ~y 1500.
@@ -27,7 +29,8 @@ export interface AdventReelCopy {
   /** One short label per door, door 1 first (10 doors). */
   features: string[];
   total: [string, string];
-  next: [string, string];
+  /** The plot twist, three lines (the last in coral). */
+  next: [string, string, string];
   /** Greeting lines (first in coral) and the P.S. */
   greet: string[];
   ps: [string, string];
@@ -56,7 +59,7 @@ export function times(nFeat: number) {
   const fastEnd = fastAt[fastAt.length - 1] + 1.3;
   const total = fastEnd + 0.2;
   const next = total + 3.4;
-  const greet = next + 3.7;
+  const greet = next + 4.6;
   const ps = greet + 2.6;
   return { splashOut, r1, r2, fast0, fastAt, total, next, greet, ps, outro: greet + 4.8, end: greet + 6.4 };
 }
@@ -100,8 +103,9 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
   ${c.answers.map((a, i) => `<p class="ra-line hot" id="a${i + 1}" style="top:${LINE[2]}px">${h(a)}</p>`).join('')}
   <p class="ra-line" id="tot1" style="top:${LINE[0] + 40}px">${h(c.total[0])}</p>
   <p class="ra-line hot" id="tot2" style="top:${LINE[1] + 40}px">${h(c.total[1])}</p>
-  <p class="ra-line" id="nx1" style="top:${LINE[0] + 40}px">${h(c.next[0])}</p>
-  <p class="ra-line hot" id="nx2" style="top:${LINE[1] + 40}px">${h(c.next[1])}</p>
+  <p class="ra-line soft" id="nx1" style="top:${LINE[0]}px">${h(c.next[0])}</p>
+  <p class="ra-line" id="nx2" style="top:${LINE[1]}px">${h(c.next[1])}</p>
+  <p class="ra-line hot" id="nx3" style="top:${LINE[2]}px">${h(c.next[2])}</p>
   <div id="greet">
     ${c.greet.map((g, i) => `<p class="ra-g${i === 0 ? ' hot' : ''}" style="top:${300 + i * 100}px">${h(g)}</p>`).join('')}
     <p class="ra-ps" id="ps1" style="top:${300 + c.greet.length * 100 + 60}px">${h(c.ps[0])}</p>
@@ -124,7 +128,7 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
 .ra-line { position: absolute; left: ${X0}px; width: ${RW}px; margin: 0; text-align: center; font-size: 88px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--g-ink); white-space: nowrap; }
 .ra-line.soft { color: var(--g-soft); font-weight: 600; }
 .ra-line.hot, .ra-g.hot, .ra-ps.hot { color: var(--g-hot); }
-#who, #a1, #a2, #a3, #tot1, #tot2, #nx1, #nx2, #greet > * { opacity: 0; }
+#who, #a1, #a2, #a3, #tot1, #tot2, #nx1, #nx2, #nx3, #greet > * { opacity: 0; }
 .ra-tag { position: absolute; margin: 0; padding: 4px 22px 8px; border-radius: 30px; background: ${navy.bg}; font-size: 46px; font-weight: 800; font-style: italic; color: ${navy.hotText}; transform: rotate(-8deg); white-space: nowrap; opacity: 0; }
 #tags { z-index: 4; }
 .ra-g { position: absolute; left: ${X0}px; width: ${RW}px; margin: 0; text-align: center; font-size: 88px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--g-ink); white-space: nowrap; }
@@ -138,11 +142,11 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
 const D = DATA, T = D.T, END = ${DURATION};
 const show = (sel, at, dur) => tl.to(sel, { autoAlpha: 1, duration: dur ?? 0.3 }, at);
 const hide = (sel, at, dur) => tl.to(sel, { autoAlpha: 0, duration: dur ?? 0.22 }, at);
-// a knock: the door jolts twice (with a "knock knock" tag when given), sound cue "knock"
-const knock = (d, at, tg, big) => {
+// a knock: the door jolts twice (with a "knock knock" tag when given), sound cue "knock" unless silent
+const knock = (d, at, tg, big, silent) => {
   const a = big ? 12 : 8;
   tl.to('#d' + d, { keyframes: [{ x: a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.11 }, { x: -a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.12 }] }, at);
-  cue('knock', at);
+  if (!silent) cue('knock', at);
   if (tg) { tl.fromTo(tg, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.18, ease: 'back.out(2)', immediateRender: false }, at); tl.to(tg, { opacity: 0, duration: 0.2 }, at + 1.0); }
 };
 // a door opens: it pops coral, its card flies out of it to the middle; dur = how long the card stays
@@ -200,16 +204,22 @@ riseIn('#tot2', T.total + 0.45, { dur: 0.35 });
 cue('punch-main', T.total + 0.45);
 hide(['#tot1', '#tot2'], T.next - 0.3);
 
-// ---- door 11: under construction, knocks three times
-tl.to('#d11 .ra-wip', { opacity: 1, duration: 0.2 }, T.next - 0.2);
-[0, 1.0, 2.0].forEach((dt, k) => knock(11, T.next + dt, k === 0 ? '#tg11' : null, true));
-riseIn('#nx1', T.next + 0.2, { dur: 0.35 });
-riseIn('#nx2', T.next + 1.0, { dur: 0.35 });
-cue('dip', T.next + 1.0, { db: 6 });
+// ---- plot twist: the closed doors 11–24 light up (dashed coral) and all knock at once, three times, louder each time
+const rest = Array.from({ length: 14 }, (_, i) => 'd' + (i + 11));
+riseIn('#nx1', T.next + 0.1, { dur: 0.35 });
+cue('dip', T.next + 0.1, { db: 8 });
+tl.to(rest.map(d => '#' + d + ' .ra-wip'), { opacity: 1, duration: 0.25, stagger: 0.025 }, T.next + 0.3);
+[0.8, 1.6, 2.4].forEach((dt, k) => {
+  rest.forEach((d, j) => knock(+d.slice(1), T.next + dt + (j % 3) * 0.03, j === 0 && k === 0 ? '#tg11' : null, k > 0, true));
+  cue('knock', T.next + dt);
+});
+riseIn('#nx2', T.next + 1.2, { dur: 0.35 });
+riseIn('#nx3', T.next + 2.0, { dur: 0.35 });
+cue('punch-main', T.next + 2.0);
 
 // ---- the greeting: the calendar lifts away, the tree rises (key = the music drop)
 cue('key', T.greet);
-tl.to(['#nx1', '#nx2', '#cal-wrap'], { y: -80, autoAlpha: 0, duration: 0.35, ease: 'power2.in', stagger: 0.05 }, T.greet - 0.35);
+tl.to(['#nx1', '#nx2', '#nx3', '#cal-wrap'], { y: -80, autoAlpha: 0, duration: 0.35, ease: 'power2.in', stagger: 0.05 }, T.greet - 0.35);
 tl.fromTo('#tree', { y: 600 }, { y: 230, duration: 1.0, ease: 'power3.inOut', immediateRender: false }, T.greet - 0.1);
 riseIn('#greet .ra-g', T.greet + 0.15, { stagger: 0.25, dur: 0.4 });
 riseIn('#ps1', T.ps, { dur: 0.4 });
@@ -220,7 +230,7 @@ tl.set({}, {}, END);
 `;
   return {
     key, duration: DURATION, coverAt: 0.05, safe: SAFE,
-    qaAt: [0.05, 1.1, T.r1.ans + 1.0, T.r2.ans + 1.0, T.fastAt[2] + 0.4, T.total + 1.2, T.next + 1.6, T.greet + 1.4, T.ps + 1.6, DURATION - 0.1],
+    qaAt: [0.05, 1.1, T.r1.ans + 1.0, T.r2.ans + 1.0, T.fastAt[2] + 0.4, T.total + 1.2, T.next + 2.8, T.greet + 1.4, T.ps + 1.6, DURATION - 0.1],
     html: composition({ key, title: 'Reel Knock knock (Advent: a feature behind every door)', duration: DURATION, frameHtml, css,
       data: { T, doors, cx: CX, cy: CARD.cy, c: col }, script }),
   };

@@ -6,6 +6,15 @@ Updated 2026-10-17.
 
 ## Now
 
+- [ ] **Advent knock-knock Reel waiting for the owner's OK** (draft `2026-12-11-reel-advent`, lab XM1, owner 10 Dec:
+      "funny Christmas… knock knock, who's there? Jan with new features every day"; Reel + share to the Story, since a
+      Story is gone in 24 h). 33.6 s, doors 1–10 = the features shipped 1–10 Dec (app-news agent, `facts.json`), door
+      11 "still on it", greeting + P.S. Music: 5 existing GV1M Christmas beds fit cleanly (`/content/labs/XM1/music.html`;
+      draft carries C music box s202, alternatives B jazz s202/s303). On OK: pick bed + time, re-run the draft with that
+      bed (`node lab/xmas/draft.ts --video … --music …`), refresh `facts.json` if it would be > 24 h old at publish,
+      schedule through the background publisher; owner shares the Reel to the Story by hand. A new themed Advent bed
+      (T-advent, ACE-Step) only on the owner's go.
+
 - [x] **Gift voucher Reel (lab GV1), published 10 Dec 13:02** (https://www.instagram.com/reel/DgxGzKIhcmT/). Checks
       `check-2026-12-10-reel-gift-24` Fri 11 Dec 13:02 and `-48` Sat 12 Dec 13:02 (pin verdict; read sends/shares first:
       the send line is the test).

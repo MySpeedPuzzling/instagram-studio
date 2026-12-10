@@ -237,6 +237,8 @@ How to maintain it:
 
 ## Formats and slots
 
+- **Content worth keeping goes out as a Reel (shared to the Story), not as a Story alone:** a Story is gone after 24 h, a
+  Reel stays on the grid (greetings, feature round-ups). (owner, 2026-12-10, Advent knock-knock Reel)
 - **The weekly report is "what happened on MSP last week"** (owner, 2026-11-30, ep. 7): besides the numbers it carries
   last week's public events (last week only, no "coming up"; MSP puzzlers taking part, winners only once results are on
   MSP), **new in the app on its own slide** (notable user-facing features only, no bug fixes/upgrades/tech work; found

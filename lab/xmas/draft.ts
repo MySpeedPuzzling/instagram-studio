@@ -27,7 +27,7 @@ writeFileSync(join(dir, 'facts.json'), JSON.stringify(facts, null, 1) + '\n');
 const caption = readFileSync(join(LAB, 'caption.txt'), 'utf8').trim();
 const doors = copy.features.map((f, i) => `${i + 1} ${f}`).join(', ');
 const [a1, a2, a3] = copy.answers;
-const alt = `Reel, a knock-knock joke on a jigsaw Advent calendar with 24 doors. ${copy.knock} ${copy.who} ${a1} Each door opens to a feature that went live on MySpeedPuzzling in the first 10 days of December: ${doors}. ${a2} ${a3} ${copy.total.join(' ')} Doors 11 to 24 all knock at once: ${copy.next.join(' ')} A paper-cut Christmas tree rises: ${copy.greet.join(' ')} ${copy.ps.join(' ')}`;
+const alt = `Reel, a knock-knock joke on a jigsaw Advent calendar with 24 doors. ${copy.knock} ${copy.who} ${a1} Each door opens to a feature that went live on MySpeedPuzzling in the first 10 days of December: ${doors}. ${a2} ${a3} ${copy.total.join(' ')} Doors 11 to 24 all knock at once. ${copy.next.join(' ')} A paper-cut Christmas tree rises: ${copy.greet.join(' ')} ${copy.ps.join(' ')}`;
 const now = new Date().toISOString();
 const prev = existsSync(join(dir, 'draft.yaml')) ? loadDraft(id) : undefined;
 const draft: Draft = {

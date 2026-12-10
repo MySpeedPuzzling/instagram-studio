@@ -124,6 +124,9 @@ def main() -> None:
         elif kd == "silence":                                              # the music drops out until the next key cue
             ky = next((x["t"] for x in cues if x["kind"] == "key" and x["t"] > c["t"]), c["t"] + 2.0)
             gaps.append({"t": c["t"], "dur": ky - c["t"] - 0.05, "db": 30})
+        elif kd == "dip":                                                  # the music steps back (db) until the next key cue
+            ky = next((x["t"] for x in cues if x["kind"] == "key" and x["t"] > c["t"]), c["t"] + 2.0)
+            gaps.append({"t": c["t"], "dur": ky - c["t"] - 0.05, "db": c.get("db", 6)})
         elif kd == "turn":
             hit(c["t"], "squeak", S["land"])
         elif kd == "hour":                                                 # the music drops out until after the fail line

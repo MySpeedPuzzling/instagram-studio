@@ -1,6 +1,6 @@
 // GV1 Story for the gift voucher Reel: the owner posts it by hand the evening the Reel goes out, with a link sticker to
 // the gift page (sticker Stories stay manual). It carries nothing the Reel and caption don't: the four colours with
-// our playful types, the lengths and the starting price, and room for the link sticker. Also writes a guide image
+// the lengths and the starting price, and room for the link sticker. Also writes a guide image
 // with the sticker's place drawn in.
 //
 //   node lab/gift/story.ts
@@ -21,24 +21,23 @@ const { data } = reelGiftData({ fresh: false });
 const spec = { ...data, plates: {} as ReelGiftSpec['plates'], card: { bg: [A('v1.png'), A('v2.png'), A('v3.png'), A('v4.png')], lazyDog: A('lazy_dog.ttf'), courier: A('CourierPrime-Bold.ttf'), qr: A('qr-gift.svg') } } as ReelGiftSpec;
 
 // card() places a 760 px card centred at (524, 930); each copy is moved and scaled from there
-const K = 0.58, CX = 540, XS = [CX - 236, CX + 236], YS = [830, 1160], CH = 760 * 1487 / 3455 * K;
+const K = 0.58, CX = 540, XS = [CX - 236, CX + 236], YS = [860, 1140], CH = 760 * 1487 / 3455 * K;
 const cards = [0, 1, 2, 3].map(i => {
   const dx = XS[i % 2] - 524, dy = YS[Math.floor(i / 2)] - 930;
   return `<div style="position:absolute; inset:0; transform-origin:524px 930px; transform: translate(${dx}px, ${dy}px) scale(${K}) rotate(${[-3, 2, 2, -2][i]}deg)" data-qa-ignore>${card(i, spec, GIFT.months[i]).replace(' data-qa-ignore', '')}</div>`
-    + `<p class="gs-type" style="left:${f1(XS[i % 2] - 220)}px; top:${f1(YS[Math.floor(i / 2)] + CH / 2 + 22)}px">For the ${h(GIFT.types[i].toLowerCase())}</p>`;
 }).join('');
 
 const body = `
   <p class="gs-line" style="top:470px">The present a puzzler</p>
   <p class="gs-line hot" style="top:562px">can't guess</p>
   ${cards}
-  <p class="gs-sub" style="top:1395px">MySpeedPuzzling gift vouchers</p>
-  <p class="gs-sub soft" style="top:1455px">3, 6, 9 or 12 months · from €${GIFT.eur[3]}</p>`;
+  <p class="gs-sub" style="top:1330px">MySpeedPuzzling gift vouchers</p>
+  <p class="gs-sub soft" style="top:1390px">4 colours, pick yours</p>
+  <p class="gs-sub soft" style="top:1450px">From €${GIFT.eur[3]} for 3 months</p>`;
 const css = cardCss(spec) + `
 .gv-card { visibility: visible !important; opacity: 1 !important; }
 .gs-line { position: absolute; left: ${X0}px; width: ${1080 - 2 * X0}px; margin: 0; text-align: center; font-size: 84px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--g-ink); white-space: nowrap; }
 .gs-line.hot { color: var(--g-hot); }
-.gs-type { position: absolute; width: 440px; margin: 0; text-align: center; font-size: 38px; font-weight: 700; color: var(--g-ink); white-space: nowrap; }
 .gs-sub { position: absolute; left: ${X0}px; width: ${1080 - 2 * X0}px; margin: 0; text-align: center; font-size: 46px; font-weight: 700; color: var(--g-ink); }
 .gs-sub.soft { font-weight: 600; color: var(--g-soft); }
 `;

@@ -25,7 +25,7 @@ writeFileSync(join(dir, 'facts.json'), JSON.stringify({ queried_at: data.queried
 const caption = readFileSync(join(LAB, 'caption.txt'), 'utf8').trim();
 if (!caption.includes(fmtInt(data.solved100))) console.warn(`caption number differs from the fresh data (${fmtInt(data.solved100)}): update caption.txt and re-render`);
 
-const alt = `Reel, 39 s, a loop in paper-cut Christmas scenes. You can't surprise a puzzler: we shake every present. A coral present rattles: 1000 pieces. A blue polka-dot one: 500 pieces, probably a cat. A white one: already solved it, since ${fmtInt(data.solved100)} of our puzzlers have solved 100+ different puzzles (data ${data.queriedAt.slice(0, 10)}). Then a white envelope is shaken and makes no sound. It doesn't rattle. Finally, a surprise. Four MySpeedPuzzling gift vouchers fly out of it in pink, purple, navy and teal: 3, 6, 9 or 12 months of membership. Pick their colour: for the colour sorter, the night owl, the speed demon, the box collector. By e-mail in seconds, even on the 24th, from €${GIFT.eur[3]} at myspeedpuzzling.com. Back under the tree, a pink voucher now lies among the presents: send this to whoever buys your presents.`;
+const alt = `Reel, 39 s, a loop in paper-cut Christmas scenes. You can't surprise a puzzler: we shake every present. A coral present rattles: 1000 pieces. A blue polka-dot one: 500 pieces, probably a cat. A white one: already solved it, since ${fmtInt(data.solved100)} of our puzzlers have solved 100+ different puzzles (data ${data.queriedAt.slice(0, 10)}). Then a white envelope is shaken and makes no sound. It doesn't rattle. Finally, a surprise. Four MySpeedPuzzling gift vouchers fly out of it in pink, purple, navy and teal: 3, 6, 9 or 12 months of membership. 4 colours, pick yours. By e-mail in seconds, even on the 24th. From €${GIFT.eur[3]} for 3 months at myspeedpuzzling.com. Back under the tree, a pink voucher now lies among the presents: send this to whoever buys your presents.`;
 const now = new Date().toISOString();
 const draft: Draft = {
   id, status: 'draft', title: "Reel: You can't surprise a puzzler (gift vouchers, the shake test)", pillar: 'feature', format: 'reel',
@@ -39,7 +39,7 @@ const draft: Draft = {
   created_at: now, updated_at: now, version: 1,
   publish_policy: {
     catch_up: true, min_gap_hours: 18,
-    check_note: `Gift voucher launch Reel (vouchers live since 10 Dec 2026: 3/6/9/12 months, from €18, instant e-mail, 4 colours). Regular feed Reel, a humour concept (the shake test) with a send line aimed at whoever buys the puzzler's presents. Compare with the Reel median and the Owls / TV Reels; read sends and shares first (the send line is the test), and the comments for colour picks. The owner posts a Story with a link sticker to ${GIFT.url} the same evening.`,
+    check_note: `Gift voucher launch Reel (vouchers live since 10 Dec 2026: 3/6/9/12 months, from €18 for 3 months, instant e-mail, 4 colours). Regular feed Reel, a humour concept (the shake test) with a send line aimed at whoever buys the puzzler's presents. Compare with the Reel median and the Owls / TV Reels; read sends and shares first (the send line is the test), and the comments for colour picks. The owner posts a Story with a link sticker to ${GIFT.url} the same evening.`,
   },
 };
 saveDraft(draft);

@@ -5,11 +5,11 @@
 //   p1        coral present rattles → "1000 pieces."
 //   p2        sky present rattles → "500. Probably a cat."
 //   p3        striped present rattles → "Already solved it." + the data line (puzzlers with 100+ different puzzles)
-//   env       the envelope: shake… silence → "…" → "It doesn't rattle."
-//   reveal    (key cue = the music drop) the four voucher cards fly out into a fan: "A MySpeedPuzzling voucher." /
+//   env       the envelope: shake, no rattle (the music steps back) → "It doesn't rattle." / "Finally, a surprise."
+//   reveal    (key cue = the music drop) the four voucher cards fly out into a fan: "A MySpeedPuzzling gift voucher." /
 //             "3, 6, 9 or 12 months of membership"
-//   pick      the cards rearrange 2×2 with the playful types: "Pick their colour"
-//   offer     "Arrives in seconds." / "Even on the 24th." / "From €18 · myspeedpuzzling.com"
+//   pick      the cards rearrange 2×2: "4 colours. Pick yours." (owner 2026-12-10: no puzzler types)
+//   offer     "By e-mail, in seconds." / "Even on the 24th." / "From €18 for 3 months" / myspeedpuzzling.com
 //   send      back at the tree: "Send this to whoever / buys your presents."
 //   loop      the splash text returns over the same tree (= frame 0)
 // Text only in the Reel safe area (x 60–960, y 220–1250); art may run to ~y 1500.
@@ -39,7 +39,7 @@ const CARD = { w: 760, ratio: 1487 / 3455 };
 const CH = Math.round(CARD.w * CARD.ratio);
 const FAN = { cx: CX, cy: 860, angles: [-6, -2, 2, 6], origin: '50% 260%', scale: 0.86 };
 /** The 2×2 grid of the pick beat: card centres and the scale. */
-const GRID = { scale: 0.55, xs: [CX - 222, CX + 222], ys: [640, 990], tilt: [-3, 2, 2, -2] };
+const GRID = { scale: 0.55, xs: [CX - 222, CX + 222], ys: [690, 960], tilt: [-3, 2, 2, -2] };
 
 export function card(i: number, s: ReelGiftSpec, months: number) {
   const k = (f: number) => f1(CARD.w * f);
@@ -107,13 +107,14 @@ export function reelGiftMotion(v: Variant, s: ReelGiftSpec): Motion {
     <p class="gv-sub2" style="top:1180px">3, 6, 9 or 12 months of membership</p>
   </div>
   <div id="pick">
-    <p class="gv-line" style="top:300px">Pick their colour.</p>
-    ${GIFT.types.map((t, i) => `<p class="gv-type" id="t${i}" style="left:${f1(GRID.xs[i % 2] - 220)}px; top:${f1(GRID.ys[Math.floor(i / 2)] + CH * GRID.scale / 2 + 22)}px">For the ${h(t.toLowerCase())}</p>`).join('')}
+    <p class="gv-line" style="top:300px">4 colours.</p>
+    <p class="gv-line hot" style="top:396px">Pick yours.</p>
   </div>
   <div id="offer">
     <p class="gv-line" style="top:300px">By e-mail, in seconds.</p>
     <p class="gv-line hot" style="top:396px">Even on the 24th.</p>
-    <p class="gv-price" style="top:1160px">From €${GIFT.eur[3]} · myspeedpuzzling.com</p>
+    <p class="gv-price" style="top:1110px">From €${GIFT.eur[3]} for 3 months</p>
+    <p class="gv-sub2" style="top:1182px">myspeedpuzzling.com</p>
   </div>
   <div id="send">
     <p class="gv-line" style="top:560px">Send this to whoever</p>
@@ -126,7 +127,7 @@ export function reelGiftMotion(v: Variant, s: ReelGiftSpec): Motion {
   const css = LOGO_CSS + cardCss(s) + `
 .hf > .h-head, .hf > .h-src { visibility: hidden; opacity: 0; }
 #pl-coral, #pl-sky, #pl-white, #pl-env, #band, #rev, #pick, #offer, #send, .gv-card { visibility: hidden; opacity: 0; }
-#l1, #l2a, #l2b, #l3, #l3s, #l4a, #l4b, .gv-type, #rev > *, #pick .gv-line, #offer > *, #send > * { opacity: 0; }
+#l1, #l2a, #l2b, #l3, #l3s, #l4a, #l4b, #rev > *, #pick .gv-line, #offer > *, #send > * { opacity: 0; }
 .gv-plate { position: absolute; left: 0; width: ${W}px; overflow: hidden; background: ${navy.bg}; }
 .gv-plate::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(rgba(34,42,56,0), ${navy.bg}); }
 .gv-small .gv-pl { transform: scale(0.74);  -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 58% 56% at 50% 50%, #000 62%, transparent 100%); }
@@ -141,7 +142,6 @@ export function reelGiftMotion(v: Variant, s: ReelGiftSpec): Motion {
 .gv-line { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-size: 84px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--g-ink); white-space: nowrap; margin: 0; }
 .gv-sub2 { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-size: 44px; font-weight: 500; line-height: 1.25; color: var(--g-soft); margin: 0; }
 .gv-price { position: absolute; left: ${X0}px; width: ${RW}px; text-align: center; font-size: 50px; font-weight: 700; color: var(--g-ink); margin: 0; }
-.gv-type { position: absolute; width: 440px; text-align: center; font-size: 40px; font-weight: 700; color: var(--g-ink); margin: 0; white-space: nowrap; }
 #cards { position: absolute; inset: 0; z-index: 3; }
 #rev, #pick, #offer, #send { position: absolute; inset: 0; z-index: 4; }
 #pick .gv-line, #rev .gv-line, #offer .gv-line { z-index: 4; }
@@ -196,7 +196,7 @@ hide(['#l3', '#l3s'], T.env - 0.25, 0.2);
 plateIn('#pl-env', T.env - 0.3, T.reveal + 1.0);
 tl.set('#pl-white', { autoAlpha: 0 }, T.env + 0.05);
 shake('#pl-env', T.env + 0.35, 6, true);
-cue('silence', T.env + 0.35);
+cue('dip', T.env + 0.35, { db: 6 });   // owner 2026-12-10: a full silence felt weird; the music only steps back
 riseIn('#l4a', T.env + 1.1, { dur: 0.35 });
 tl.fromTo('#l4b', { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, T.env + 2.3);
 cue('punch-main', T.env + 2.3);
@@ -214,19 +214,18 @@ riseIn('#rev .gv-line', T.reveal + 0.15, { stagger: 0.2, dur: 0.35 });
 riseIn('#rev .gv-sub2', T.reveal + 1.2, { dur: 0.35 });
 hide('#rev', T.pick - 0.2, 0.2);
 
-// ---- pick: the fan becomes a 2×2 grid, the types appear one by one
+// ---- pick: the fan becomes a 2×2 grid, "4 colours. Pick yours."
 cue('reveal', T.pick);
 D.grid.forEach((g, i) => tl.to('#card' + i, { x: g.dx, y: g.dy, rotation: g.tilt, scale: D.scale, transformOrigin: '50% 50%', duration: 0.55, ease: 'power3.inOut' }, T.pick + i * 0.06));
 show('#pick', T.pick + 0.05, 0.01);
-riseIn('#pick .gv-line', T.pick + 0.1, { dur: 0.35 });
-${GIFT.types.map((_, i) => `popIn('#t${i}', T.pick + 0.9 + ${i} * 0.55, { dur: 0.35 });`).join('\n')}
+riseIn('#pick .gv-line', T.pick + 0.1, { stagger: 0.3, dur: 0.35 });
 hide('#pick', T.offer - 0.2, 0.2);
 
 // ---- offer: the cards gather into a neat stack
 D.stack.forEach((g, i) => tl.to('#card' + i, { x: g.dx, y: g.dy, rotation: g.rot, scale: 0.82, duration: 0.5, ease: 'power3.inOut' }, T.offer - 0.1 + (3 - i) * 0.05));
 show('#offer', T.offer + 0.05, 0.01);
 riseIn('#offer .gv-line', T.offer + 0.15, { stagger: 0.25, dur: 0.35 });
-riseIn('#offer .gv-price', T.offer + 1.1, { dur: 0.35 });
+riseIn('#offer .gv-price, #offer .gv-sub2', T.offer + 1.1, { stagger: 0.2, dur: 0.35 });
 hide('#offer', T.send - 0.2, 0.2);
 
 // ---- send: back under the tree

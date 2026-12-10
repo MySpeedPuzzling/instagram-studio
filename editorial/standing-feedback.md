@@ -365,4 +365,7 @@ How to maintain it:
   signature, the reactive SFX and a house touch stay constant.
 - **Themed posts get custom themed music** (owner 18 Nov): Halloween, Advent/Christmas, New Year etc. get their own
   beds (recipes `lab/music/themes.json`), still with the MSP signature and no recognisable song.
+- **No full music dropout before a reveal** (owner, gift Reel 10 Dec): a few seconds of silence mid-Reel "feels
+  weird". Let the music step back (about 6 dB, SFX cue `dip`) and come in full on the reveal; keep real silence for a
+  short punchline beat (under a second or so).
 - Mastering: two-pass loudnorm −14 LUFS + a true-peak limiter (AAC pushes peaks above 0 dBFS without one).

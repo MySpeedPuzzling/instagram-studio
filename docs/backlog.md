@@ -7,9 +7,9 @@ Updated 2026-10-17.
 ## Now
 
 - [ ] **Advent knock-knock Reel waiting for the owner's OK** (draft `2026-12-11-reel-advent`, lab XM1, owner 10 Dec:
-      "funny Christmas… knock knock, who's there? Jan with new features every day"; Reel + share to the Story, since a
-      Story is gone in 24 h). 33.6 s, doors 1–10 = the features shipped 1–10 Dec (app-news agent, `facts.json`), door
-      11 "still on it", greeting + P.S. Music: 5 existing GV1M Christmas beds fit cleanly (`/content/labs/XM1/music.html`;
+      "funny Christmas… knock knock, who's there? <the developer> with new features every day"; Reel + share to the Story, since a
+      Story is gone in 24 h). 34.5 s, doors 1–10 = features released 1–10 Dec (app-news agent, `facts.json`; door 2 = result
+      photos, owner's pick), plot twist "the biggest ones are still coming" (doors 11–24 knock), greeting + P.S. Music: 5 existing GV1M Christmas beds fit cleanly (`/content/labs/XM1/music.html`;
       draft carries C music box s202, alternatives B jazz s202/s303). On OK: pick bed + time, re-run the draft with that
       bed (`node lab/xmas/draft.ts --video … --music …`), refresh `facts.json` if it would be > 24 h old at publish,
       schedule through the background publisher; owner shares the Reel to the Story by hand. A new themed Advent bed

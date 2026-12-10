@@ -67,14 +67,21 @@ export function times(nFeat: number) {
 function calendar(c: { closed: string; rule: string; num: string; hot: string }) {
   const jig = generateJigsaw({ cols: 6, rows: 4, width: GRID.w, height: GRID.h, seed: 31, tabSize: 0.2, jitter: 0.03 });
   const fs = Math.round(PW * 0.34);
-  const doors = jig.pieces.sort((a, b) => a.row - b.row || a.col - b.col).map(p => {
-    const d = p.row * 6 + p.col + 1;
-    const cx = p.col * PW + PW / 2, cy = p.row * PH + PH / 2;
-    return `<g id="d${d}" style="transform-origin:${f1(cx)}px ${f1(cy)}px; transform-box:view-box"><path d="${p.d}" fill="${c.closed}" stroke="${c.rule}" stroke-width="2.5"/>
-      <text x="${f1(cx)}" y="${f1(cy + fs * 0.36)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${c.num}">${d}</text>
+  // pieces first, then every number on a layer above them: a neighbour's tab or dashed outline never cuts a number
+  // (#d<n> = the piece, #n<n> = its number; a knock or an opening moves both)
+  const pieces = jig.pieces.sort((a, b) => a.row - b.row || a.col - b.col);
+  const at = (p: typeof pieces[number]) => ({ d: p.row * 6 + p.col + 1, cx: p.col * PW + PW / 2, cy: p.row * PH + PH / 2 });
+  const origin = (cx: number, cy: number) => `transform-origin:${f1(cx)}px ${f1(cy)}px; transform-box:view-box`;
+  const doors = pieces.map(p => {
+    const { d, cx, cy } = at(p);
+    return `<g id="d${d}" style="${origin(cx, cy)}"><path d="${p.d}" fill="${c.closed}" stroke="${c.rule}" stroke-width="2.5"/>
       <path class="ra-wip" d="${p.d}" fill="none" stroke="${c.hot}" stroke-width="6" stroke-dasharray="16 12" style="opacity:0"/></g>`;
   }).join('');
-  return `<svg id="cal" width="${GRID.w}" height="${GRID.h}" viewBox="0 0 ${GRID.w} ${GRID.h}" style="position:absolute; left:${GX}px; top:${GRID.y}px; overflow:visible" aria-hidden="true">${doors}</svg>`;
+  const nums = pieces.map(p => {
+    const { d, cx, cy } = at(p);
+    return `<g id="n${d}" style="${origin(cx, cy)}"><text x="${f1(cx)}" y="${f1(cy + fs * 0.36)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${c.num}">${d}</text></g>`;
+  }).join('');
+  return `<svg id="cal" width="${GRID.w}" height="${GRID.h}" viewBox="0 0 ${GRID.w} ${GRID.h}" style="position:absolute; left:${GX}px; top:${GRID.y}px; overflow:visible" aria-hidden="true">${doors}${nums}</svg>`;
 }
 /** A door's centre on the canvas. */
 const doorAt = (d: number) => ({ x: GX + ((d - 1) % 6) * PW + PW / 2, y: GRID.y + Math.floor((d - 1) / 6) * PH + PH / 2 });
@@ -90,7 +97,7 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
 
   const cards = c.features.map((f, i) => `<div class="ra-cw" id="c${i + 1}"><div class="ra-card" data-qa-overlap-ok data-qa-bg="${navy.device}"><span>Door ${i + 1} · new feature</span><b>${h(f)}</b></div></div>`).join('');
   // the tag sits just above the calendar, over the knocking door's column (never over other doors' numbers)
-  const tag = (id: string, d: number) => { const p = doorAt(d); return `<p class="ra-tag" id="${id}" data-qa-overlap-ok data-qa-bg="${navy.bg}" style="left:${f1(Math.min(Math.max(p.x - 140, X0), SAFE.x1 - 320))}px; top:${f1(GRID.y - 70)}px">knock knock</p>`; };
+  const tag = (id: string, d: number) => { const p = doorAt(d); return `<p class="ra-tag" id="${id}" data-qa-overlap-ok data-qa-bg="${navy.bg}" style="left:${f1(Math.min(Math.max(p.x - 170, X0), SAFE.x1 - 400))}px; top:${f1(GRID.y - 96)}px">knock knock</p>`; };
   const body = `
   <div class="ra-tree" id="tree"><img src="${c.tree.src}" alt="" style="object-position:${c.tree.pos ?? '50% 50%'}"></div>
   <div id="cal-wrap">${calendar(col)}</div>
@@ -98,12 +105,13 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
   <div id="slogo">${logo.html}</div>
   <p class="ra-site" id="site" style="top:494px">myspeedpuzzling.com</p>
   <p class="ra-line" id="k1" style="top:552px">${h(c.knock)}</p>
-  <div id="tags">${tag('tg1', 1)}${tag('tg2', 2)}${tag('tg11', 11)}</div>
+  <div id="tags">${tag('tg1', 1)}${tag('tg2', 2)}</div>
+  <p class="ra-tag" id="tgT" data-qa-overlap-ok data-qa-bg="${navy.bg}" style="left:${CX}px; top:${GRID.y - 40}px; z-index:4">knock knock</p>
   <p class="ra-line soft" id="who" style="top:${LINE[1]}px">${h(c.who)}</p>
   ${c.answers.map((a, i) => `<p class="ra-line hot" id="a${i + 1}" style="top:${LINE[2]}px">${h(a)}</p>`).join('')}
   <p class="ra-line" id="tot1" style="top:${LINE[0] + 40}px">${h(c.total[0])}</p>
   <p class="ra-line hot" id="tot2" style="top:${LINE[1] + 40}px">${h(c.total[1])}</p>
-  <p class="ra-line soft" id="nx1" style="top:${LINE[0]}px">${h(c.next[0])}</p>
+  <p class="ra-line" id="nx1" style="top:${LINE[0]}px">${h(c.next[0])}</p>
   <p class="ra-line" id="nx2" style="top:${LINE[1]}px">${h(c.next[1])}</p>
   <p class="ra-line hot" id="nx3" style="top:${LINE[2]}px">${h(c.next[2])}</p>
   <div id="greet">
@@ -129,7 +137,7 @@ export function reelAdventMotion(v: Variant, c: AdventReelCopy): Motion {
 .ra-line.soft { color: var(--g-soft); font-weight: 600; }
 .ra-line.hot, .ra-g.hot, .ra-ps.hot { color: var(--g-hot); }
 #who, #a1, #a2, #a3, #tot1, #tot2, #nx1, #nx2, #nx3, #greet > * { opacity: 0; }
-.ra-tag { position: absolute; margin: 0; padding: 4px 22px 8px; border-radius: 30px; background: ${navy.bg}; font-size: 46px; font-weight: 800; font-style: italic; color: ${navy.hotText}; transform: rotate(-8deg); white-space: nowrap; opacity: 0; }
+.ra-tag { position: absolute; margin: 0; padding: 4px 22px 8px; border-radius: 30px; background: ${navy.bg}; font-size: 58px; font-weight: 800; font-style: italic; color: ${navy.hotText}; transform: rotate(-5deg); white-space: nowrap; opacity: 0; }
 #tags { z-index: 4; }
 .ra-g { position: absolute; left: ${X0}px; width: ${RW}px; margin: 0; text-align: center; font-size: 88px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--g-ink); white-space: nowrap; }
 .ra-ps { position: absolute; left: ${X0}px; width: ${RW}px; margin: 0; text-align: center; font-size: 60px; letter-spacing: -0.01em; font-weight: 700; color: var(--g-ink); white-space: nowrap; transform-origin: 50% 50%; }
@@ -145,16 +153,16 @@ const hide = (sel, at, dur) => tl.to(sel, { autoAlpha: 0, duration: dur ?? 0.22 
 // a knock: the door jolts twice (with a "knock knock" tag when given), sound cue "knock" unless silent
 const knock = (d, at, tg, big, silent) => {
   const a = big ? 12 : 8;
-  tl.to('#d' + d, { keyframes: [{ x: a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.11 }, { x: -a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.12 }] }, at);
+  tl.to(['#d' + d, '#n' + d], { keyframes: [{ x: a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.11 }, { x: -a, scale: 1.08, duration: 0.07 }, { x: 0, scale: 1, duration: 0.12 }] }, at);
   if (!silent) cue('knock', at);
   if (tg) { tl.fromTo(tg, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.18, ease: 'back.out(2)', immediateRender: false }, at); tl.to(tg, { opacity: 0, duration: 0.2 }, at + 1.0); }
 };
 // a door opens: it pops coral, its card flies out of it to the middle; dur = how long the card stays
 const open = (d, at, stay) => {
   const p = D.doors[d - 1];
-  tl.fromTo('#d' + d, { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.12, ease: 'power2.out' }, { scale: 1, duration: 0.3, ease: 'back.out(3)' }] }, at);
+  tl.fromTo(['#d' + d, '#n' + d], { scale: 1 }, { keyframes: [{ scale: 1.25, duration: 0.12, ease: 'power2.out' }, { scale: 1, duration: 0.3, ease: 'back.out(3)' }] }, at);
   tl.to('#d' + d + ' path:first-child', { attr: { fill: D.c.hot, stroke: D.c.bg }, duration: 0.1 }, at);
-  tl.to('#d' + d + ' text', { attr: { fill: D.c.bg }, duration: 0.1 }, at);
+  tl.to('#n' + d + ' text', { attr: { fill: D.c.bg }, duration: 0.1 }, at);
   tl.set('#c' + d, { visibility: 'visible' }, at + 0.05);
   tl.fromTo('#c' + d, { x: p.x - D.cx, y: p.y - D.cy, scale: 0.15, rotation: -6, opacity: 1 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: stay < 0.8 ? 0.24 : 0.42, ease: 'back.out(1.6)', immediateRender: false }, at + 0.05);
   cue('pop', at + 0.12, { sel: '#c' + d });
@@ -208,10 +216,17 @@ hide(['#tot1', '#tot2'], T.next - 0.3);
 const rest = Array.from({ length: 14 }, (_, i) => 'd' + (i + 11));
 riseIn('#nx1', T.next + 0.1, { dur: 0.35 });
 cue('dip', T.next + 0.1, { db: 8 });
-tl.to(rest.map(d => '#' + d + ' .ra-wip'), { opacity: 1, duration: 0.25, stagger: 0.025 }, T.next + 0.3);
+tl.to(rest.map(d => '#' + d + ' .ra-wip'), { opacity: 1, duration: 0.25 }, T.next + 0.1);
+// the 14 doors shake as one block (their dashed outlines stay on each other), harder each time; the centred
+// "knock knock" tag pops with every knock, bigger each time, so the knocks read with the sound off too
+const block = rest.flatMap(d => ['#' + d, '#n' + d.slice(1)]);
+tl.set('#tgT', { xPercent: -50, yPercent: -50, rotation: -5 }, 0);
 [0.8, 1.6, 2.4].forEach((dt, k) => {
-  rest.forEach((d, j) => knock(+d.slice(1), T.next + dt + (j % 3) * 0.03, j === 0 && k === 0 ? '#tg11' : null, k > 0, true));
-  cue('knock', T.next + dt);
+  const at = T.next + dt, a = 6 + k * 4, s = 1 + k * 0.15;
+  tl.to(block, { keyframes: [{ x: a, duration: 0.07 }, { x: 0, duration: 0.11 }, { x: -a, duration: 0.07 }, { x: 0, duration: 0.12 }] }, at);
+  cue('knock', at);
+  tl.fromTo('#tgT', { opacity: 0, scale: s * 0.7 }, { opacity: 1, scale: s, duration: 0.18, ease: 'back.out(2)', immediateRender: false }, at);
+  tl.to('#tgT', { opacity: 0, duration: 0.15 }, at + 0.62);
 });
 riseIn('#nx2', T.next + 1.2, { dur: 0.35 });
 riseIn('#nx3', T.next + 2.0, { dur: 0.35 });

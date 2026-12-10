@@ -17,7 +17,7 @@ const id = o.id ?? '2026-12-10-reel-gift';
 const dir = join(DRAFTS, id);
 mkdirSync(join(dir, 'reels'), { recursive: true });
 copyFileSync(o.video, join(dir, 'reels', 'reel-gift.mp4'));
-const cover = o.video.replace(/(-sound)?\.mp4$/, '.jpg');
+const cover = join(LAB, 'video', 'reel-gift.jpg');
 if (existsSync(cover)) copyFileSync(cover, join(dir, 'reels', 'reel-gift.jpg'));
 
 const { data, facts } = reelGiftData({ fresh: !!o.fresh });
@@ -25,7 +25,7 @@ writeFileSync(join(dir, 'facts.json'), JSON.stringify({ queried_at: data.queried
 const caption = readFileSync(join(LAB, 'caption.txt'), 'utf8').trim();
 if (!caption.includes(fmtInt(data.solved100))) console.warn(`caption number differs from the fresh data (${fmtInt(data.solved100)}): update caption.txt and re-render`);
 
-const alt = `Reel, 39 s, a loop, paper-cut Christmas scenes: You can't surprise a puzzler, we shake every present. A coral present rattles: 1000 pieces. A sky-blue one rattles: 500 pieces, probably a cat. A striped one rattles: already solved it; ${fmtInt(data.solved100)} puzzlers on MySpeedPuzzling have solved 100+ different puzzles (data ${data.queriedAt.slice(0, 10)}). A white envelope is shaken and makes no sound: it doesn't rattle. Four MySpeedPuzzling vouchers fly out of it in pink, purple, navy and teal: 3, 6, 9 or 12 months of membership. Pick their colour: colour sorter, night owl, speed demon, box collector. Arrives in seconds, even on the 24th, from €${GIFT.eur[3]} at myspeedpuzzling.com. Back under the tree: send this to whoever buys your presents.`;
+const alt = `Reel, 39 s, a loop in paper-cut Christmas scenes. You can't surprise a puzzler: we shake every present. A coral present rattles: 1000 pieces. A blue polka-dot one: 500 pieces, probably a cat. A white one: already solved it, since ${fmtInt(data.solved100)} of our puzzlers have solved 100+ different puzzles (data ${data.queriedAt.slice(0, 10)}). Then a white envelope is shaken and makes no sound. It doesn't rattle. Finally, a surprise. Four MySpeedPuzzling gift vouchers fly out of it in pink, purple, navy and teal: 3, 6, 9 or 12 months of membership. Pick their colour: for the colour sorter, the night owl, the speed demon, the box collector. By e-mail in seconds, even on the 24th, from €${GIFT.eur[3]} at myspeedpuzzling.com. Back under the tree, a pink voucher now lies among the presents: send this to whoever buys your presents.`;
 const now = new Date().toISOString();
 const draft: Draft = {
   id, status: 'draft', title: "Reel: You can't surprise a puzzler (gift vouchers, the shake test)", pillar: 'feature', format: 'reel',

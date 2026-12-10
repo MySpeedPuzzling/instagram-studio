@@ -38,11 +38,14 @@ Updated 2026-10-17.
 - [x] **TV visit Reel PUBLISHED Tue 8 Dec 19:34** (https://www.instagram.com/reel/Dgsp8o6NooK/, draft
       `2026-12-08-reel-tv`, music TV1M-M1, eligibility re-checked 19:31). Check `check-reeltv-24` **done** Wed 9 Dec 18:35
       (`content/reports/reeltv-check-24h.md`: 1071 reach at +23 h = 1.29× Reel median, 1.5× Owls; 1260 bar a coin flip;
-      night Story 434 reach); `check-reeltv-48` Thu 10 Dec 19:40 (pin verdict).
-- [ ] **Owner: answer the 3 TV Reel comments** (replies proposed in `content/reports/reeltv-check-24h.md` §3, names
-      only) and check in the app: follower vs non-follower reach, views by source, whether the champions accepted the
-      collab invite, night Story link taps (Story archive). **Pinned by the owner 8 Dec evening** (in place of
-      the postcard quiz; the +48 h check confirms or reverses).
+      night Story 434 reach); `check-reeltv-48` **done** Thu 10 Dec 19:40 (`content/reports/reeltv-check-48h.md`: 1218
+      reach at +48 h = 1.55× Owls, 42 short of 1260, likely passes on lifetime; day 2 +14 %, nothing new but reach and
+      likes; **pin kept**). No more checks.
+- [ ] **Owner: answer the 3 TV Reel comments + 4 new ones on the Advent and gift Reels** (replies proposed in
+      `content/reports/reeltv-check-48h.md` §2, names only) and check in the app: follower vs non-follower reach, views
+      by source, **follows from the TV Reel**, whether the champions accepted the collab invite, night Story link taps
+      (Story archive). **Pinned by the owner 8 Dec evening** (in place of the postcard quiz); the +48 h check says keep.
+      Swap the postcard quiz back if the app shows under ~10 follows from the TV Reel after a week or two.
 - [ ] **Collaborators via the API fail**: `collaborators` [terezak.85, maky.frei] → 400 "Invalid user id" (code 110,
       subcode 2207018), each handle alone too (unpublished test containers). The Reel went out without; both are @mentioned.
       Owner invited both by hand in the app 8 Dec evening (pending their accept). Find out why (personal accounts? Instagram-Login API
@@ -55,6 +58,9 @@ Updated 2026-10-17.
       daytime, 18 h apart; both champions re-checked first):
       C3 duel Thu 10 Dec 19:00, C1 chess Fri 11 19:00, C2 sky Sat 12 17:00, C4 sort Sun 13 19:00, C5 competition Tue 15
       19:00, C6 training Thu 17 19:00 (each within 10 min of its time). Stop the series if two clips in a row stay under ~600 reach at +48 h.
+      Note (reeltv-check-48h): C3's +48 h check lands Sat ~19:00 after C2 is out, C1's Sun ~19:00 with C4, so the stop
+      rule can only act from C5; if C3 is under ~300 at +24 h (Fri evening), consider holding C2/C4 until C1's numbers.
+      The TV Reel's reach was mostly followers; our earlier Trial Reels reached 169 / 93.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

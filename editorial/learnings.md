@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV Reel at +48 h (2026-12-10; report `content/reports/reeltv-check-48h.md`)
+- **The footage Reel ended its first 48 h at 1218 reach**, 1.55× the Owls Reel (785) and 1.5× the Reel median, 42
+  short of the 1260 bar (likely passes on lifetime). Day 2 +14 % (Owls +9 %), but only reach and likes: no new
+  comments, sends or saves. Two thirds of the reach came in the first 12 h and likes stayed at 11.4 %: a bigger
+  follower wave (teasers + night Story), not a non-follower push. Followers +3 over the whole TV run. n = 1, a hunch.
+- **A payoff at the end of a long Reel reaches a minority:** average watch 25.5 s of 96 s, so about three quarters
+  left before the name reveal. Put the payoff (or the brand) early in long Reels, or cut short clips.
+
 ## TV teaser Stories, final read (2026-12-09, +22.6 h; report `content/reports/tvteasers-check-24h.md`)
 - **A 3-card teaser sequence before a Reel keeps its audience.** Three silent photo Stories posted together in the
   morning, the last one naming the Reel's time: reach 489 → 461 → 419 (86 % reached the last card), exits 5–13 % of

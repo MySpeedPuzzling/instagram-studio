@@ -6,7 +6,9 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **Advent knock-knock Reel waiting for the owner's OK** (draft `2026-12-11-reel-advent`, lab XM1, owner 10 Dec:
+- [ ] **Advent knock-knock Reel PUBLISHED Thu 10 Dec 18:56** (https://www.instagram.com/reel/DgxvQjlxEJl/; owner: share it to
+      the Story by hand; checks `check-2026-12-11-reel-advent-24` Fri 11 Dec 18:56, `-48` Sat 12 Dec 18:56, pin verdict).
+      Earlier notes:  (draft `2026-12-11-reel-advent`, lab XM1, owner 10 Dec:
       "funny Christmas… knock knock, who's there? <the developer> with new features every day"; Reel + share to the Story, since a
       Story is gone in 24 h). 34.5 s, doors 1–10 = features released 1–10 Dec (app-news agent, `facts.json`; door 2 = result
       photos, owner's pick), spoiler "the biggest ones are still coming" (doors 11–24 knock), greeting + P.S. Music: 5 existing GV1M Christmas beds fit cleanly (`/content/labs/XM1/music.html`;

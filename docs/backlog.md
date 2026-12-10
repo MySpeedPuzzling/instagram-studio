@@ -6,6 +6,14 @@ Updated 2026-10-17.
 
 ## Now
 
+- [x] **Gift voucher Reel (lab GV1), published 10 Dec 13:02** (https://www.instagram.com/reel/DgxGzKIhcmT/). Checks
+      `check-2026-12-10-reel-gift-24` Fri 11 Dec 13:02 and `-48` Sat 12 Dec 13:02 (pin verdict; read sends/shares first:
+      the send line is the test).
+- [ ] **Owner: gift link in the bio** (`myspeedpuzzling.com/en/gift-membership`, title "Gift voucher 🎁"); the caption says
+      "link in bio". Pin the gift Reel until Christmas?
+- [ ] **Gift Story "The perfect gift… Wait, what?"** (draft `2026-12-10-story-gift`, `POSTING.md`): owner's OK, then the
+      owner posts it by hand with the link sticker; then a +22 h check (Story numbers expire). Idea: a "Gifts" highlight.
+- [ ] Gift Reel ideas not done: flat puzzle-shaped boxes for the presents (30 min regen); a Czech version for the Kč page.
 - [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
       twist kept): check `check-tvteasers-24` **done** 9 Dec 07:45 (`content/reports/tvteasers-check-24h.md`): reach
       489 → 461 → 419 (86 % saw all three), 0 follows, Reel 819 at +12 h = 1.43× Owls. No more teaser checks.

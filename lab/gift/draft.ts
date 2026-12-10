@@ -28,7 +28,7 @@ if (!caption.includes(fmtInt(data.solved100))) console.warn(`caption number diff
 const alt = `Reel, 39 s, a loop in paper-cut Christmas scenes. You can't surprise a puzzler: we shake every present. A coral present rattles: 1000 pieces. A blue polka-dot one: 500 pieces, probably a cat. A white one: already solved it, since ${fmtInt(data.solved100)} of our puzzlers have solved 100+ different puzzles (data ${data.queriedAt.slice(0, 10)}). Then a white envelope is shaken and makes no sound. It doesn't rattle. Finally, a surprise. Four MySpeedPuzzling gift vouchers fly out of it in pink, purple, navy and teal: 3, 6, 9 or 12 months of membership. 4 colours, pick yours. By e-mail in seconds, even on the 24th. From €${GIFT.eur[3]} for 3 months at myspeedpuzzling.com. Back under the tree, a pink voucher now lies among the presents: send this to whoever buys your presents.`;
 const now = new Date().toISOString();
 const draft: Draft = {
-  id, status: 'draft', title: "Reel: You can't surprise a puzzler (gift vouchers, the shake test)", pillar: 'feature', format: 'reel',
+  id, status: 'in_review', title: "Reel: You can't surprise a puzzler (gift vouchers, the shake test)", pillar: 'feature', format: 'reel',
   tags: {
     series: 'feature-promo', mechanic: 'shake-test joke + specific send line (whoever buys your presents)', template: 'reel-gift', style: 'H4',
     art: 'paper-cut stills (lab GV1, Z-Image Turbo) + the real voucher art in code (fake code SHAKE-TEST)',

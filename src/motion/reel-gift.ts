@@ -41,6 +41,9 @@ const FAN = { cx: CX, cy: 860, angles: [-6, -2, 2, 6], origin: '50% 260%', scale
 /** The 2×2 grid of the pick beat: card centres and the scale. */
 const GRID = { scale: 0.55, xs: [CX - 222, CX + 222], ys: [690, 960], tilt: [-3, 2, 2, -2] };
 
+/** Where card() puts a card (its centre, unscaled size): the Story moves and scales copies from here. */
+export const CARD_AT = { x: FAN.cx, y: FAN.cy, w: CARD.w, h: CH };
+
 export function card(i: number, s: ReelGiftSpec, months: number) {
   const k = (f: number) => f1(CARD.w * f);
   return `<div class="gv-card" data-qa-ignore id="card${i}" style="left:${f1(FAN.cx - CARD.w / 2)}px; top:${f1(FAN.cy - CH / 2)}px; width:${CARD.w}px; height:${CH}px; background-image:url('${s.card.bg[i]}')">

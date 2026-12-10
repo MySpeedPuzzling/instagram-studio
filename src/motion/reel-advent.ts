@@ -9,8 +9,8 @@
 //   r2        door 2 knocks ("Who's there?" stays) → "<name>, again." + card 2
 //   fast      doors 3–10 knock and open, faster and faster (each card ≥ 0.6 s): "Still <name>!"
 //   total     "10 days." / "10 new features." over the opened calendar
-//   next      plot twist (owner 2026-12-10): doors 11–24 get dashed coral outlines and all knock together, three
-//             times, louder each time: "Plot twist:" / "the biggest ones" / "are still coming." (music dips)
+//   next      spoiler (owner 2026-12-10): doors 11–24 get dashed coral outlines and all knock together, three
+//             times, louder each time: "Spoiler:" / "the biggest ones" / "are still coming." (music dips)
 //   greet     (key cue = the music drop) the calendar lifts away, the paper-cut tree (peeking in at the bottom since
 //             frame 0) rises: the greeting + the P.S.
 // Text only in the Reel safe area (x 60–960, y 220–1250); art may run to ~y 1500.
@@ -29,7 +29,7 @@ export interface AdventReelCopy {
   /** One short label per door, door 1 first (10 doors). */
   features: string[];
   total: [string, string];
-  /** The plot twist, three lines (the last in coral). */
+  /** The spoiler, three lines (the last in coral). */
   next: [string, string, string];
   /** Greeting lines (first in coral) and the P.S. */
   greet: string[];
@@ -212,7 +212,7 @@ riseIn('#tot2', T.total + 0.45, { dur: 0.35 });
 cue('punch-main', T.total + 0.45);
 hide(['#tot1', '#tot2'], T.next - 0.3);
 
-// ---- plot twist: the closed doors 11–24 light up (dashed coral) and all knock at once, three times, louder each time
+// ---- spoiler: the closed doors 11–24 light up (dashed coral) and all knock at once, three times, louder each time
 const rest = Array.from({ length: 14 }, (_, i) => 'd' + (i + 11));
 riseIn('#nx1', T.next + 0.1, { dur: 0.35 });
 cue('dip', T.next + 0.1, { db: 8 });

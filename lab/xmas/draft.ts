@@ -42,7 +42,7 @@ const draft: Draft = {
   created_at: prev?.created_at ?? now, updated_at: now, version: (prev?.version ?? 0) + 1,
   publish_policy: {
     catch_up: true, min_gap_hours: 18,
-    check_note: 'Seasonal greeting Reel from the two people behind MySpeedPuzzling: a knock-knock joke over an Advent calendar where doors 1-10 are 10 features shipped 1-10 Dec 2026, then a plot twist (the biggest ones are still coming). Regular feed Reel, humour, no data hook. Compare with the Reel median and the gift / TV Reels; read comments (the question asks for a favourite door) and shares. The owner shares it to the Story.',
+    check_note: 'Seasonal greeting Reel from the two people behind MySpeedPuzzling: a knock-knock joke over an Advent calendar where doors 1-10 are 10 features shipped 1-10 Dec 2026, then a spoiler (the biggest ones are still coming). Regular feed Reel, humour, no data hook. Compare with the Reel median and the gift / TV Reels; read comments (the question asks for a favourite door) and shares. The owner shares it to the Story.',
   },
 };
 saveDraft(draft);

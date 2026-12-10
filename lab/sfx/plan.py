@@ -117,6 +117,13 @@ def main() -> None:
             hit(c["t"], "bonk", S["impact"])
         elif kd == "jiggle":
             hit(c["t"], "rattle", S["land"])
+        elif kd == "rattle":                                               # a shaken box (gift Reel): rattles back to back
+            d = c.get("dur", 0.6)
+            for k in range(max(1, round(d / 0.28))):
+                hit(c["t"] + k * 0.28, "rattle", S["land"] + 4, pitch=k % 2 * 1.5)
+        elif kd == "silence":                                              # the music drops out until the next key cue
+            ky = next((x["t"] for x in cues if x["kind"] == "key" and x["t"] > c["t"]), c["t"] + 2.0)
+            gaps.append({"t": c["t"], "dur": ky - c["t"] - 0.05, "db": 30})
         elif kd == "turn":
             hit(c["t"], "squeak", S["land"])
         elif kd == "hour":                                                 # the music drops out until after the fail line

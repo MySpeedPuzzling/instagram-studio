@@ -1,0 +1,26 @@
+{
+ "note": "GV1: Reel 'You can't surprise a puzzler' (gift vouchers, 38.5 s loop). Comic structure: three presents rattle (3.25, 6.85, 10.65; punchline 'Probably a cat' 8.45), the envelope is shaken at 15.25 and the music STOPS there (cut in the mix, silence under '...' and 'It doesn't rattle' 17.0), the drop = key 19.1 when the four voucher cards fly out of the envelope; 'Pick their colour' = key + 2 bars, the send line = key + 6 bars (outro), the song's own ending on the last frame. Christmas theme (owner 18 Nov: themed posts get custom themed music; T-advent recipe), comedic and warm, never celebratory pop, no recognisable carol. A = playful pizzicato + sleigh bells, B = cozy Christmas jazz swing, C = music box / celesta lo-fi.",
+ "directions": {
+  "A-sleigh-pizzicato": {
+   "caption": "playful cheeky Christmas pizzicato strings, sleigh bells, celesta, glockenspiel, woodblock, bassoon, light brushed drums, starts sparse and mischievous, builds a little, then a big warm festive groove after the drop with sleigh bells and warm strings, joyful, cozy, wintry, gentle resolving ending on one soft chord, instrumental",
+   "bpm": 104, "key": "G major",
+   "tags": ["[Intro - pizzicato, sleigh bells, sparse]", "[Verse - mischievous, playful]", "[Build - short]", "[Drop - warm festive groove]", "[Bridge - celesta, glockenspiel]", "[Outro - calm, resolving, one soft chord]"],
+   "duration": 48, "seeds": [202, 303], "use": "Reel gift voucher"
+  },
+  "B-xmas-jazz": {
+   "caption": "cozy Christmas jazz swing, walking upright bass, brushed drums, felt piano, vibraphone, sleigh bells, muted trumpet, starts with piano and bass only, playful and witty, after the drop a warm full swing band groove, festive, wintry fireside, gentle ending that settles on one warm piano chord, instrumental",
+   "bpm": 104, "key": "F major",
+   "tags": ["[Intro - piano and bass]", "[Verse - witty, playful]", "[Build - short]", "[Drop - warm swing groove]", "[Bridge - vibraphone]", "[Outro - settling, one warm piano chord]"],
+   "duration": 48, "seeds": [202, 303], "use": "Reel gift voucher"
+  },
+  "C-musicbox-lofi": {
+   "caption": "cozy festive lo-fi, music box melody, celesta, felt piano, soft sleigh bells, warm pads, gentle hip hop beat, starts with music box only, curious and sweet, after the drop a warm cozy groove with bells and soft bass, magical, wintry, gentle descending ending on one soft chord, instrumental",
+   "bpm": 104, "key": "D major",
+   "tags": ["[Intro - music box only]", "[Verse - curious, sweet]", "[Build - short]", "[Drop - warm cozy groove]", "[Bridge - celesta]", "[Outro - descending, one soft chord]"],
+   "duration": 48, "seeds": [202, 303], "use": "Reel gift voucher"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 48
+}

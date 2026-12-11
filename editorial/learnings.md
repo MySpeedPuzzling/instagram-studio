@@ -2,6 +2,15 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Advent knock-knock Reel at +24 h (2026-12-11; report `content/reports/2026-12-11-reel-advent-check-24h.md`)
+- **The people behind MSP get comments, a feature list doesn't.** A humour greeting from the two founders (no number
+  hook): 858 reach at +24 h (1.00× the Reel median, 1.03× the gift Reel posted 6 h earlier), likes 10.4 % (TV level),
+  6 follower comments, the most of the recent Reels, all thanking the developer. **None answered "Which door is your
+  favourite?"**: 10 features at 0.6–0.95 s each are too many to pick from, and the average view (14.1 s of 34.5 s)
+  ends at door 4–5. Another case for no comment question on Reels. n = 1, a hunch.
+- **A "Knock knock" splash holds followers, not strangers:** skip rate 31 % in the first hour, 55 % by +24 h; every
+  comment within 3.1 h, the last ~190 accounts gave 10 likes. 2 sends, 1 save.
+
 ## Gift voucher Reel at +24 h (2026-12-11; report `content/reports/2026-12-10-reel-gift-check-24h.md`)
 - **A humour promo Reel with the product late lands at the median and most viewers miss the product.** 837 reach at
   +24 h (1.01× the Reel median, 1.16× Owls); avg watch 12.4 s of 38 s while the voucher appears at 19 s; skip rate

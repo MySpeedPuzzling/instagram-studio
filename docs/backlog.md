@@ -75,6 +75,16 @@ Updated 2026-10-17.
       Note (reeltv-check-48h): C3's +48 h check lands Sat ~19:00 after C2 is out, C1's Sun ~19:00 with C4, so the stop
       rule can only act from C5; if C3 is under ~300 at +24 h (Fri evening), consider holding C2/C4 until C1's numbers.
       The TV Reel's reach was mostly followers; our earlier Trial Reels reached 169 / 93.
+      **C3 checks:** `-24` **done** Fri 11 Dec 19:02 (`content/reports/2026-12-10-reel-tv-c3-duel-check-24h.md`: 153 reach,
+      best Trial so far; skip 34 % vs ~80 % on earlier Trials, avg watch 9.5 s of 29.6 s; 2 likes, 0 sends, no graduation;
+      ~190–230 at +48 h, so strike 1 likely); `-48` Sat 12 Dec 19:01 (stop-rule status, no pin change).
+- [ ] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** C3 is under the ~300 early-warning line
+      (153). Recommended: let them run (no cost to followers, the stop rule acts Sunday with C1's +48 h). To hold: set
+      `2026-12-12-reel-tv-c2-sky` / `2026-12-13-reel-tv-c4-sort` back from `scheduled` to `approved`. Also: is ~600 at
+      +48 h the right bar for Trials (none has passed 170), or should graduation / any sends or follows decide?
+- [ ] Trial Reel idea from C3: show the result by ~10 s (the average stranger leaves at 9.5 s, C3's finish is at 17 s and
+      the end card at 27.6 s); keep the motion-first opening.
+- [ ] Owner, C3 in the app: graduated to followers?, retention at ~10 / 17 / 28 s, follows and profile visits, views by source.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

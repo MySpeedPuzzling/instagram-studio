@@ -341,6 +341,14 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
   631–772 vs 1666–2392 for the first four (21–27 Oct). n = 3: a hunch. The API gives no per-post non-follower split;
   check the account-level non-follower reach in the weekly review.
 
+## TV clip C3 Trial Reel (2026-12-10, +24 h check 11 Dec)
+- **Opening on motion fixed the Trial skip problem, but not the reach.** C3 (6× split-screen race of hosts vs champions,
+  title on frame 0): skip rate 34 % against 78 % / 81.5 % for the two title-splash Trials, average watch 9.5 s of
+  29.6 s (pile Trial 3.1 s of 42.7 s). Reach still only 153 at +24 h (best Trial so far), 2 likes, 0 sends, saves or
+  comments, no graduation. Hunch (3 Trials): watching alone doesn't get a Trial pushed wider; strangers also need a
+  reason to act (send, follow). The average stranger left at ~9.5 s, before the result (17 s) and the end card
+  (27.6 s): put the payoff by ~10 s.
+
 ## Pile-of-shame set (2026-11-12: carousel + Trial Reel + teaser Story; checks 13 and 14 Nov)
 - **A funny fact with a "what's yours?" question is a comment-and-send post, not a follower magnet.** Carousel at
   +58 h: reach 1725 (1.35× the 2026 carousel median of 1280), 60 comments (~35 from puzzlers, the rest our replies),

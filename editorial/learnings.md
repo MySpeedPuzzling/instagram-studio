@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Gift voucher Reel at +24 h (2026-12-11; report `content/reports/2026-12-10-reel-gift-check-24h.md`)
+- **A humour promo Reel with the product late lands at the median and most viewers miss the product.** 837 reach at
+  +24 h (1.01× the Reel median, 1.16× Owls); avg watch 12.4 s of 38 s while the voucher appears at 19 s; skip rate
+  50 % (data Reels 45–47 %). Put the product in the first seconds of a promo Reel. n = 1, a hunch.
+- **A specific send line at the end of a Reel didn't lift sends:** "Send this to whoever buys your presents" (someone
+  everyone has) got 2 sends (0.24 %), the TV Reel's rate without such a line. Comments, sends and saves all came in
+  the first 6.6 h (the follower wave); the later 272 accounts gave 10 likes (3.7 %). No colour picks in the comments.
+
 ## TV Reel at +48 h (2026-12-10; report `content/reports/reeltv-check-48h.md`)
 - **The footage Reel ended its first 48 h at 1218 reach**, 1.55× the Owls Reel (785) and 1.5× the Reel median, 42
   short of the 1260 bar (likely passes on lifetime). Day 2 +14 % (Owls +9 %), but only reach and likes: no new

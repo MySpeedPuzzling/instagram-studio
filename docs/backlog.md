@@ -18,12 +18,18 @@ Updated 2026-10-17.
       (T-advent, ACE-Step) only on the owner's go.
 
 - [x] **Gift voucher Reel (lab GV1), published 10 Dec 13:02** (https://www.instagram.com/reel/DgxGzKIhcmT/). Checks
-      `check-2026-12-10-reel-gift-24` Fri 11 Dec 13:02 and `-48` Sat 12 Dec 13:02 (pin verdict; read sends/shares first:
-      the send line is the test).
+      `check-2026-12-10-reel-gift-24` **done** Fri 11 Dec 13:02 (`content/reports/2026-12-10-reel-gift-check-24h.md`: 837
+      reach = 1.01× Reel median, 1.16× Owls; send line no lift, 2 sends 0.24 %; avg watch 12.4 s of 38 s, so most left
+      before the vouchers at 19 s; ~910–955 at +48 h) and `-48` Sat 12 Dec 13:02 (pin verdict; pin until Christmas?).
+- [ ] **Owner: gift voucher sales since 10 Dec + bio link taps** (admin/Stripe, Professional dashboard): they decide
+      whether the gift Reel worked, not reach. Also its retention graph at ~15 s / ~19 s and followers vs non-followers.
+- [ ] Next promo Reel: product on screen in the first seconds (gift Reel: voucher at 19 s, avg watch 12.4 s); idea:
+      open on the envelope, shake the presents after.
 - [ ] **Owner: gift link in the bio** (`myspeedpuzzling.com/en/gift-membership`, title "Gift voucher 🎁"); the caption says
       "link in bio". Pin the gift Reel until Christmas?
 - [ ] **Gift Story "The perfect gift… Wait, what?"** (draft `2026-12-10-story-gift`, `POSTING.md`): owner's OK, then the
       owner posts it by hand with the link sticker; then a +22 h check (Story numbers expire). Idea: a "Gifts" highlight.
+      *Not posted as of Fri 11 Dec 13:02 (no Story in any pull since 8 Dec); still worth it Fri/Sat, it carries the link.*
 - [ ] Gift Reel ideas not done: flat puzzle-shaped boxes for the presents (30 min regen); a Czech version for the Kč page.
 - [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
       twist kept): check `check-tvteasers-24` **done** 9 Dec 07:45 (`content/reports/tvteasers-check-24h.md`): reach
@@ -41,8 +47,8 @@ Updated 2026-10-17.
       night Story 434 reach); `check-reeltv-48` **done** Thu 10 Dec 19:40 (`content/reports/reeltv-check-48h.md`: 1218
       reach at +48 h = 1.55× Owls, 42 short of 1260, likely passes on lifetime; day 2 +14 %, nothing new but reach and
       likes; **pin kept**). No more checks.
-- [ ] **Owner: answer the 3 TV Reel comments + 4 new ones on the Advent and gift Reels** (replies proposed in
-      `content/reports/reeltv-check-48h.md` §2, names only) and check in the app: follower vs non-follower reach, views
+- [ ] **Owner: answer the 3 TV Reel comments + 6 on the Advent and gift Reels** (replies proposed in
+      `content/reports/reeltv-check-48h.md` §2 and `2026-12-10-reel-gift-check-24h.md` §2, names only) and check in the app: follower vs non-follower reach, views
       by source, **follows from the TV Reel**, whether the champions accepted the collab invite, night Story link taps
       (Story archive). **Pinned by the owner 8 Dec evening** (in place of the postcard quiz); the +48 h check says keep.
       Swap the postcard quiz back if the app shows under ~10 follows from the TV Reel after a week or two.

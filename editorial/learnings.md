@@ -2,6 +2,15 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Advent knock-knock Reel at +48 h (2026-12-12; report `content/reports/2026-12-11-reel-advent-check-48h.md`)
+- **A founders' greeting Reel is a follower Reel: warm, then flat.** 915 reach at +48 h (1.10× the Reel median, level
+  with the gift Reel's 900, 1.17× Owls, 0.75× TV); day 2 only +6.6 %, the thinnest tail yet (gift +7.5 %, Owls +9 %,
+  TV +14 %), skip rate 55 %. Likes 10.3 %, 6 follower comments within 3.1 h, then nothing but reach. Good for
+  goodwill, not for reach. n = 1, a hunch.
+- **The favourite-door question got 0 answers in 48 h**; all comments were about the developer.
+- **Two feed Reels 6 h apart on one day both ended above the median** at +48 h (gift 900, Advent 915). Not proof
+  that they didn't cost each other something, but no sign of it.
+
 ## Gift voucher Reel at +48 h (2026-12-12; report `content/reports/2026-12-10-reel-gift-check-48h.md`)
 - **The promo Reel got the thinnest non-follower tail of the recent Reels.** 900 reach at +48 h (1.08× the Reel
   median, 1.15× Owls, 0.74× TV); day 2 only +7.5 % (Owls +9 %, TV +14 %) with +4 likes; 63 % of the reach came in the

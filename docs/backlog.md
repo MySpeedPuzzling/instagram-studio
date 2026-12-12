@@ -10,7 +10,9 @@ Updated 2026-10-17.
       the Story by hand; checks `check-2026-12-11-reel-advent-24` **done** Fri 11 Dec 18:56
       (`content/reports/2026-12-11-reel-advent-check-24h.md`: 858 reach = 1.00× Reel median, 1.03× gift; 6 follower
       comments all about the developer, likes 10.4 %, no favourite door named; avg watch 14.1 s of 34.5 s, skip 55 %;
-      ~935–980 at +48 h), `-48` Sat 12 Dec 18:56, pin verdict).
+      ~935–980 at +48 h), `-48` **done** Sat 12 Dec 18:56 (`content/reports/2026-12-11-reel-advent-check-48h.md`:
+      915 reach = 1.10× Reel median, level with gift 900; day 2 +6.6 %, nothing new but reach and likes; **pins
+      kept**, no stop rule). No more checks.
       Earlier notes:  (draft `2026-12-11-reel-advent`, lab XM1, owner 10 Dec:
       "funny Christmas… knock knock, who's there? <the developer> with new features every day"; Reel + share to the Story, since a
       Story is gone in 24 h). 34.5 s, doors 1–10 = features released 1–10 Dec (app-news agent, `facts.json`; door 2 = result
@@ -19,9 +21,9 @@ Updated 2026-10-17.
       bed (`node lab/xmas/draft.ts --video … --music …`), refresh `facts.json` if it would be > 24 h old at publish,
       schedule through the background publisher; owner shares the Reel to the Story by hand. A new themed Advent bed
       (T-advent, ACE-Step) only on the owner's go.
-- [ ] **Owner: Advent Reel**: answer 4 open comments (proposals in `2026-12-11-reel-advent-check-24h.md` §2, they
-      replace the gift report's); share it to the Story (none in the 18:56 pull) or check that Story's numbers before
-      it expires; in the app: follower split, retention at 13 / 20 / 23.5 s, follows, DMs naming a door.
+- [ ] **Owner: Advent Reel**: answer 4 open comments (proposals in `2026-12-11-reel-advent-check-48h.md` §2, in the
+      developer's voice; they replace the gift reports'); Story share optional now (none in any pull; gift Story
+      first); in the app: follower split + source of the last-6-h bump, retention at 13 / 20 / 23.5 s, follows, DMs.
 - [ ] Idea from the Advent check: more "people behind MSP" moments (the founders on camera or in their own words); the
       comments went to the person, not the features. A Reel question needs one easy pick, not 10.
 

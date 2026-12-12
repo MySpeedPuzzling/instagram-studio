@@ -365,6 +365,11 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
   comments, no graduation. Hunch (3 Trials): watching alone doesn't get a Trial pushed wider; strangers also need a
   reason to act (send, follow). The average stranger left at ~9.5 s, before the result (17 s) and the end card
   (27.6 s): put the payoff by ~10 s.
+- **+48 h (12 Dec): a Trial gets about one day.** C3 went 153 at +24 h → 154 at +48 h, with no new views at all
+  after ~+25 h (pile Trial: +5 on day 2). Not graduated. The first 24 h is the whole test, so judge Trials at +24 h.
+  C1 (chess) shows the same shape (191 at +24 h, +6 in the last 6 h). C2 (sky, opens on a puzzler question) reached
+  107 in 1.8 h, 4–6× C3/C1 at that age: hunch (n = 3 clips) that a question strangers ask themselves travels further
+  than a TV moment. No Trial of ours has passed ~200, so the ~600 stop bar came from feed Reels and doesn't fit Trials.
 
 ## Pile-of-shame set (2026-11-12: carousel + Trial Reel + teaser Story; checks 13 and 14 Nov)
 - **A funny fact with a "what's yours?" question is a comment-and-send post, not a follower magnet.** Carousel at

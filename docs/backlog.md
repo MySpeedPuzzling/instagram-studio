@@ -86,8 +86,20 @@ Updated 2026-10-17.
       The TV Reel's reach was mostly followers; our earlier Trial Reels reached 169 / 93.
       **C3 checks:** `-24` **done** Fri 11 Dec 19:02 (`content/reports/2026-12-10-reel-tv-c3-duel-check-24h.md`: 153 reach,
       best Trial so far; skip 34 % vs ~80 % on earlier Trials, avg watch 9.5 s of 29.6 s; 2 likes, 0 sends, no graduation;
-      ~190–230 at +48 h, so strike 1 likely); `-48` Sat 12 Dec 19:01 (stop-rule status, no pin change).
-- [ ] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** C3 is under the ~300 early-warning line
+      ~190–230 at +48 h, so strike 1 likely); `-48` **done** Sat 12 Dec 19:01
+      (`content/reports/2026-12-10-reel-tv-c3-duel-check-48h.md`: **154**, day 2 +1, no views after ~+25 h, not
+      graduated, 0 sends; **strike 1**; no pin change). No more C3 checks.
+      **C1:** 191 at +23.9 h, stalling (+6 in 6 h) → strike 2 at its `-48` Sun 13 Dec 19:07 is close to certain.
+      **C2:** 107 at +1.8 h (4–6× C3/C1 at that age); `-24` Sun 13 Dec 17:11, `-48` Mon 14 Dec 17:11.
+- [ ] **Owner decision before Sun 13 Dec 19:00: the stop rule triggers Sun 19:07 (C3 154, C1 ~190–200).**
+      Recommended: let C4 (Sun 19:00) run; hold C5 (Tue 15) and C6 (Thu 17) by setting
+      `2026-12-15-reel-tv-c5-competition` / `2026-12-17-reel-tv-c6-training` back to `approved`, unless C2's +24 h
+      (Sun 17:11) shows reach clearly over ~300, any sends/follows, or graduation. Then set a Trial bar to replace ~600
+      (suggested: graduated, or any sends/follows, or ~300 at +24 h). If the owner doesn't answer, the C1 `-48` check
+      reports it again; the checks can't change draft status.
+- [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (C3: 153 → 154 on day 2; pile Trial +5), so for future
+      Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
+- [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line
       (153). Recommended: let them run (no cost to followers, the stop rule acts Sunday with C1's +48 h). To hold: set
       `2026-12-12-reel-tv-c2-sky` / `2026-12-13-reel-tv-c4-sort` back from `scheduled` to `approved`. Also: is ~600 at
       +48 h the right bar for Trials (none has passed 170), or should graduation / any sends or follows decide?

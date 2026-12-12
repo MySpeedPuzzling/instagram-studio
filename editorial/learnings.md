@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Gift voucher Reel at +48 h (2026-12-12; report `content/reports/2026-12-10-reel-gift-check-48h.md`)
+- **The promo Reel got the thinnest non-follower tail of the recent Reels.** 900 reach at +48 h (1.08× the Reel
+  median, 1.15× Owls, 0.74× TV); day 2 only +7.5 % (Owls +9 %, TV +14 %) with +4 likes; 63 % of the reach came in the
+  first 6.6 h. n = 1, a hunch: a product Reel stays with followers more than a data or people Reel.
+- **A closing send line doesn't work on Reels:** 2 sends (0.22 %) = the usual Reel rate (Advent 0.22 % without one),
+  none after the first 6.6 h. The average view ends at 12 s. On Reels, put the send line early or drop it.
+- **December 3-Reel test: 1 of 3, failed** (Owls 785, TV 1269 lifetime = the only pass, gift 900 at +48 h).
+
 ## Advent knock-knock Reel at +24 h (2026-12-11; report `content/reports/2026-12-11-reel-advent-check-24h.md`)
 - **The people behind MSP get comments, a feature list doesn't.** A humour greeting from the two founders (no number
   hook): 858 reach at +24 h (1.00× the Reel median, 1.03× the gift Reel posted 6 h earlier), likes 10.4 % (TV level),

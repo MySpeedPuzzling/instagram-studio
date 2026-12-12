@@ -28,16 +28,23 @@ Updated 2026-10-17.
 - [x] **Gift voucher Reel (lab GV1), published 10 Dec 13:02** (https://www.instagram.com/reel/DgxGzKIhcmT/). Checks
       `check-2026-12-10-reel-gift-24` **done** Fri 11 Dec 13:02 (`content/reports/2026-12-10-reel-gift-check-24h.md`: 837
       reach = 1.01× Reel median, 1.16× Owls; send line no lift, 2 sends 0.24 %; avg watch 12.4 s of 38 s, so most left
-      before the vouchers at 19 s; ~910–955 at +48 h) and `-48` Sat 12 Dec 13:02 (pin verdict; pin until Christmas?).
+      before the vouchers at 19 s; ~910–955 at +48 h) and `-48` **done** Sat 12 Dec 13:02
+      (`content/reports/2026-12-10-reel-gift-check-48h.md`: 900 reach = 1.08× Reel median, 1.15× Owls; day 2 +7.5 %;
+      2 sends, nothing new on day 2; 1260 missed → 3-Reel test 1 of 3, failed; **pins kept**). No more checks.
+- [ ] **~Fri 18 Dec: pin the gift Reel until 25 Dec?** Only if the sales data shows Instagram buyers and the Reel has
+      slipped below the grid's first two rows; then it replaces WJPC "spot us" (swap back 26 Dec). App steps in the
+      +48 h report §4.
+- [ ] Send lines on Reels: the closing send line reached few (gift 0.22 % = the usual rate). Next test: on screen in
+      the first seconds or the caption's first line, or drop it on Reels.
 - [ ] **Owner: gift voucher sales since 10 Dec + bio link taps** (admin/Stripe, Professional dashboard): they decide
       whether the gift Reel worked, not reach. Also its retention graph at ~15 s / ~19 s and followers vs non-followers.
 - [ ] Next promo Reel: product on screen in the first seconds (gift Reel: voucher at 19 s, avg watch 12.4 s); idea:
       open on the envelope, shake the presents after.
 - [ ] **Owner: gift link in the bio** (`myspeedpuzzling.com/en/gift-membership`, title "Gift voucher 🎁"); the caption says
-      "link in bio". Pin the gift Reel until Christmas?
+      "link in bio". (Pin: not now, see the ~18 Dec item.)
 - [ ] **Gift Story "The perfect gift… Wait, what?"** (draft `2026-12-10-story-gift`, `POSTING.md`): owner's OK, then the
       owner posts it by hand with the link sticker; then a +22 h check (Story numbers expire). Idea: a "Gifts" highlight.
-      *Not posted as of Fri 11 Dec 13:02 (no Story in any pull since 8 Dec); still worth it Fri/Sat, it carries the link.*
+      *Not posted as of Sat 12 Dec 13:02 (no Story in any pull since 8 Dec); still worth it, it carries the link.*
 - [ ] Gift Reel ideas not done: flat puzzle-shaped boxes for the presents (30 min regen); a Czech version for the Kč page.
 - [x] **TV teaser Stories (lab TV1S), published 8 Dec 09:08** via API (3 silent photo Stories, no Markéta/Tereza, plot
       twist kept): check `check-tvteasers-24` **done** 9 Dec 07:45 (`content/reports/tvteasers-check-24h.md`): reach
@@ -112,7 +119,8 @@ Updated 2026-10-17.
       median 1073), likes 11.7 %, 3 comments (1 names a puzzle), 1 send, 0 saves, 1 follow; Story never posted; pins
       kept. Tell the owner at the next session. No more checks.
 - [ ] **Owner: Owls Reel follower / non-follower split** in the app (Reel → View insights); the API doesn't give it.
-- [ ] **3-Reel test, Reels 2 and 3 must BOTH clear 1260** (Owls = Reel 1: 785 at +48 h, likely ~850–950 final, a miss): build them with
+- [ ] **3-Reel test result (12 Dec): 1 of 3, failed** (Owls 785, TV 1269 lifetime = pass, gift 900 at +48 h; Advent
+      ~890 misses too). Decide in the next review what Reels are for now. Original item: **Reels 2 and 3 must BOTH clear 1260** (Owls = Reel 1: 785 at +48 h, likely ~850–950 final, a miss): build them with
       the payoff number on screen in the first second, ~30 s; no comment question on Reels; a send line naming someone
       most viewers have.
 - [ ] Monthly recap next: run `node tools/draft.ts monthly` on Fri 1 Jan (December); the builder picks the record type itself.

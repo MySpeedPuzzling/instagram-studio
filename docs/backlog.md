@@ -89,7 +89,9 @@ Updated 2026-10-17.
       ~190–230 at +48 h, so strike 1 likely); `-48` **done** Sat 12 Dec 19:01
       (`content/reports/2026-12-10-reel-tv-c3-duel-check-48h.md`: **154**, day 2 +1, no views after ~+25 h, not
       graduated, 0 sends; **strike 1**; no pin change). No more C3 checks.
-      **C1:** 191 at +23.9 h, stalling (+6 in 6 h) → strike 2 at its `-48` Sun 13 Dec 19:07 is close to certain.
+      **C1 checks:** `-24` **done** Sat 12 Dec 19:08 (`content/reports/2026-12-11-reel-tv-c1-chess-check-24h.md`: **191**,
+      best Trial so far, stopped growing; 3 likes, 1 save, 0 sends, not graduated; avg watch 6.6 s of ~24 s, skip 35.9 %)
+      → strike 2 at its `-48` Sun 13 Dec 19:07 is certain.
       **C2:** 107 at +1.8 h (4–6× C3/C1 at that age); `-24` Sun 13 Dec 17:11, `-48` Mon 14 Dec 17:11.
 - [ ] **Owner decision before Sun 13 Dec 19:00: the stop rule triggers Sun 19:07 (C3 154, C1 ~190–200).**
       Recommended: let C4 (Sun 19:00) run; hold C5 (Tue 15) and C6 (Thu 17) by setting
@@ -106,6 +108,10 @@ Updated 2026-10-17.
 - [ ] Trial Reel idea from C3: show the result by ~10 s (the average stranger leaves at 9.5 s, C3's finish is at 17 s and
       the end card at 27.6 s); keep the motion-first opening.
 - [ ] Owner, C3 in the app: graduated to followers?, retention at ~10 / 17 / 28 s, follows and profile visits, views by source.
+- [ ] Owner, C1 in the app: graduated?, follows/profile visits (it has the only save among the clips), retention at
+      ~3 / 14 / 20 / 22 s, search views for "puzzle chess".
+- [ ] Trial Reel idea from C1: explain over the action, not before it (strangers left 3 s into C1's 10.7 s rules
+      segment, avg watch 6.6 s); show the winner by ~10 s.
 - [x] **App loading spinner SP1 (5 Dec, asked by the speedpuzzling.cz app session for Jan): owner picked A (Sweep)**, sent
       to the app session. 3 candidates in
       `content/labs/SP1/` (A sweep = the logo's minute hand + trail lap, B orbit = the logo in a brand-red orbiting arc,

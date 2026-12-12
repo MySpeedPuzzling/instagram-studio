@@ -371,6 +371,14 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
   107 in 1.8 h, 4–6× C3/C1 at that age: hunch (n = 3 clips) that a question strangers ask themselves travels further
   than a TV moment. No Trial of ours has passed ~200, so the ~600 stop bar came from feed Reels and doesn't fit Trials.
 
+## TV clip C1 Trial Reel (2026-12-11, +24 h check 12 Dec)
+- **Best Trial so far, same ceiling.** Puzzle chess: 191 at +24 h (C3 153, pile 84), stopped growing at ~+24 h like
+  C3. 3 likes, the first save on a TV clip, 0 sends/comments, no graduation. Hunch (3 clips): a named idea a stranger
+  can try ("puzzle chess") does a bit better than a TV moment, but still doesn't make strangers act.
+- **Explaining before the action loses strangers.** Skip 35.9 % (the motion-first opening holds), but avg watch only
+  6.6 s of ~24 s: the average viewer left 3 s into a 10.7 s rules segment, before the fast play (14 s) and the winner
+  (20 s). Next Trial cut: explain over the action and show the winner by ~10 s.
+
 ## Pile-of-shame set (2026-11-12: carousel + Trial Reel + teaser Story; checks 13 and 14 Nov)
 - **A funny fact with a "what's yours?" question is a comment-and-send post, not a follower magnet.** Carousel at
   +58 h: reach 1725 (1.35× the 2026 carousel median of 1280), 60 comments (~35 from puzzlers, the rest our replies),

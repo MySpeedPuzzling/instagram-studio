@@ -378,6 +378,10 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
 - **Explaining before the action loses strangers.** Skip 35.9 % (the motion-first opening holds), but avg watch only
   6.6 s of ~24 s: the average viewer left 3 s into a 10.7 s rules segment, before the fast play (14 s) and the winner
   (20 s). Next Trial cut: explain over the action and show the winner by ~10 s.
+- **+48 h (13 Dec): 193, stop rule triggered** (C3 154, C1 193, both under ~600). Day 2 added +2 and no views after
+  ~+25 h, the same as C3. C3 was unchanged at +72 h, so no late graduation. C3, C1 and C2 together: 513 views, 5 likes,
+  1 save, 0 sends, 0 comments. Hunch (n = 3): cutting more clips the same way won't change the result; puzzle chess is
+  the one idea worth a new, faster cut.
 
 ## TV clip C2 Trial Reel (2026-12-12, +24 h check 13 Dec)
 - **A Trial's first two hours don't predict its result.** C2 (sky, opens on a puzzler question) had 107 at +1.7 h,

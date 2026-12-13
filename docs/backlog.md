@@ -91,13 +91,18 @@ Updated 2026-10-17.
       graduated, 0 sends; **strike 1**; no pin change). No more C3 checks.
       **C1 checks:** `-24` **done** Sat 12 Dec 19:08 (`content/reports/2026-12-11-reel-tv-c1-chess-check-24h.md`: **191**,
       best Trial so far, stopped growing; 3 likes, 1 save, 0 sends, not graduated; avg watch 6.6 s of ~24 s, skip 35.9 %)
-      → strike 2 at its `-48` Sun 13 Dec 19:07 is certain.
+      → strike 2 at its `-48` Sun 13 Dec 19:07 is certain; `-48` **done** Sun 13 Dec 19:07
+      (`content/reports/2026-12-11-reel-tv-c1-chess-check-48h.md`: **193**, day 2 +2, no views after ~+25 h, not
+      graduated, 0 sends; **strike 2: STOP RULE TRIGGERED**; no pin change). No more C1 checks.
       **C2 checks:** `-24` **done** Sun 13 Dec 17:12 (`content/reports/2026-12-12-reel-tv-c2-sky-check-24h.md`: **122**,
       weakest of the three clips; 107 of it in the first 1.7 h, then stalled; 0 likes/comments/sends/saves, not
       graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` Mon 14 Dec 17:11.
-- [ ] **Owner decision before Tue 15 Dec 19:00: hold C5 and C6?** The stop rule triggers Sun 13 Dec 19:07 (C3 154, C1 193
-      at +46 h), and C2's +24 h (122, no sends, no graduation) didn't meet the condition for continuing.
-      Recommended: let C4 (Sun 19:00) run; hold C5 (Tue 15) and C6 (Thu 17) by setting
+      **C4** published Sun 13 Dec 19:03 (https://www.instagram.com/reel/Dg5emSuojqr/); checks `-24` Mon 14 Dec 19:03,
+      `-48` Tue 15 Dec 19:03 (three minutes after C5's slot).
+- [ ] **Owner decision before Tue 15 Dec 19:00: hold C5 and C6?** **The stop rule triggered Sun 13 Dec 19:07** (C3 154,
+      C1 193 at +48 h), and C2's +24 h (122, no sends, no graduation) didn't meet the condition for continuing. C4's
+      +24 h (Mon 19:03) is the last new number before C5: continue only if it passes ~300, gets sends or graduates.
+      Recommended: hold C5 (Tue 15) and C6 (Thu 17) by setting
       `2026-12-15-reel-tv-c5-competition` / `2026-12-17-reel-tv-c6-training` back to `approved`. **Otherwise the
       background publisher posts them.** Then set a Trial bar to replace ~600 (suggested: graduated, or any
       sends/follows, or ~300 at +24 h). The checks can't change draft status.
@@ -105,7 +110,9 @@ Updated 2026-10-17.
       source for the first 107, retention at ~6 / 9 / 21 s.
 - [ ] Trial Reel idea from C2: put the question that invites comments on screen in the first seconds (C2 asked at ~21 s,
       the average view ended at ~8 s).
-- [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (C3: 153 → 154 on day 2; pile Trial +5), so for future
+- [ ] `insights.ts --summary`: leave posts younger than ~24 h out of the medians (C4, 4 min old with reach 0, moved the
+      2026 Reel median from 834 to 809 on 13 Dec).
+- [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, pile Trial +5), so for future
       Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
 - [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line
       (153). Recommended: let them run (no cost to followers, the stop rule acts Sunday with C1's +48 h). To hold: set

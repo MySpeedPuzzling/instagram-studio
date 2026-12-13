@@ -92,13 +92,19 @@ Updated 2026-10-17.
       **C1 checks:** `-24` **done** Sat 12 Dec 19:08 (`content/reports/2026-12-11-reel-tv-c1-chess-check-24h.md`: **191**,
       best Trial so far, stopped growing; 3 likes, 1 save, 0 sends, not graduated; avg watch 6.6 s of ~24 s, skip 35.9 %)
       → strike 2 at its `-48` Sun 13 Dec 19:07 is certain.
-      **C2:** 107 at +1.8 h (4–6× C3/C1 at that age); `-24` Sun 13 Dec 17:11, `-48` Mon 14 Dec 17:11.
-- [ ] **Owner decision before Sun 13 Dec 19:00: the stop rule triggers Sun 19:07 (C3 154, C1 ~190–200).**
+      **C2 checks:** `-24` **done** Sun 13 Dec 17:12 (`content/reports/2026-12-12-reel-tv-c2-sky-check-24h.md`: **122**,
+      weakest of the three clips; 107 of it in the first 1.7 h, then stalled; 0 likes/comments/sends/saves, not
+      graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` Mon 14 Dec 17:11.
+- [ ] **Owner decision before Tue 15 Dec 19:00: hold C5 and C6?** The stop rule triggers Sun 13 Dec 19:07 (C3 154, C1 193
+      at +46 h), and C2's +24 h (122, no sends, no graduation) didn't meet the condition for continuing.
       Recommended: let C4 (Sun 19:00) run; hold C5 (Tue 15) and C6 (Thu 17) by setting
-      `2026-12-15-reel-tv-c5-competition` / `2026-12-17-reel-tv-c6-training` back to `approved`, unless C2's +24 h
-      (Sun 17:11) shows reach clearly over ~300, any sends/follows, or graduation. Then set a Trial bar to replace ~600
-      (suggested: graduated, or any sends/follows, or ~300 at +24 h). If the owner doesn't answer, the C1 `-48` check
-      reports it again; the checks can't change draft status.
+      `2026-12-15-reel-tv-c5-competition` / `2026-12-17-reel-tv-c6-training` back to `approved`. **Otherwise the
+      background publisher posts them.** Then set a Trial bar to replace ~600 (suggested: graduated, or any
+      sends/follows, or ~300 at +24 h). The checks can't change draft status.
+- [ ] Owner, C2 in the app: follows and profile visits (the only numbers that could change the verdict), graduated?, views by
+      source for the first 107, retention at ~6 / 9 / 21 s.
+- [ ] Trial Reel idea from C2: put the question that invites comments on screen in the first seconds (C2 asked at ~21 s,
+      the average view ended at ~8 s).
 - [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (C3: 153 → 154 on day 2; pile Trial +5), so for future
       Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
 - [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line

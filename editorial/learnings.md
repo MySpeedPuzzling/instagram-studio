@@ -379,6 +379,15 @@ Aggregate evidence only; no member names. Newest first. Each belief states the e
   6.6 s of ~24 s: the average viewer left 3 s into a 10.7 s rules segment, before the fast play (14 s) and the winner
   (20 s). Next Trial cut: explain over the action and show the winner by ~10 s.
 
+## TV clip C2 Trial Reel (2026-12-12, +24 h check 13 Dec)
+- **A Trial's first two hours don't predict its result.** C2 (sky, opens on a puzzler question) had 107 at +1.7 h,
+  4–6× C1/C3 at that age, and ended last at +24 h: 122 against 191 and 153. This corrects the C3 +48 h hunch that such
+  a question travels further among strangers. Judge Trials at +24 h, not earlier.
+- **Three topics, one ceiling (122–193).** A race, an unusual game and an opinion question all stalled, with 0 sends and
+  0 comments. Hunch (n = 3): the topic isn't the limit of these subtitled TV clips.
+- **The question came too late.** 0 likes, comments, sends or saves. "Easy or hard for you?" was on screen at ~21 s, the
+  useful answer started at 9.4 s, and the average view ended at 8.2 s of 27 s (skip 37.9 %).
+
 ## Pile-of-shame set (2026-11-12: carousel + Trial Reel + teaser Story; checks 13 and 14 Nov)
 - **A funny fact with a "what's yours?" question is a comment-and-send post, not a follower magnet.** Carousel at
   +58 h: reach 1725 (1.35× the 2026 carousel median of 1280), 60 comments (~35 from puzzlers, the rest our replies),

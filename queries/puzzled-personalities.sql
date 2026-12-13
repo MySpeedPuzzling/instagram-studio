@@ -2,6 +2,7 @@
 -- habits ranked with percent_rank over everybody with 5+ solves in 2026; the highest wins, ties in the case order),
 -- then what each type's year looks like. Aggregate only.
 -- The distribution holds everybody, as in the app; private profiles are excluded from every number returned.
+-- Shares are medians of the type's puzzlers ("the typical Explorer"); the 'all' row is everybody with a type.
 -- 500-piece time = median over the type's puzzlers of each puzzler's own median (their best solo time per puzzle).
 WITH base AS (
   SELECT t.id, t.player_id, t.team, t.puzzle_id, p.manufacturer_id, p.pieces_count, coalesce(t.finished_at, t.tracked_at) AS solved_on,
@@ -45,13 +46,16 @@ best500 AS (
   SELECT person_id, puzzle_id, min(seconds_to_solve) AS s FROM pr
   WHERE puzzling_type = 'solo' AND pieces_count = 500 AND seconds_to_solve > 0 AND NOT imported GROUP BY 1, 2),
 speed AS (SELECT person_id, percentile_cont(0.5) WITHIN GROUP (ORDER BY s) AS med FROM best500 GROUP BY 1 HAVING count(*) >= 3)
-SELECT kind, count(*) AS puzzlers, round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct,
-  round(sum(count(*)) OVER () / count(*), 1) AS one_in,
-  percentile_cont(0.5) WITHIN GROUP (ORDER BY solves) AS median_solves, sum(solves) AS solves,
+SELECT coalesce(kind, 'all') AS kind, count(*) AS puzzlers, sum(solves) AS solves,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY solves) AS median_solves,
   percentile_cont(0.5) WITHIN GROUP (ORDER BY brands) AS median_brands,
   percentile_cont(0.5) WITHIN GROUP (ORDER BY steady) AS median_months,
   count(s.med) AS timed_500_puzzlers, round((percentile_cont(0.5) WITHIN GROUP (ORDER BY s.med))::numeric / 60, 1) AS median_500_min,
-  round(100 * avg(weekender), 0) AS avg_weekend, round(100 * avg(event_regular), 0) AS avg_event, round(100 * avg(no_peeking), 0) AS avg_unboxed,
-  round(100 * avg(team_player), 0) AS avg_group, round(100 * avg(zen), 0) AS avg_no_clock, round(100 * avg(marathoner), 0) AS avg_1000
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY weekender))::numeric, 1) AS weekend_pct,
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY event_regular))::numeric, 1) AS event_pct,
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY no_peeking))::numeric, 1) AS unboxed_pct,
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY team_player))::numeric, 1) AS group_pct,
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY zen))::numeric, 1) AS no_clock_pct,
+  round(100 * (percentile_cont(0.5) WITHIN GROUP (ORDER BY marathoner))::numeric, 1) AS big_pct
 FROM picked LEFT JOIN speed s USING (person_id)
-GROUP BY kind ORDER BY puzzlers DESC;
+GROUP BY ROLLUP (kind) ORDER BY count(*) DESC;

@@ -12,6 +12,7 @@
 //   node tools/draft.ts pile-of-shame             # Funny fact: unsolved puzzles in collections, pile ladder, museum exhibits (SH1 A)
 //   node tools/draft.ts teamwork                  # Funny fact: 2 puzzlers are not 2x faster (pairs and teams vs solo)
 //   node tools/draft.ts piece-clubs               # Funny fact: Piece Cruncher clubs (10k / 100k / 500k / 1M / 2M pieces placed)
+//   node tools/draft.ts puzzler-types             # Puzzled 2026: the eight puzzler types across the community
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -34,6 +35,7 @@ import { buildTierSpec, tierAlt, tierCaption, tierSlides } from '../src/posts/ti
 import { buildShelfSpec, shelfAlt, shelfCaption, shelfSlides } from '../src/posts/pile-of-shame.ts';
 import { buildTeamSpec, teamAlt, teamCaption, teamSlides } from '../src/posts/teamwork.ts';
 import { buildClubSpec, clubAlt, clubCaption, clubSlides } from '../src/posts/piece-clubs.ts';
+import { buildTypesSpec, typesAlt, typesCaption, typesSlides } from '../src/posts/puzzler-types.ts';
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
@@ -200,6 +202,19 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       tags: { series: 'funny-facts', slot: 'weekend-did-you-know', mechanic: 'identity+one-number-question+send-a-friend', template: 'piece-clubs', style: 'H4' },
       facts, slides, alt: clubAlt(spec), caption: clubCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzle', 'puzzle pieces'], properNouns: ['Piece Cruncher'],
+    };
+  },
+  // Puzzled 2026 personalities across the community (owner 2026-12-13). Own icons, no box images, no players, no tags.
+  'puzzler-types': async () => {
+    const { spec, facts } = buildTypesSpec({ fresh: !process.argv.includes('--cached') });
+    activateVariant(HOUSE);
+    const slides = typesSlides(HOUSE, spec);
+    activateVariant(undefined);
+    return {
+      id: `${new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })}-puzzler-types`, title: '8 kinds of puzzlers. Which one are you?', pillar: 'did-you-know', format: 'carousel',
+      tags: { series: 'puzzled-2026', slot: 'weekend-did-you-know', mechanic: 'identity+comparison+send-a-friend', template: 'puzzler-types', style: 'H4' },
+      facts, slides, alt: typesAlt(spec), caption: typesCaption(spec), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzlers', '500-piece'], properNouns: ['Puzzled 2026', 'Explorer', 'Explorers', 'Marathoner', 'Metronomes', 'No-Peekers', 'Czechia'],
     };
   },
   'pile-of-shame': async () => {

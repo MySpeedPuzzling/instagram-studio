@@ -5,7 +5,7 @@
 //   2 split      how common each type is;
 //   3–4 types    what a typical one looks like, four per slide;
 //   5 metronome  few puzzlers, a lot of puzzles;
-//   6 speed      median solo 500 per type (practice is our guess, never a claim);
+//   6 speed      median solo 500 per type on a time line, not a ranking: two ahead, six close together (77–83 min);
 //   7 countries  the type each country leans to (only clear leans, see LEAN);
 //   8 close      the ninth piece is you + where to find your type.
 import { query, type QueryResult } from '../data/db.ts';
@@ -15,7 +15,7 @@ import {
 } from '../design/house.ts';
 import { escapeHtml as h, fmtInt } from '../design/page.ts';
 import { flagUrl } from '../design/svg.ts';
-import { generateJigsaw, type Piece } from '../pieces/jigsaw.ts';
+import { generateJigsaw, sampleOutline, type Piece } from '../pieces/jigsaw.ts';
 
 export const POST = 'fun-types';
 const KICKER = 'Puzzled 2026 · The eight types';
@@ -23,13 +23,13 @@ const KICKER = 'Puzzled 2026 · The eight types';
 type Key = 'explorer' | 'weekender' | 'no_peeking' | 'event_regular' | 'zen' | 'steady' | 'team_player' | 'marathoner';
 /** Names as in the app (translations puzzled.personality.*); `habit` = what the type is picked by, in a few words. */
 const TYPES: Record<Key, { name: string; plural: string; habit: string }> = {
-  explorer: { name: 'The Explorer', plural: 'Explorers', habit: 'tries brand after brand' },
-  weekender: { name: 'The Weekend Puzzler', plural: 'Weekend Puzzlers', habit: 'Saturdays and Sundays' },
+  explorer: { name: 'The Explorer', plural: 'Explorers', habit: 'brand after brand' },
+  weekender: { name: 'The Weekend Puzzler', plural: 'Weekend Puzzlers', habit: 'Saturday and Sunday' },
   no_peeking: { name: 'The No-Peeker', plural: 'No-Peekers', habit: 'skips the box picture' },
-  event_regular: { name: 'The Event Regular', plural: 'Event Regulars', habit: 'where puzzlers meet' },
+  event_regular: { name: 'The Event Regular', plural: 'Event Regulars', habit: 'often at events' },
   zen: { name: 'The Zen Puzzler', plural: 'Zen Puzzlers', habit: 'no clock needed' },
   steady: { name: 'The Metronome', plural: 'Metronomes', habit: 'month after month' },
-  team_player: { name: 'The Team Player', plural: 'Team Players', habit: 'better together' },
+  team_player: { name: 'The Team Player', plural: 'Team Players', habit: 'pairs and teams' },
   marathoner: { name: 'The Marathoner', plural: 'Marathoners', habit: 'goes for the big ones' },
 };
 const KEYS = Object.keys(TYPES) as Key[];
@@ -37,7 +37,7 @@ const COUNTRY: Record<string, string> = { us: 'USA', cz: 'Czechia', se: 'Sweden'
 
 export interface TypeRow { key: Key; n: number; oneIn: number; solves: number; medianSolves: number; brands: number; months: number; med500: number; timed: number; weekend: number; event: number; unboxed: number; group: number; noClock: number; big: number }
 export interface CountryRow { code: string; puzzlers: number; key: Key; n: number; pct: number; overall: number }
-export interface TypesSpec { total: number; totalSolves: number; medianSolves: number; types: TypeRow[]; countries: CountryRow[]; dayOfYear: number; asOf: string; src: string }
+export interface TypesSpec { total: number; totalSolves: number; all: TypeRow; noLean: string[]; deExplorers: number; medianSolves: number; types: TypeRow[]; countries: CountryRow[]; dayOfYear: number; asOf: string; src: string }
 
 /** A country's lean is shown only when it is clear: at least 1.3× the community's share and 2.5 standard errors over it. */
 const LEAN = { lift: 1.3, z: 2.5 };
@@ -47,15 +47,16 @@ export function buildTypesSpec(o: { fresh: boolean }): { spec: TypesSpec; facts:
   const rows = facts['puzzled-personalities'].rows, all = rows.find(r => r.kind === 'all');
   if (!all) throw new Error('puzzled-personalities: no "all" row');
   const total = +all.puzzlers;
-  const types = KEYS.map((key): TypeRow => {
+  const rowOf = (key: string): TypeRow => {
     const r = rows.find(x => x.kind === key);
     if (!r) throw new Error(`puzzled-personalities: no ${key}`);
     if (+r.timed_500_puzzlers < 100) throw new Error(`puzzled-personalities: thin 500 median for ${key}`);
     return {
-      key, n: +r.puzzlers, oneIn: total / +r.puzzlers, solves: +r.solves, medianSolves: Math.round(+r.median_solves), brands: Math.round(+r.median_brands), months: Math.round(+r.median_months),
+      key: key as Key, n: +r.puzzlers, oneIn: total / +r.puzzlers, solves: +r.solves, medianSolves: Math.round(+r.median_solves), brands: Math.round(+r.median_brands), months: Math.round(+r.median_months),
       med500: +r.median_500_min, timed: +r.timed_500_puzzlers, weekend: +r.weekend_pct, event: +r.event_pct, unboxed: +r.unboxed_pct, group: +r.group_pct, noClock: +r.no_clock_pct, big: +r.big_pct,
     };
-  }).sort((a, b) => b.n - a.n);
+  };
+  const types = KEYS.map(rowOf).sort((a, b) => b.n - a.n);
   const best = new Map<string, CountryRow & { lift: number }>();
   for (const r of facts['puzzled-countries'].rows) {
     const n = +r.n, N = +r.puzzlers, p = +r.community_pct / 100, lift = +r.lift;
@@ -68,7 +69,11 @@ export function buildTypesSpec(o: { fresh: boolean }): { spec: TypesSpec; facts:
   const q = facts['puzzled-personalities'].queried_at;
   const asOf = new Date(q).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Prague' });
   const dayOfYear = Math.ceil((Date.parse(q) - Date.parse('2026-01-01T00:00:00Z')) / 86_400_000);
-  return { facts, spec: { total, totalSolves: +all.solves, medianSolves: Math.round(+all.median_solves), types, countries: [...best.values()].sort((a, b) => b.pct - a.pct), dayOfYear, asOf, src: `Data: myspeedpuzzling.com · ${asOf}` } };
+  const de = facts['puzzled-countries'].rows.find(r => r.country === 'de' && r.kind === 'explorer');
+  if (!de) throw new Error('puzzled-countries: no German Explorers (caption)');
+  const deExplorers = +de.pct;
+  const noLean = [...new Set(facts['puzzled-countries'].rows.map(r => r.country))].filter(c => !best.has(c)).map(c => (c === 'gb' ? 'the UK' : COUNTRY[c] ?? c.toUpperCase()));
+  return { facts, spec: { total, all: rowOf('all'), noLean, deExplorers, totalSolves: +all.solves, medianSolves: Math.round(+all.median_solves), types, countries: [...best.values()].sort((a, b) => b.pct - a.pct), dayOfYear, asOf, src: `Data: myspeedpuzzling.com · ${asOf}` } };
 }
 
 // ---------------------------------------------------------------- helpers
@@ -84,20 +89,41 @@ const small = (top: number, inner: string) => `<p class="h-abs" data-qa-small st
 const hot = (t: string) => `<span style="color:var(--c-hot)">${t}</span>`;
 /** Piece colours under the coral icons: sky and indigo, like a checkerboard (brand colours, never white). */
 const fillOf = (p: Piece) => ((p.col + p.row) % 2 ? '#4e54c8' : '#69b3fe');
-const everyDays = (s: TypesSpec) => Math.round(s.dayOfYear / of(s, 'steady').medianSolves);
+/** Centre of a piece's visible body (knobs and bites included), so icons sit in what the eye sees, not in the grid cell. */
+function bodyCentre(p: Piece): [number, number] {
+  const pts = sampleOutline(p.outline);
+  let a = 0, cx = 0, cy = 0;
+  pts.forEach(([x, y], i) => { const [u, w] = pts[(i + 1) % pts.length], k = x * w - u * y; a += k; cx += (x + u) * k; cy += (y + w) * k; });
+  return [cx / (3 * a), cy / (3 * a)];
+}
+const centred = (k: Key, p: Piece, px: number) => { const [x, y] = bodyCentre(p); return icon(k, x - px / 2, y - px / 2, px); };
+const piecePath = (p: Piece, fill: string, edge = 'var(--g-bg)', sw = 4) => `<path d="${p.d}" fill="${fill}" stroke="${edge}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+/** Icons on interlocking pieces (their navy outlines vanish on the navy ground without one). */
+function iconGrid(keys: Key[], cols: number, x: number, y: number, cell: number, seed: number, px = cell * 0.68, shift = 0): string {
+  const rows = Math.ceil(keys.length / cols);
+  const jig = generateJigsaw({ cols, rows, width: cell * cols, height: cell * rows, x, y, seed, tabSize: 0.2 });
+  return svg(jig.pieces.map(p => piecePath(p, (p.col + p.row + shift) % 2 ? '#4e54c8' : '#69b3fe')).join('')) + jig.pieces.map((p, i) => centred(keys[i], p, px)).join('');
+}
+/** One loose piece with two knobs and two bites, cut from the middle of a 3 × 3 puzzle. */
+function loosePiece(k: Key, cx: number, cy: number, cell: number, fill: string, seed = 8): string {
+  const jig = generateJigsaw({ cols: 3, rows: 3, width: cell * 3, height: cell * 3, x: cx - cell * 1.5, y: cy - cell * 1.5, seed, tabSize: 0.2 });
+  return svg(piecePath(jig.pieces[4], fill)) + centred(k, jig.pieces[4], cell * 0.66);
+}
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0] ?? '');
+const under1 = (v: number) => (v > 0 && v < 1 ? 'under 1%' : pc(v));
 
 /** What the typical one of each type did in 2026, with one aside. */
-function portrait(s: TypesSpec, k: Key): { stat: string; what: string; aside: string } {
-  const t = of(s, k);
+function portrait(s: TypesSpec, k: Key): { stat: string; what: string; usual: string; aside: string } {
+  const t = of(s, k), a = s.all;
   switch (k) {
-    case 'explorer': return { stat: `${t.brands} brands`, what: 'in one year', aside: 'The shelf is fine. Stop asking about the shelf.' };
-    case 'weekender': return { stat: pc(t.weekend), what: 'of puzzles on a Saturday or Sunday', aside: 'Monday to Friday is the loading screen.' };
-    case 'no_peeking': return { stat: pc(t.unboxed), what: 'of puzzles without looking at the box', aside: 'Most puzzlers never do it. Box? What box?' };
-    case 'event_regular': return { stat: pc(t.event), what: 'of puzzles at an event', aside: 'Yes, they packed the sorting trays.' };
-    case 'zen': return { stat: pc(t.noClock), what: 'of puzzles without a clock', aside: 'How long did it take? One pot of tea.' };
-    case 'steady': return { stat: `${t.medianSolves} puzzles`, what: `about one every ${everyDays(s)} days`, aside: 'Every single month. Even the busy ones.' };
-    case 'team_player': return { stat: pc(t.group), what: 'of puzzles in a pair or team', aside: 'Will share the table. Not the edge pieces.' };
-    case 'marathoner': return { stat: pc(t.big), what: 'of puzzles with 1000 pieces or more', aside: '“I’ll just finish the sky.” It was 9 pm.' };
+    case 'explorer': return { stat: `${t.brands} brands`, what: 'in one year', usual: `${a.brands}`, aside: 'The shelf is fine. Stop asking about the shelf.' };
+    case 'weekender': return { stat: pc(t.weekend), what: 'of puzzles on a weekend', usual: pc(a.weekend), aside: 'Monday to Friday is the loading screen.' };
+    case 'no_peeking': return { stat: pc(t.unboxed), what: 'without the box picture', usual: under1(a.unboxed), aside: 'The rest of us need that picture.' };
+    case 'event_regular': return { stat: pc(t.event), what: 'of puzzles at an event', usual: under1(a.event), aside: 'Yes, they packed the sorting trays.' };
+    case 'zen': return { stat: pc(t.noClock), what: 'without a clock', usual: under1(a.noClock), aside: 'How long did it take? One pot of tea.' };
+    case 'steady': return { stat: `${t.months} of 12`, what: 'months with a puzzle', usual: `${a.months}`, aside: 'Even the busy ones.' };
+    case 'team_player': return { stat: pc(t.group), what: 'in a pair or team', usual: pc(a.group), aside: 'Will share the table. Not the edge pieces.' };
+    case 'marathoner': return { stat: pc(t.big), what: 'with 1000+ pieces', usual: pc(a.big), aside: '“Just the sky, then bed.” Famous last words.' };
   }
 }
 const FIRST: Key[] = ['explorer', 'weekender', 'no_peeking', 'event_regular'], SECOND: Key[] = ['zen', 'steady', 'team_player', 'marathoner'];
@@ -112,48 +138,50 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     const textBottom = FEED.contentTop + 200 + 40, seam = textBottom + 60 + seamReach().up;
     const head = `<div style="${groundVars(topG)}" data-qa-bg="${topG.bg}">
         <h1 class="h-title" style="top:${FEED.contentTop}px; width:${CW}px; font-size:86px; line-height:1.04">8 kinds of puzzlers. Which one are you?</h1>
-        <p class="h-dek h-abs" style="top:${FEED.contentTop + 200}px; width:${CW - 20}px; font-size:33px">We sorted ${fmtInt(s.total)} of you by how you puzzled in 2026.</p></div>`;
+        <p class="h-dek h-abs" style="top:${FEED.contentTop + 200}px; width:${CW - 20}px; font-size:33px">Puzzled 2026 sorted ${fmtInt(s.total)} of you by your puzzling habits.</p></div>`;
     const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
     const cell = CW / 4, top = seam + seamReach().down + 34;
     const jig = generateJigsaw({ cols: 4, rows: 2, width: CW, height: cell * 2, x: X0, y: top, seed: 12, tabSize: 0.22 });
     const order: Key[] = ['explorer', 'team_player', 'zen', 'steady', 'weekender', 'no_peeking', 'marathoner', 'event_regular'];
     const draw = (p: Piece) => `<path d="${p.d}" fill="${fillOf(p)}" stroke="#222a38" stroke-width="4" stroke-linejoin="round"/>`;
-    const last = jig.pieces.length - 1, px = 138;
-    const spot = (p: Piece) => [X0 + p.col * cell + (cell - px) / 2, top + p.row * cell + (cell - px) / 2] as const;
+    const last = jig.pieces.length - 1, px = 130;
+    const spot = (p: Piece) => { const [cx, cy] = bodyCentre(p); return [cx - px / 2, cy - px / 2] as const; };
     const art = svg(jig.pieces.filter((_, i) => i !== last).map(draw).join(''))
       + jig.pieces.map((p, i) => (i === last ? '' : icon(order[i], ...spot(p), px))).join('');
     const lp = jig.pieces[last], [lx, ly] = spot(lp);
-    const lifted = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${f1(lx + px / 2)}px ${f1(ly + px / 2)}px; transform:translate(16px, 26px) rotate(8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(draw(lp))}${icon(order[last], lx, ly, px)}</div>`;
+    const lifted = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${f1(lx + px / 2)}px ${f1(ly + px / 2)}px; transform:translate(16px, 18px) rotate(8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(draw(lp))}${icon(order[last], lx, ly, px)}</div>`;
     return frame({ ground: baseG.key, kicker: KICKER, idx: [1, N], device: v.device, body: art + lifted, src: `Data: myspeedpuzzling.com · ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
   const split = () => {
-    const top = 352, rh = 99, BX = 570, BW = 290, max = s.types[0].n;
-    const bars = s.types.map((t, i) => `<rect x="${BX}" y="${top + i * rh + 24}" width="${f1((t.n / max) * BW)}" height="36" fill="${i === s.types.length - 1 ? 'var(--c-hot)' : 'var(--c-base)'}"/>`).join('');
+    const cell = 94, top = 384, BX = 590, BW = 290, max = s.types[0].n, last = s.types.length - 1;
+    const bars = s.types.map((t, i) => `<rect x="${BX}" y="${top + i * cell + 28}" width="${f1((t.n / max) * BW)}" height="38" fill="${i === last ? 'var(--c-hot)' : 'var(--c-base)'}"/>`).join('');
     const html = s.types.map((t, i) => {
-      const y = top + i * rh, low = i === s.types.length - 1;
-      return icon(t.key, X0 - 4, y - 2, 86) + at(X0 + 100, y, 370, 34, TYPES[t.key].name.replace('The ', ''), '; font-weight:700; white-space:nowrap')
-        + `<p class="h-abs" style="left:${X0 + 100}px; top:${y + 42}px; width:380px; font-size:30px; color:var(--g-soft); white-space:nowrap">${TYPES[t.key].habit}</p>`
-        + at(BX + (t.n / max) * BW + 18, y + 18, 200, 38, pc(share(t.n, s.total)), `; font-weight:800; white-space:nowrap${low ? '; color:var(--c-hot)' : ''}`);
+      const y = top + i * cell;
+      return at(X0 + 124, y + 8, 370, 34, TYPES[t.key].name.replace('The ', ''), '; font-weight:700; white-space:nowrap')
+        + `<p class="h-abs" style="left:${X0 + 124}px; top:${y + 48}px; width:370px; font-size:30px; line-height:1.15; color:var(--g-soft); white-space:nowrap">${TYPES[t.key].habit}</p>`
+        + at(BX + (t.n / max) * BW + 16, y + 24, 200, 38, pc(share(t.n, s.total)), `; font-weight:800; white-space:nowrap${i === last ? '; color:var(--c-hot)' : ''}`);
     }).join('');
+    const m = of(s, 'marathoner');
     return slide(ctx(2), 'data', {
-      kicker: KICKER, src: s.src, title: 'Most common: the Explorer. Rarest: the Marathoner.',
-      body: svg(bars) + html + small(1150, `${fmtInt(s.total)} puzzlers with 5+ puzzles in 2026. Type = the habit you stand out in most.`),
+      kicker: KICKER, src: `${fmtInt(s.total)} puzzlers with 5+ puzzles in 2026 · data ${s.asOf}`, title: `Rarest of all: the Marathoner, 1 in ${Math.round(m.oneIn)}`,
+      body: at(X0, 326, CW, 31, 'Your type is the habit where you stand out most.', '; color:var(--g-soft)') + svg(bars) + iconGrid(s.types.map(t => t.key), 1, X0, top, cell, 5) + html,
     }).html;
   };
 
   const portraits = (i: number, keys: Key[], title: string) => {
-    const top = 300, gap = 24, cw = (CW - gap) / 2, ch = 408;
+    const top = 284, gap = 20, cw = (CW - gap) / 2, ch = 436;
     const html = keys.map((k, j) => {
-      const x = X0 + (j % 2) * (cw + gap), y = top + Math.floor(j / 2) * (ch + gap), p = portrait(s, k), w = cw - 56;
+      const x = X0 + (j % 2) * (cw + gap), y = top + Math.floor(j / 2) * (ch + gap), p = portrait(s, k), w = cw - 48, name = TYPES[k].name.replace('The ', '');
       return `<div style="position:absolute; left:${f1(x)}px; top:${y}px; width:${f1(cw)}px; height:${ch}px; border-radius:22px; background:var(--g-band)"></div>
-        <div data-qa-bg="#2e3747">${icon(k, x + 22, y + 20, 104)}
-        ${at(x + 138, y + 46, cw - 156, 32, TYPES[k].name.replace('The ', ''), '; font-weight:700')}
-        ${at(x + 28, y + 138, w, 62, p.stat, '; font-weight:800; line-height:1.05; color:var(--c-hot); white-space:nowrap')}
-        ${at(x + 28, y + 210, w, 30, p.what, '; font-weight:600')}
-        ${at(x + 28, y + 304, w + 14, 30, p.aside, '; color:var(--g-soft)')}</div>`;
+        <div data-qa-bg="#2e3747">${loosePiece(k, x + 88, y + 88, 106, j === 0 || j === 3 ? '#69b3fe' : '#4e54c8', 8)}
+        ${at(x + 176, y + (name.includes(' ') ? 48 : 66), cw - 190, 35, name.replace(' ', '<br>'), '; font-weight:700; line-height:1.12')}
+        ${at(x + 26, y + 174, w, 66, p.stat, '; font-weight:800; line-height:1.05; color:var(--c-hot); white-space:nowrap')}
+        ${at(x + 26, y + 248, w, 32, p.what, '; font-weight:700; white-space:nowrap')}
+        ${at(x + 26, y + 290, w, 30, `Typical puzzler: ${p.usual}`, '; color:var(--g-accent); font-weight:600; white-space:nowrap')}
+        ${at(x + 26, y + 344, w, 30, p.aside, '; color:var(--g-soft)')}</div>`;
     }).join('');
-    return slide(ctx(i), 'data', { kicker: KICKER, src: `Typical = the median of each type, 2026 so far · data ${s.asOf}`, title, titleSize: 's', body: html }).html;
+    return slide(ctx(i), 'data', { kicker: KICKER, src: `Typical = the median, 2026 so far · data ${s.asOf}`, title, titleSize: 's', body: html }).html;
   };
 
   const metronome = () => {
@@ -161,43 +189,67 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     const grid = (x: number, hotN: number, seed: number) => generateJigsaw({ cols: 10, rows: 10, width: size, height: size, x, y: top, seed, tabSize: 0.24 }).pieces
       .map((p, i) => `<path d="${p.d}" fill="${i >= 100 - hotN ? 'var(--c-hot)' : 'var(--c-base)'}" stroke="var(--g-bg)" stroke-width="3" stroke-linejoin="round"/>`).join('');
     return slide(ctx(5), 'data', {
-      kicker: KICKER, src: s.src, title: `1 in ${Math.round(t.oneIn)} puzzlers. More than 1 in 4 puzzles.`,
-      body: at(X0, 352, CW, 32, 'That’s the Metronomes. They just keep showing up.') + svg(grid(X0, a, 21) + grid(RX, b, 22))
+      kicker: KICKER, src: s.src, title: `Metronomes: 1 in ${Math.round(t.oneIn)} puzzlers, over 1 in 4 puzzles`,
+      body: at(X0, 352, CW, 32, 'They just keep showing up, month after month.') + svg(grid(X0, a, 21) + grid(RX, b, 22))
         + at(X0, 415, size, 34, `${hot(`${a}%`)} of puzzlers`, '; font-weight:700') + at(RX, 415, size, 34, `${hot(`${b}%`)} of puzzles finished`, '; font-weight:700')
-        + icon('steady', X0 - 6, 926, 150)
+        + loosePiece('steady', X0 + 76, 1000, 118, '#69b3fe')
         + at(X0 + 170, 936, CW - 170, 38, `A typical Metronome: ${hot(`${t.medianSolves} puzzles`)} in 2026 so far. A typical puzzler: ${s.medianSolves}.`, '; font-weight:700')
         + small(1100, `${fmtInt(s.total)} puzzlers with 5+ puzzles in 2026. A pair or team puzzle counts for each of its puzzlers. 1 piece = 1%.`),
     }).html;
   };
 
   const speed = () => {
-    const rows = [...s.types].sort((a, b) => a.med500 - b.med500), top = 350, rh = 82, BX = X0 + 420, BW = X1 - BX - 146, max = rows.at(-1)!.med500;
-    const bars = rows.map((t, i) => `<rect x="${BX}" y="${top + i * rh + 12}" width="${f1((t.med500 / max) * BW)}" height="42" fill="${i === 0 ? 'var(--c-hot)' : 'var(--c-base)'}"/>`).join('');
-    const html = rows.map((t, i) => icon(t.key, X0 - 4, top + i * rh, 66) + at(X0 + 78, top + i * rh + 12, 340, 32, TYPES[t.key].name.replace('The ', ''), '; font-weight:700; white-space:nowrap')
-      + at(BX + (t.med500 / max) * BW + 14, top + i * rh + 10, 130, 36, `${Math.round(t.med500)} min`, `; font-weight:800; white-space:nowrap${i === 0 ? '; color:var(--c-hot)' : ''}`)).join('');
+    const rows = [...s.types].sort((a, b) => a.med500 - b.med500), [m, second] = rows, pack = rows.slice(2);
+    if (m.key !== 'steady' || pack[0].med500 - second.med500 < 5) throw new Error('puzzler-types: the speed slide assumes Metronomes first, one more, then a clear gap');
+    const lo = 62, hi = 86, AX0 = X0 + 20, AX1 = X1 - 20, axis = 850, xOf = (v: number) => AX0 + ((v - lo) / (hi - lo)) * (AX1 - AX0);
+    const p0 = xOf(pack[0].med500), p1 = xOf(pack.at(-1)!.med500), mid = (p0 + p1) / 2, cell = 112, mx = xOf(m.med500), sx = xOf(second.med500);
+    const line = `<line x1="${AX0}" x2="${AX1}" y1="${axis}" y2="${axis}" stroke="var(--c-context)" stroke-width="4"/>`
+      + [65, 70, 75, 80, 85].map(v => `<line x1="${f1(xOf(v))}" x2="${f1(xOf(v))}" y1="${axis}" y2="${axis + 14}" stroke="var(--c-context)" stroke-width="4"/>`).join('')
+      + `<line x1="${f1(mx)}" x2="${f1(mx)}" y1="520" y2="${axis}" stroke="var(--c-hot)" stroke-width="5"/><circle cx="${f1(mx)}" cy="${axis}" r="13" fill="var(--c-hot)"/>`
+      + `<line x1="${f1(sx)}" x2="${f1(sx)}" y1="740" y2="${axis}" stroke="var(--g-ink)" stroke-width="5"/><circle cx="${f1(sx)}" cy="${axis}" r="13" fill="var(--g-ink)"/>`
+      + `<line x1="${f1(p0)}" x2="${f1(p1)}" y1="${axis}" y2="${axis}" stroke="var(--g-ink)" stroke-width="12"/>`
+      + pack.map(t => `<circle cx="${f1(xOf(t.med500))}" cy="${axis}" r="11" fill="var(--g-ink)"/>`).join('');
+    const ax = xOf(s.all.med500), avg = `<line x1="${f1(ax)}" x2="${f1(ax)}" y1="${axis - 46}" y2="${axis}" stroke="var(--c-cool)" stroke-width="4" stroke-dasharray="8 6"/>`;
+    const ticks = [65, 70, 75, 80, 85].map(v => `<p class="h-abs" data-qa-small style="left:${f1(xOf(v) - 60)}px; top:${axis + 20}px; width:120px; text-align:center; font-size:26px; color:var(--g-soft)">${v}${v === 65 ? ' min' : ''}</p>`).join('');
+    const min = (t: TypeRow) => `${Math.round(t.med500)}`;
     return slide(ctx(6), 'data', {
-      kicker: KICKER, src: s.src, title: 'Median 500-piece time: the Metronomes again',
-      body: svg(bars) + html + at(X0, top + 8 * rh + 18, CW, 36, `Our guess: practice. And the Zen Puzzlers only start the clock when they feel like it.`, '; font-weight:700')
-        + small(1126, `Solo 500s in 2026, each puzzle's best time. Each puzzler's median, then the median of the type.`),
+      kicker: KICKER, src: s.src, title: `Fastest median 500: the Metronomes, ${min(m)} min`,
+      body: svg(line + avg) + ticks + `<p class="h-abs" style="left:${f1(ax - 190)}px; top:${axis - 88}px; width:200px; text-align:right; font-size:30px; line-height:1.1; color:var(--g-accent); font-weight:600">all of us: ${Math.round(s.all.med500)}</p>`
+        + loosePiece('steady', mx, 450, 124, '#69b3fe') + at(mx + 92, 402, 280, 36, 'Metronome', '; font-weight:700') + at(mx + 92, 444, 280, 48, `${min(m)} min`, '; font-weight:800; color:var(--c-hot)')
+        + loosePiece('event_regular', sx, 680, 104, '#4e54c8') + at(sx + 78, 626, 140, 32, 'Event<br>Regular', '; font-weight:700; line-height:1.1') + at(sx + 78, 700, 150, 36, `${min(second)} min`, '; font-weight:800')
+        + iconGrid(pack.map(t => t.key), 3, mid - cell * 1.5 + 14, 536, cell, 14, 72)
+        + at(mid - 180 + 14, 778, 360, 36, `${min(pack[0])}–${min(pack.at(-1)!)} min`, '; font-weight:800; text-align:center')
+        + at(X0, 918, CW, 30, pack.map(t => `${TYPES[t.key].name.replace('The ', '')} ${min(t)}`).join(' · '), '; color:var(--g-soft)')
+        + at(X0, 1010, CW, 36, `Our guess: ${m.medianSolves} puzzles in a year is good practice.`, '; font-weight:700')
+        + small(1090, `Solo 500s in 2026, ${fmtInt(s.all.timed)} puzzlers with 3 or more. Each puzzler's median (best time per puzzle), then the median of the type.`),
     }).html;
   };
 
   const countries = () => {
-    const top = 352, rows = s.countries, rh = Math.min(92, 760 / rows.length);
-    const html = rows.map((c, i) => {
-      const y = top + i * rh;
-      return `<img src="${flagUrl(c.code)}" alt="" style="position:absolute; left:${X0}px; top:${f1(y + 8)}px; width:56px; height:56px">`
-        + at(X0 + 76, y + 2, 240, 34, COUNTRY[c.code] ?? c.code.toUpperCase(), '; font-weight:700; white-space:nowrap')
-        + `<p class="h-abs" data-qa-small style="left:${X0 + 76}px; top:${f1(y + 42)}px; width:240px; font-size:24px; color:var(--g-soft); white-space:nowrap">${fmtInt(c.puzzlers)} puzzlers</p>`
-        + icon(c.key, X0 + 316, y, 72) + at(X0 + 402, y + 15, 280, 34, TYPES[c.key].plural, '; font-weight:700; white-space:nowrap')
-        + at(X0 + 676, y + 8, 110, 46, pc(c.pct), '; font-weight:800; color:var(--c-hot); text-align:right; white-space:nowrap')
-        + at(X0 + 798, y + 18, 100, 30, pc(c.overall), '; color:var(--g-soft); text-align:right; white-space:nowrap');
+    const [a, b, ...rest] = s.countries, cw = (CW - 20) / 2, hTop = 276, hh = 252, cell = 72, top = 594;
+    const hero = (c: CountryRow, x: number, seed: number) => {
+      const jig = generateJigsaw({ cols: 2, rows: 1, width: 216, height: 108, x: x + 24, y: hTop + 24, seed, tabSize: 0.2 }), [fx, fy] = bodyCentre(jig.pieces[0]);
+      return `<div style="position:absolute; left:${f1(x)}px; top:${hTop}px; width:${f1(cw)}px; height:${hh}px; border-radius:22px; background:var(--g-band)"></div>${svg(piecePath(jig.pieces[0], '#69b3fe', '#2e3747') + piecePath(jig.pieces[1], '#4e54c8', '#2e3747'))}
+        <img src="${flagUrl(c.code)}" alt="" style="position:absolute; left:${f1(fx - 34)}px; top:${f1(fy - 34)}px; width:68px; height:68px">${centred(c.key, jig.pieces[1], 70)}
+        <div data-qa-bg="#2e3747">${at(x + 258, hTop + 44, cw - 270, 62, pc(c.pct), '; font-weight:800; color:var(--c-hot); line-height:1.05')}
+        ${at(x + 24, hTop + 146, cw - 40, 33, `${COUNTRY[c.code]}: ${TYPES[c.key].plural}`, '; font-weight:700; white-space:nowrap')}
+        ${at(x + 24, hTop + 192, cw - 40, 30, `vs ${pc(c.overall)} of all of us`, '; color:var(--g-soft); white-space:nowrap')}</div>`;
+    };
+    const html = rest.map((c, i) => {
+      const y = top + i * cell;
+      return `<img src="${flagUrl(c.code)}" alt="" style="position:absolute; left:${X0}px; top:${f1(y + 12)}px; width:48px; height:48px">`
+        + at(X0 + 66, y + 15, 240, 33, COUNTRY[c.code] ?? c.code.toUpperCase(), '; font-weight:700; white-space:nowrap')
+        + at(X0 + 402, y + 15, 280, 33, TYPES[c.key].plural, '; font-weight:700; white-space:nowrap')
+        + at(X0 + 660, y + 9, 110, 42, pc(c.pct), '; font-weight:800; color:var(--c-hot); text-align:right; white-space:nowrap')
+        + at(X0 + 790, y + 17, 100, 30, pc(c.overall), '; color:var(--g-soft); text-align:right; white-space:nowrap');
     }).join('');
     return slide(ctx(7), 'data', {
       kicker: KICKER, src: s.src, title: 'Does your country have a type?', titleSize: 's',
-      body: `<p class="h-abs" data-qa-small style="left:${X0 + 626}px; top:${top - 46}px; width:160px; font-size:26px; color:var(--g-soft); text-align:right">There</p>
-        <p class="h-abs" data-qa-small style="left:${X0 + 786}px; top:${top - 46}px; width:112px; font-size:26px; color:var(--g-soft); text-align:right">All of us</p>` + html
-        + small(1126, 'The type each country leans to most. Countries with 100+ puzzlers who have a type; the UK and France are a healthy mix.'),
+      body: hero(a, X0, 4) + hero(b, X0 + cw + 20, 4)
+        + `<p class="h-abs" data-qa-small style="left:${X0 + 560}px; top:${top - 40}px; width:210px; font-size:26px; color:var(--g-soft); text-align:right">In country</p>
+        <p class="h-abs" data-qa-small style="left:${X0 + 750}px; top:${top - 40}px; width:150px; font-size:26px; color:var(--g-soft); text-align:right">All of us</p>`
+        + iconGrid(rest.map(c => c.key), 1, X0 + 312, top, cell, 6) + html
+        + small(1114, `The type that stands out most against all of us. From ${fmtInt(Math.min(...s.countries.map(c => c.puzzlers)))} (${COUNTRY[[...s.countries].sort((x, y) => x.puzzlers - y.puzzlers)[0].code]}) to ${fmtInt(Math.max(...s.countries.map(c => c.puzzlers)))} puzzlers (USA). No clear lean yet: ${list(s.noLean)}.`),
     }).html;
   };
 
@@ -207,32 +259,32 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     const order: Array<Key | 'you'> = ['explorer', 'weekender', 'no_peeking', 'event_regular', 'you', 'zen', 'steady', 'team_player', 'marathoner'];
     const path = (p: Piece, fill: string) => `<path d="${p.d}" fill="${fill}" stroke="#222a38" stroke-width="4" stroke-linejoin="round"/>`;
     const art = svg(jig.pieces.map((p, i) => (order[i] === 'you' ? '' : path(p, fillOf(p)))).join(''))
-      + jig.pieces.map((p, i) => (order[i] === 'you' ? '' : icon(order[i] as Key, left + p.col * cell + (cell - 124) / 2, top + p.row * cell + (cell - 124) / 2, 124))).join('');
-    const you = jig.pieces[4], cx = left + size / 2, cy = top + size / 2;
-    const me = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${cx}px ${cy}px; transform:translate(6px, -10px) rotate(-8deg) scale(1.08); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(path(you, '#ec726f'))}
-      <p data-qa-bg="#ec726f" style="position:absolute; left:${cx - 62}px; top:${cy - 14}px; width:150px; text-align:center; font-size:50px; line-height:1.1; font-weight:800; color:#1d2433">You?</p></div>`;
+      + jig.pieces.map((p, i) => (order[i] === 'you' ? '' : centred(order[i] as Key, p, 112))).join('');
+    const you = jig.pieces[4], [ux, uy] = bodyCentre(you), cx = left + size / 2, cy = top + size / 2;
+    const me = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${cx}px ${cy}px; transform:translate(0, -8px) rotate(-8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(path(you, '#ec726f'))}
+      <p data-qa-bg="#ec726f" style="position:absolute; left:${f1(ux - 75)}px; top:${f1(uy - 27)}px; width:150px; text-align:center; font-size:46px; line-height:1.1; font-weight:800; color:#1d2433">You?</p></div>`;
     return slide(ctx(8), 'data', {
-      kicker: KICKER, src: s.src, title: 'Which one are you?', titleSize: 's',
-      body: art + me + at(X0, 972, CW, 38, `Find yours: ${hot('profile menu → Puzzled 2026')}`, '; font-weight:700')
-        + at(X0, 1032, CW, 32, 'You get a type after 5 finished puzzles this year.', '; color:var(--g-soft)')
-        + at(X0, 1096, CW, 36, 'Send this to your puzzle buddy and guess theirs.', '; font-weight:700'),
+      kicker: KICKER, src: s.src, title: 'So, which one are you?', titleSize: 's',
+      body: art + me + at(X0, 962, CW, 32, 'Find yours on myspeedpuzzling.com:', '; font-weight:600') + at(X0, 1004, CW, 42, hot('profile menu → Puzzled 2026'), '; font-weight:800')
+        + at(X0, 1064, CW, 30, 'You get a type after 5 finished puzzles this year.', '; color:var(--g-soft)')
+        + at(X0, 1120, CW, 36, 'Send this to your puzzle buddy and guess theirs.', '; font-weight:700'),
     }).html;
   };
 
-  return [cover(), split(), portraits(3, FIRST, 'A typical year for…'), portraits(4, SECOND, '…and for the other four'), metronome(), speed(), countries(), close()];
+  return [cover(), split(), portraits(3, FIRST, 'A typical 2026, type by type'), portraits(4, SECOND, 'Four more types, same year'), metronome(), speed(), countries(), close()];
 }
 
 export function typesAlt(s: TypesSpec): string[] {
-  const t = of(s, 'steady'), list = (ks: Key[]) => ks.map(k => { const p = portrait(s, k); return `${TYPES[k].name}: ${p.stat} ${p.what}. ${p.aside}`; }).join(' ');
+  const t = of(s, 'steady'), lines = (ks: Key[]) => ks.map(k => { const p = portrait(s, k); return `${TYPES[k].name}: ${p.stat} ${p.what} (typical puzzler: ${p.usual}). ${p.aside}`; }).join(' ');
   return [
-    `Cover: 8 kinds of puzzlers. Which one are you? We sorted ${fmtInt(s.total)} of you by how you puzzled in 2026. Eight blue and indigo puzzle pieces, each with an icon: a price tag, three people, a lotus, a calendar, a sofa, a crossed-out eye, a mountain and a trophy. The last piece is lifted.`,
+    `Cover: 8 kinds of puzzlers. Which one are you? Puzzled 2026 sorted ${fmtInt(s.total)} of you by your puzzling habits. Eight blue and indigo puzzle pieces, each with an icon: a price tag, three people, a lotus, a calendar, a sofa, a crossed-out eye, a mountain and a trophy. The last piece is lifted.`,
     `How common each type is among ${fmtInt(s.total)} puzzlers with 5 or more puzzles in 2026: ${s.types.map(x => `${TYPES[x.key].name} ${pc(share(x.n, s.total))} (${TYPES[x.key].habit})`).join(', ')}.`,
-    `A typical year for the first four types. ${list(FIRST)}`,
-    `A typical year for the other four types. ${list(SECOND)}`,
+    `A typical year for the first four types. ${lines(FIRST)}`,
+    `A typical year for the other four types. ${lines(SECOND)}`,
     `Metronomes are 1 in ${Math.round(t.oneIn)} puzzlers but finished more than 1 in 4 puzzles. Two puzzles of 100 pieces: ${Math.round(share(t.n, s.total))} coral pieces for their share of puzzlers, ${Math.round(share(t.solves, s.totalSolves))} for their share of puzzles finished. A typical Metronome finished ${t.medianSolves} puzzles in 2026 so far, a typical puzzler ${s.medianSolves}.`,
-    `Median solo 500-piece time by type: ${[...s.types].sort((a, b) => a.med500 - b.med500).map(x => `${TYPES[x.key].name.replace('The ', '')} ${Math.round(x.med500)} min`).join(', ')}. Our guess: practice.`,
-    `The type each country leans to, with its share there and among all of us: ${s.countries.map(c => `${COUNTRY[c.code]} ${TYPES[c.key].plural} ${pc(c.pct)} vs ${pc(c.overall)}`).join(', ')}. The UK and France are a healthy mix.`,
-    'Which one are you? Nine puzzle pieces: eight with the type icons and a coral one in the middle that says "You?". Find your type in your profile menu, Puzzled 2026. You get a type after 5 finished puzzles this year. Send this to your puzzle buddy and guess theirs.',
+    `Median solo 500-piece time by type: ${[...s.types].sort((a, b) => a.med500 - b.med500).map(x => `${TYPES[x.key].name.replace('The ', '')} ${Math.round(x.med500)} min`).join(', ')}. Our guess: ${t.medianSolves} puzzles in a year is good practice.`,
+    `The type that stands out most in each country, with its share there and among all of us: ${s.countries.map(c => `${COUNTRY[c.code]} ${TYPES[c.key].plural} ${pc(c.pct)} vs ${pc(c.overall)}`).join(', ')}. No clear lean yet: ${list(s.noLean)}.`,
+    'So, which one are you? Nine puzzle pieces: eight with the type icons and a coral one in the middle that says "You?". Find yours on myspeedpuzzling.com: profile menu, Puzzled 2026. You get a type after 5 finished puzzles this year. Send this to your puzzle buddy and guess theirs.',
   ];
 }
 
@@ -241,11 +293,11 @@ export function typesCaption(s: TypesSpec): string {
   return [
     `There are 8 kinds of jigsaw puzzlers, and the rarest is the Marathoner: 1 in ${Math.round(m.oneIn)} 🧩`,
     '',
-    `Puzzled 2026 gave ${fmtInt(s.total)} of you a puzzle personality, so we counted them all. The most common is the Explorer, 1 in ${Math.round(e.oneIn)}: a typical one has tried ${e.brands} brands this year.`,
+    `Puzzled 2026 gave ${fmtInt(s.total)} of you a puzzle personality, so we counted them all. The most common is the Explorer (${pc(share(e.n, s.total))}): a typical one has tried ${e.brands} brands this year.`,
     '',
-    `Metronomes puzzle every month. They are ${pc(share(t.n, s.total))} of puzzlers, finished ${pc(share(t.solves, s.totalSolves))} of the puzzles and have the fastest median 500-piece time: ${Math.round(t.med500)} minutes. Our guess is practice.`,
+    `Metronomes puzzle every month. They are ${pc(share(t.n, s.total))} of puzzlers, finished ${pc(share(t.solves, s.totalSolves))} of the puzzles and have the fastest median 500-piece time: ${Math.round(t.med500)} minutes. Our guess: ${t.medianSolves} puzzles in a year is good practice.`,
     '',
-    `Countries lean too. ${pc(c('us').pct)} of puzzlers in the USA are Explorers, and ${pc(c('cz').pct)} in Czechia are No-Peekers, who puzzle without looking at the box.`,
+    `Countries lean too. ${pc(c('us').pct)} of puzzlers in the USA are Explorers, in Germany just ${pc(s.deExplorers)}. And ${pc(c('cz').pct)} in Czechia are No-Peekers, who skip the box picture more often than most.`,
     '',
     'Which one are you, and does it fit? Find yours in your profile menu → Puzzled 2026.',
     '',

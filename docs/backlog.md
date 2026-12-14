@@ -6,11 +6,13 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **App launch carousel** (`2026-12-14-app-launch`): waiting for the owner's OK; then publish, schedule the +24 h / +48 h checks, pin
-      advice, Story 1 with the link sticker (owner, by hand). Puzzler types stays Tue 15 Dec 18:30.
+- [ ] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
+      `check-app-launch-24` Tue 15 Dec 22:55, `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict) → `content/reports/2026-12-14-app-launch-check-*.md`.
+- [ ] App launch, owner: Story 1 by hand with the link sticker (then schedule its check for +22 h); pin the carousel in place of the
+      postcard quiz. Temporary exception to the evergreen rule (1537 lending, "Android in testing"): swap it for the Android launch post.
 - [ ] App launch, next (each needs its own draft and OK): Story 2 "What's crooked?" Wed 16 Dec, "MISSING" ~Sat 19 Dec, 25 Dec post, the
       loud second launch when Android is out (`docs/ideas/app-launch.md`).
-- [ ] App launch, owner: app link in the bio (`/get-app?from=instagram`), the 20 s founders' clip or table footage, the Smart App
+- [ ] App launch, owner (bio link done 14 Dec): the 20 s founders' clip or table footage, the Smart App
       Banner and `APP_STORE_PROVIDER_TOKEN` with the app session, featuring nomination in App Store Connect.
 - [ ] **Advent knock-knock Reel PUBLISHED Thu 10 Dec 18:56** (https://www.instagram.com/reel/DgxvQjlxEJl/; owner: share it to
       the Story by hand; checks `check-2026-12-11-reel-advent-24` **done** Fri 11 Dec 18:56

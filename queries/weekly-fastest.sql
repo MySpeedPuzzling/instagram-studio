@@ -21,6 +21,6 @@ best AS (
   ORDER BY t.player_id, pz.pieces_count, t.seconds_to_solve),
 known AS (
   SELECT b.* FROM best b
-  WHERE (SELECT count(*) FROM (SELECT 1 FROM puzzle_solving_time x WHERE x.player_id = b.player_id AND x.seconds_to_solve > 0 LIMIT 5) y) = 5),
+  WHERE (SELECT count(*) FROM (SELECT 1 FROM puzzle_solving_time x WHERE x.player_id = b.player_id AND NOT x.suspicious AND x.seconds_to_solve > 0 LIMIT 5) y) = 5),
 r AS (SELECT *, row_number() OVER (PARTITION BY pieces ORDER BY seconds) AS rk FROM known)
 SELECT player_id, player, country, pieces, seconds, first_attempt, puzzle, brand, image, ig_handle FROM r WHERE rk <= 3 ORDER BY pieces, seconds;

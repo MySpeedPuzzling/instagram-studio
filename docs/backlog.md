@@ -8,8 +8,10 @@ Updated 2026-10-17.
 
 - [ ] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
       `check-app-launch-24` Tue 15 Dec 22:55, `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict) → `content/reports/2026-12-14-app-launch-check-*.md`.
-- [ ] App launch, owner: Story 1 by hand with the link sticker (then schedule its check for +22 h); pin the carousel in place of the
-      postcard quiz. Temporary exception to the evergreen rule (1537 lending, "Android in testing"): swap it for the Android launch post.
+- [ ] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` Tue 15 Dec 21:25 →
+      `content/reports/2026-12-14-app-launch-story-check-22h.md`.
+- [ ] App launch carousel **pinned** 14 Dec (advice: in place of the postcard quiz). Temporary exception to the evergreen rule (1537
+      lending, "Android in testing"): swap it for the Android launch post.
 - [ ] App launch, next (each needs its own draft and OK): Story 2 "What's crooked?" Wed 16 Dec, "MISSING" ~Sat 19 Dec, 25 Dec post, the
       loud second launch when Android is out (`docs/ideas/app-launch.md`).
 - [ ] App launch, owner (bio link done 14 Dec): the 20 s founders' clip or table footage, the Smart App

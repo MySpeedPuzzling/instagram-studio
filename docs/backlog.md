@@ -230,6 +230,11 @@ Updated 2026-10-17.
       a sticker-free version through `publish.ts` right after the carousel ("link in bio" in the frame).
 - [ ] Owner: ep. 8 comments: like the 😍 and the no-text comment; optionally like the artist's 07:35 reply. Idea: that
       long-time puzzler turned puzzle artist could feature in an artist-pages post (ask first).
+- [ ] **Weekly ep. 9** (`2026-12-14-weekly-rc1`): owner's OK, then publish through the publisher; the owner posts the Story
+      by hand with the link sticker. Judge the send line at +48 h (drop it if sends stay near 0.4 %).
+- [ ] Weekly ideas from the ep. 9 review: a cropped app screenshot on "New in the app" (the only slide without a visual),
+      a season line of weekly solves on the hours slide, the median solo 1000 on the fastest-1000s slide.
+- [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.
 - [ ] Send line `send-to-puzzle-partner`: keep it one more episode (ep. 9), then judge on two data points.
 - [x] **Ep. 8 PUBLISHED Mon 7 Dec ~15:50** (https://www.instagram.com/p/DgprpG9juld/). Checks `check-weekly8-24` Tue 8 Dec 15:55, `check-weekly8-48` Wed 9 Dec 16:00. Owner: post `stories/story-1-sound.mp4` tonight with the link sticker; tag Marina by hand if wanted (@ilovepuzzle_ refused). Lesson: run `check-tags.ts` before handing a draft over, not only before publishing.
 - [x] **Ep. 8 drafted 7 Dec** (`2026-12-07-weekly-rc1`, 10 slides by owner call, music BR8 B s303 proposed): owner reviews slides, caption and the 3 beds; publish ~15–17:00, then post the Story the same evening (send line test: `cta: send-to-puzzle-partner`). Ideas from the review not done: wrap long puzzle names, 9000-piece box as a hero, "where do you land" median ruler.

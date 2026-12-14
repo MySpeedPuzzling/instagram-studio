@@ -4,10 +4,12 @@
 -- The week before is counted like for like: only results logged by this time last week (now() - 7 days), so both weeks
 -- had the same time to collect late-logged solves (without it the comparison week had two weeks of backfills and a
 -- flat week read as -3.3 %; 2026-10-26).
+-- Same filters as weekly-days (logged since the week began), so the daily bars add up to the total (week 50: 7363 vs 7368).
+-- personal_bests counts moments, not people: one puzzler can set several.
 -- Private profiles excluded from every column: results, new puzzlers and personal-best moments (player.is_private; 2026-10-13).
 WITH w AS (SELECT date_trunc('week', now()) - interval '7 days' AS start, date_trunc('week', now()) AS stop),
 t AS (
-  SELECT CASE WHEN t.finished_at >= w.start THEN 'last' WHEN t.tracked_at < now() - interval '7 days' THEN 'previous' END AS wk, t.player_id, p.pieces_count
+  SELECT CASE WHEN t.finished_at >= w.start AND t.tracked_at >= w.start THEN 'last' WHEN t.finished_at < w.start AND t.tracked_at < now() - interval '7 days' THEN 'previous' END AS wk, t.player_id, p.pieces_count
   FROM puzzle_solving_time t JOIN player pl ON pl.id = t.player_id JOIN puzzle p ON p.id = t.puzzle_id, w
   WHERE NOT t.suspicious AND NOT pl.is_private AND t.tracked_at >= w.start - interval '7 days' AND t.finished_at >= w.start - interval '7 days' AND t.finished_at < w.stop
     AND (p.hide_until IS NULL OR p.hide_until <= now())),

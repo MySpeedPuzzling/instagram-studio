@@ -38,5 +38,24 @@
       "where": "Events",
       "source": "#608 (+1233/−29), #606 (+1327/−56); merged Sat 5 Dec; everyone"
     }
+  ],
+  "2026-12-07": [
+    {
+      "title": "The Home feed",
+      "text": "Home now shows fresh finishes from the people you follow and the whole community.",
+      "source": "git (app-news agent) 2026-12-14: home feed for everybody, old Home removed; merged Wed 9 Dec; everyone"
+    },
+    {
+      "title": "Applause and comments",
+      "text": "Applaud a finish or write a comment under it, and see who applauded yours.",
+      "where": "Any result, or right in the feed",
+      "source": "on for everybody Fri 11 Dec; signed in, opt-outs in the settings"
+    },
+    {
+      "title": "Tips and questions",
+      "text": "Ask about a puzzle and people who solved it get your question. Or leave a tip.",
+      "where": "Puzzle page → Tips and questions",
+      "source": "Puzzle Q&A on for everybody Fri 11 Dec, #781 (your questions and tips) 12 Dec; signed in to ask, guests read"
+    }
   ]
 }

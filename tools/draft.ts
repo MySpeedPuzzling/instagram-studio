@@ -70,7 +70,7 @@ const weekly = (rc: string, segments: Segment[], coverStyle: 'stats' | 'boxes' =
   return {
     stories,
     id: `${monday}-weekly-${rc}`, title: `The Weekly Numbers, ep. ${episode} (${rc})`, pillar: 'data', format: 'carousel',
-    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart },
+    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart, cta: 'send-to-puzzle-partner' },
     userTags: weeklyTags(spec), facts, slides, alt: weeklyAlt(spec), caption: weeklyCaption(spec), captionPillar: 'carousel',
     searchPhrases: ['puzzling', 'puzzle'], properNouns: weeklyNames(spec),
   };

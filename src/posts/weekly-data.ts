@@ -107,8 +107,11 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
   // Shown: the best-known puzzle whose record fell, then the two biggest cuts among the 8 best-known (ep. 7 review: a
   // 3-second record was a weak example). Rows stay in best-known order.
   const recOk = rec.filter(r => r.puzzle_id && r.player_id && !blocked.has(r.player_id) && plainName(r.player ?? '')).slice(0, 8);
-  const gain = (r: { seconds: string; prev_seconds: string }) => num(r.prev_seconds) - num(r.seconds);
-  const recPick = new Set([recOk[0], ...recOk.slice(1).sort((a, b) => gain(b) - gain(a)).slice(0, 2)].filter(Boolean));
+  const gain = (r: Record<string, string>) => num(r.prev_seconds) - num(r.seconds);
+  // One piece count on the board (times of mixed sizes don't compare) and one row per holder, while there are enough (ep. 9 review: one puzzler held two of the three rows).
+  const recPick = new Set(recOk.slice(0, 1)), byGain = recOk.slice(1).sort((a, b) => Number(b.pieces === recOk[0].pieces) - Number(a.pieces === recOk[0].pieces) || gain(b) - gain(a));
+  for (const r of byGain) if (recPick.size < 3 && ![...recPick].some(x => x.player_id === r.player_id)) recPick.add(r);
+  for (const r of byGain) if (recPick.size < 3) recPick.add(r);
   const recRows = recOk.filter(r => recPick.has(r));
   const appNews: AppNews[] = (() => {
     try { return (JSON.parse(readFileSync(join(ROOT, 'editorial/app-news.json'), 'utf8'))[t.week_start] ?? []) as AppNews[]; } catch { return []; }

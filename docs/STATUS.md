@@ -2,7 +2,7 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~19:05, unattended +24 h check of TV clip C4 "sorting", Trial Reel,
+`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~19:25): Weekly Numbers ep. 9 (week 50) drafted, waiting for the owner's OK** (`2026-12-14-weekly-rc1`, 10 slides, all photo tags ok, send line for the last time, Story with last week's BR8-B bed in `stories/story-1-sound.mp4`). Three-model review applied. Template fixes that stay: totals use the daily filter (the bars now add up to the cover), "N personal bests" counts bests, not people, an event named "test" is skipped, the fastest boards name only puzzlers with 5+ timed solves, records board = one piece count and one row per holder, pieces under the names on slide 5, the ep. 8 caption wording moved into the template. **Before that (Mon 14 Dec ~19:05, unattended +24 h check of TV clip C4 "sorting", Trial Reel,
 `content/reports/2026-12-13-reel-tv-c4-sort-check-24h.md`):** reach **257 at +24.0 h = our best Trial so far** (C1 191,
 C3 153, C2 122 at the same age; 0.26× the feed Reel median ~989). **Still growing** (+49 in the last 1.9 h), which no
 earlier clip did at this age. But skip 57 % (worst of the four clips), avg watch 4.7 s of ~17 s, 4 likes, 0

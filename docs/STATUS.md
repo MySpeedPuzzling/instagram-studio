@@ -2,7 +2,14 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~17:15, unattended +48 h check of TV clip C2 "sky", Trial Reel,
+`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~19:05, unattended +24 h check of TV clip C4 "sorting", Trial Reel,
+`content/reports/2026-12-13-reel-tv-c4-sort-check-24h.md`):** reach **257 at +24.0 h = our best Trial so far** (C1 191,
+C3 153, C2 122 at the same age; 0.26× the feed Reel median ~989). **Still growing** (+49 in the last 1.9 h), which no
+earlier clip did at this age. But skip 57 % (worst of the four clips), avg watch 4.7 s of ~17 s, 4 likes, 0
+comments/sends/saves; no clear sign of graduation (owner: check "shared to followers" and views by source in the app).
+Just short of the suggested ~300 Trial bar; C5 (Tue 19:00) and C6 (Thu 19:00) go out as the owner decided. Next `-48`
+Tue 15 Dec 19:03 (stop rule). No new comments. Followers 2755. Weekly ep. 9 still not published at 19:04, no draft folder.
+**Before that (Mon 14 Dec ~17:15, unattended +48 h check of TV clip C2 "sky", Trial Reel,
 `content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`):** ended at **123 reach at +48.0 h, the weakest TV clip** (C1
 193, C3 154); day 2 added +1, 0 likes/comments/sends/saves, avg watch 8.3 s of 27 s, skip 37.6 %, no sign of graduation.
 Third clip in a row under ~600; the stop rule had triggered on Sunday and the owner decided on 14 Dec that C5 (Tue 19:00)

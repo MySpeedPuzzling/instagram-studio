@@ -2,6 +2,13 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV clip C4 "sorting" (Trial Reel) at +24 h (2026-12-14; report `content/reports/2026-12-13-reel-tv-c4-sort-check-24h.md`)
+- **Best Trial so far, with a hard number as the hook:** 257 at +24 h (C1 191, C3 153, C2 122) and still growing (+49 in
+  the last 1.9 h), the first Trial to do that at this age. n = 1, a hunch; read the +48 h check before relying on it.
+- **Reach among strangers isn't interest:** it has the highest skip rate of the four clips (57 %), avg watch 4.7 s of
+  ~17 s, 4 likes and 0 comments, sends and saves.
+- Hunch: the title gave the whole answer in frame 0, so there was no reason to stay. Hold the number back next time.
+
 ## TV clip C2 "sky" (Trial Reel) at +48 h (2026-12-14; report `content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`)
 - **For our Trials, the first day is the whole result:** C2 ended at 123 (day 2 +1; C3 +1, C1 +2). Third clip in a row
   (n = 3).

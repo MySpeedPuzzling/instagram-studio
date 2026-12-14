@@ -99,9 +99,10 @@ Updated 2026-10-17.
       graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` **done** Mon 14 Dec 17:11
       (`content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`: **123**, day 2 +1, still 0 interactions, not graduated;
       third clip in a row under ~600, rule already overridden by the owner for C5/C6; no pin change). No more C2 checks.
-      **C4** published Sun 13 Dec 19:03 (https://www.instagram.com/reel/Dg5emSuojqr/); checks `-24` Mon 14 Dec 19:03,
-      `-48` Tue 15 Dec 19:03 (three minutes after C5's slot). Early read at +22.1 h: **208**, the first Trial over 200
-      (115 at +13 h), skip 55 %, avg watch 4.8 s.
+      **C4** published Sun 13 Dec 19:03 (https://www.instagram.com/reel/Dg5emSuojqr/). **C4 checks:** `-24` **done** Mon
+      14 Dec 19:04 (`content/reports/2026-12-13-reel-tv-c4-sort-check-24h.md`: **257**, best Trial so far and still
+      growing, +49 in the last 1.9 h; skip 57 %, avg watch 4.7 s of ~17 s; 4 likes, 0 comments/sends/saves, no clear sign
+      of graduation); `-48` Tue 15 Dec 19:03 (three minutes after C5's slot; stop rule).
 - [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): approved, scheduled Tue 15 Dec 18:30; the publisher refreshes the
       data from 09:30 and schedules the `-24` / `-48` checks. If it is held (notification), look at the refreshed numbers.
       After it is out: pin verdict at +48 h, one-tap Story share by the owner.
@@ -120,7 +121,12 @@ Updated 2026-10-17.
       2026 Reel median from 834 to 809 on 13 Dec). Also split Trial Reels from feed Reels (feed only: ~955, n = 12), and
       skip or flag false zeros from the API (14 Dec 07:20: reach 0 with 1587 views on the gift Reel).
 - [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, C2 +1, pile Trial +5), so for future
-      Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
+      Trials a +24 h check plus a later graduation look is enough; drop the +48 h check. *Wait for C4's `-48` first: it was
+      still growing at +24 h (257), the first exception.*
+- [ ] Owner, C4 in the app: **shared to followers?** (would explain the growth since ~17:00), views by source, follows and
+      profile visits, retention at ~3 / 4.4 / 13 s.
+- [ ] Trial Reel idea from C4: a number hook travels, but the title gave away the answer (avg watch 4.7 s). Next time ask
+      "How fast…?" over the action and show the time at the end.
 - [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line
       (153). Recommended: let them run (no cost to followers, the stop rule acts Sunday with C1's +48 h). To hold: set
       `2026-12-12-reel-tv-c2-sky` / `2026-12-13-reel-tv-c4-sort` back from `scheduled` to `approved`. Also: is ~600 at

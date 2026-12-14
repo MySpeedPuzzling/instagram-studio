@@ -211,7 +211,8 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
     const slides = typesSlides(HOUSE, spec);
     activateVariant(undefined);
     return {
-      id: `${new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })}-puzzler-types`, title: '8 kinds of puzzlers. Which one are you?', pillar: 'did-you-know', format: 'carousel',
+      id: '2026-12-13-puzzler-types', // fixed: a data refresh on another day stays the same draft
+      title: '8 kinds of puzzlers. Which one are you?', pillar: 'did-you-know', format: 'carousel',
       tags: { series: 'puzzled-2026', slot: 'weekend-did-you-know', mechanic: 'identity+comparison+send-a-friend', template: 'puzzler-types', style: 'H4' },
       facts, slides, alt: typesAlt(spec), caption: typesCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzlers', '500-piece'], properNouns: ['Puzzled 2026', 'Explorer', 'Explorers', 'Marathoner', 'Metronomes', 'No-Peekers', 'Czechia'],

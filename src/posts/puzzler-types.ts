@@ -15,7 +15,9 @@ import {
 } from '../design/house.ts';
 import { escapeHtml as h, fmtInt } from '../design/page.ts';
 import { flagUrl } from '../design/svg.ts';
-import { generateJigsaw, sampleOutline, type Piece } from '../pieces/jigsaw.ts';
+import { DISC, fitAll, roomiestCut, type Fit, type Hull } from '../pieces/fit.ts';
+import { generateJigsaw, type Piece } from '../pieces/jigsaw.ts';
+import HULLS from '../../assets/puzzled-types/hulls.json' with { type: 'json' };
 
 export const POST = 'fun-types';
 const KICKER = 'Puzzled 2026 · The eight types';
@@ -89,25 +91,21 @@ const small = (top: number, inner: string) => `<p class="h-abs" data-qa-small st
 const hot = (t: string) => `<span style="color:var(--c-hot)">${t}</span>`;
 /** Piece colours under the coral icons: sky and indigo, like a checkerboard (brand colours, never white). */
 const fillOf = (p: Piece) => ((p.col + p.row) % 2 ? '#4e54c8' : '#69b3fe');
-/** Centre of a piece's visible body (knobs and bites included), so icons sit in what the eye sees, not in the grid cell. */
-function bodyCentre(p: Piece): [number, number] {
-  const pts = sampleOutline(p.outline);
-  let a = 0, cx = 0, cy = 0;
-  pts.forEach(([x, y], i) => { const [u, w] = pts[(i + 1) % pts.length], k = x * w - u * y; a += k; cx += (x + u) * k; cy += (y + w) * k; });
-  return [cx / (3 * a), cy / (3 * a)];
-}
-const centred = (k: Key, p: Piece, px: number) => { const [x, y] = bodyCentre(p); return icon(k, x - px / 2, y - px / 2, px); };
+const hull = (k: Key) => HULLS[k] as Hull;
+/** Free space kept between an icon and every edge of its piece, as a share of the piece (owner, 2026-12-14: no icon may touch a knob or bite). */
+const GAP = 0.09;
+const fitted = (k: Key, f: Fit) => icon(k, f.x - f.px / 2, f.y - f.px / 2, f.px);
 const piecePath = (p: Piece, fill: string, edge = 'var(--g-bg)', sw = 4) => `<path d="${p.d}" fill="${fill}" stroke="${edge}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-/** Icons on interlocking pieces (their navy outlines vanish on the navy ground without one). */
-function iconGrid(keys: Key[], cols: number, x: number, y: number, cell: number, seed: number, px = cell * 0.68, shift = 0): string {
+/** Icons on interlocking pieces (their navy outlines vanish on the navy ground without one), in the cut that gives them the most room. */
+function iconGrid(keys: Key[], cols: number, x: number, y: number, cell: number, cellW = cell, max = cell * 0.68): string {
   const rows = Math.ceil(keys.length / cols);
-  const jig = generateJigsaw({ cols, rows, width: cell * cols, height: cell * rows, x, y, seed, tabSize: 0.2 });
-  return svg(jig.pieces.map(p => piecePath(p, (p.col + p.row + shift) % 2 ? '#4e54c8' : '#69b3fe')).join('')) + jig.pieces.map((p, i) => centred(keys[i], p, px)).join('');
+  const { jig, fits } = roomiestCut({ cols, rows, width: cellW * cols, height: cell * rows, x, y, tabSize: 0.15 }, j => j.pieces, keys.map(hull), max, cell * GAP);
+  return svg(jig.pieces.map(p => piecePath(p, fillOf(p))).join('')) + fits.map((f, i) => fitted(keys[i], f)).join('');
 }
-/** One loose piece with two knobs and two bites, cut from the middle of a 3 × 3 puzzle. */
+/** One loose piece with two knobs and two bites, cut from the middle of a 3 × 3 puzzle; all eight icons share one size. */
 function loosePiece(k: Key, cx: number, cy: number, cell: number, fill: string, seed = 8): string {
-  const jig = generateJigsaw({ cols: 3, rows: 3, width: cell * 3, height: cell * 3, x: cx - cell * 1.5, y: cy - cell * 1.5, seed, tabSize: 0.2 });
-  return svg(piecePath(jig.pieces[4], fill)) + centred(k, jig.pieces[4], cell * 0.66);
+  const p = generateJigsaw({ cols: 3, rows: 3, width: cell * 3, height: cell * 3, x: cx - cell * 1.5, y: cy - cell * 1.5, seed, tabSize: 0.145 }).pieces[4];
+  return svg(piecePath(p, fill)) + fitted(k, fitAll(KEYS.map(() => p), KEYS.map(hull), cell * 0.66, cell * GAP)[KEYS.indexOf(k)]);
 }
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0] ?? '');
 const under1 = (v: number) => (v > 0 && v < 1 ? 'under 1%' : pc(v));
@@ -141,15 +139,14 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
         <p class="h-dek h-abs" style="top:${FEED.contentTop + 200}px; width:${CW - 20}px; font-size:33px">Puzzled 2026 sorted ${fmtInt(s.total)} of you by your puzzling habits.</p></div>`;
     const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
     const cell = CW / 4, top = seam + seamReach().down + 34;
-    const jig = generateJigsaw({ cols: 4, rows: 2, width: CW, height: cell * 2, x: X0, y: top, seed: 12, tabSize: 0.22 });
     const order: Key[] = ['explorer', 'team_player', 'zen', 'steady', 'weekender', 'no_peeking', 'marathoner', 'event_regular'];
     const draw = (p: Piece) => `<path d="${p.d}" fill="${fillOf(p)}" stroke="#222a38" stroke-width="4" stroke-linejoin="round"/>`;
-    const last = jig.pieces.length - 1, px = 130;
-    const spot = (p: Piece) => { const [cx, cy] = bodyCentre(p); return [cx - px / 2, cy - px / 2] as const; };
+    const { jig, fits } = roomiestCut({ cols: 4, rows: 2, width: CW, height: cell * 2, x: X0, y: top, tabSize: 0.19 }, j => j.pieces, order.map(hull), 140, cell * GAP);
+    const last = jig.pieces.length - 1;
     const art = svg(jig.pieces.filter((_, i) => i !== last).map(draw).join(''))
-      + jig.pieces.map((p, i) => (i === last ? '' : icon(order[i], ...spot(p), px))).join('');
-    const lp = jig.pieces[last], [lx, ly] = spot(lp);
-    const lifted = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${f1(lx + px / 2)}px ${f1(ly + px / 2)}px; transform:translate(16px, 18px) rotate(8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(draw(lp))}${icon(order[last], lx, ly, px)}</div>`;
+      + fits.map((f, i) => (i === last ? '' : fitted(order[i], f))).join('');
+    const lp = jig.pieces[last], lf = fits[last];
+    const lifted = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${f1(lf.x)}px ${f1(lf.y)}px; transform:translate(16px, 18px) rotate(8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(draw(lp))}${fitted(order[last], lf)}</div>`;
     return frame({ ground: baseG.key, kicker: KICKER, idx: [1, N], device: v.device, body: art + lifted, src: `Data: myspeedpuzzling.com · ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
@@ -165,7 +162,7 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     const m = of(s, 'marathoner');
     return slide(ctx(2), 'data', {
       kicker: KICKER, src: `${fmtInt(s.total)} puzzlers with 5+ puzzles in 2026 · data ${s.asOf}`, title: `Rarest of all: the Marathoner, 1 in ${Math.round(m.oneIn)}`,
-      body: at(X0, 326, CW, 31, 'Your type is the habit where you stand out most.', '; color:var(--g-soft)') + svg(bars) + iconGrid(s.types.map(t => t.key), 1, X0, top, cell, 5) + html,
+      body: at(X0, 326, CW, 31, 'Your type is the habit where you stand out most.', '; color:var(--g-soft)') + svg(bars) + iconGrid(s.types.map(t => t.key), 1, X0, top, cell, 106) + html,
     }).html;
   };
 
@@ -174,7 +171,7 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     const html = keys.map((k, j) => {
       const x = X0 + (j % 2) * (cw + gap), y = top + Math.floor(j / 2) * (ch + gap), p = portrait(s, k), w = cw - 48, name = TYPES[k].name.replace('The ', '');
       return `<div style="position:absolute; left:${f1(x)}px; top:${y}px; width:${f1(cw)}px; height:${ch}px; border-radius:22px; background:var(--g-band)"></div>
-        <div data-qa-bg="#2e3747">${loosePiece(k, x + 88, y + 88, 106, j === 0 || j === 3 ? '#69b3fe' : '#4e54c8', 8)}
+        <div data-qa-bg="#2e3747">${loosePiece(k, x + 81, y + 90, 110, j === 0 || j === 3 ? '#69b3fe' : '#4e54c8', 8)}
         ${at(x + 176, y + (name.includes(' ') ? 48 : 66), cw - 190, 35, name.replace(' ', '<br>'), '; font-weight:700; line-height:1.12')}
         ${at(x + 26, y + 174, w, 66, p.stat, '; font-weight:800; line-height:1.05; color:var(--c-hot); white-space:nowrap')}
         ${at(x + 26, y + 248, w, 32, p.what, '; font-weight:700; white-space:nowrap')}
@@ -217,7 +214,7 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
       body: svg(line + avg) + ticks + `<p class="h-abs" style="left:${f1(ax - 190)}px; top:${axis - 88}px; width:200px; text-align:right; font-size:30px; line-height:1.1; color:var(--g-accent); font-weight:600">all of us: ${Math.round(s.all.med500)}</p>`
         + loosePiece('steady', mx, 450, 124, '#69b3fe') + at(mx + 92, 402, 280, 36, 'Metronome', '; font-weight:700') + at(mx + 92, 444, 280, 48, `${min(m)} min`, '; font-weight:800; color:var(--c-hot)')
         + loosePiece('event_regular', sx, 680, 104, '#4e54c8') + at(sx + 78, 626, 140, 32, 'Event<br>Regular', '; font-weight:700; line-height:1.1') + at(sx + 78, 700, 150, 36, `${min(second)} min`, '; font-weight:800')
-        + iconGrid(pack.map(t => t.key), 3, mid - cell * 1.5 + 14, 536, cell, 14, 72)
+        + iconGrid(pack.map(t => t.key), 3, mid - cell * 1.5 + 14, 536, cell)
         + at(mid - 180 + 14, 778, 360, 36, `${min(pack[0])}–${min(pack.at(-1)!)} min`, '; font-weight:800; text-align:center')
         + at(X0, 918, CW, 30, pack.map(t => `${TYPES[t.key].name.replace('The ', '')} ${min(t)}`).join(' · '), '; color:var(--g-soft)')
         + at(X0, 1010, CW, 36, `Our guess: ${m.medianSolves} puzzles in a year is good practice.`, '; font-weight:700')
@@ -227,10 +224,11 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
 
   const countries = () => {
     const [a, b, ...rest] = s.countries, cw = (CW - 20) / 2, hTop = 276, hh = 252, cell = 72, top = 594;
-    const hero = (c: CountryRow, x: number, seed: number) => {
-      const jig = generateJigsaw({ cols: 2, rows: 1, width: 216, height: 108, x: x + 24, y: hTop + 24, seed, tabSize: 0.2 }), [fx, fy] = bodyCentre(jig.pieces[0]);
+    const flagK = 0.86, flagHull: Hull = DISC.map(([u, w]) => [0.5 + (u - 0.5) * flagK, 0.5 + (w - 0.5) * flagK]);
+    const hero = (c: CountryRow, x: number) => {
+      const { jig, fits: [flag, type] } = roomiestCut({ cols: 2, rows: 1, width: 220, height: 108, x: x + 24, y: hTop + 24, tabSize: 0.16 }, j => j.pieces, [flagHull, hull('no_peeking')], 78, 108 * GAP), fpx = flag.px * flagK;
       return `<div style="position:absolute; left:${f1(x)}px; top:${hTop}px; width:${f1(cw)}px; height:${hh}px; border-radius:22px; background:var(--g-band)"></div>${svg(piecePath(jig.pieces[0], '#69b3fe', '#2e3747') + piecePath(jig.pieces[1], '#4e54c8', '#2e3747'))}
-        <img src="${flagUrl(c.code)}" alt="" style="position:absolute; left:${f1(fx - 34)}px; top:${f1(fy - 34)}px; width:68px; height:68px">${centred(c.key, jig.pieces[1], 70)}
+        <img src="${flagUrl(c.code)}" alt="" style="position:absolute; left:${f1(flag.x - fpx / 2)}px; top:${f1(flag.y - fpx / 2)}px; width:${f1(fpx)}px; height:${f1(fpx)}px">${fitted(c.key, type)}
         <div data-qa-bg="#2e3747">${at(x + 258, hTop + 44, cw - 270, 62, pc(c.pct), '; font-weight:800; color:var(--c-hot); line-height:1.05')}
         ${at(x + 24, hTop + 146, cw - 40, 33, `${COUNTRY[c.code]}: ${TYPES[c.key].plural}`, '; font-weight:700; white-space:nowrap')}
         ${at(x + 24, hTop + 192, cw - 40, 30, `vs ${pc(c.overall)} of all of us`, '; color:var(--g-soft); white-space:nowrap')}</div>`;
@@ -245,22 +243,24 @@ export function typesSlides(v: Variant, s: TypesSpec): string[] {
     }).join('');
     return slide(ctx(7), 'data', {
       kicker: KICKER, src: s.src, title: 'Does your country have a type?', titleSize: 's',
-      body: hero(a, X0, 4) + hero(b, X0 + cw + 20, 4)
+      body: hero(a, X0) + hero(b, X0 + cw + 20)
         + `<p class="h-abs" data-qa-small style="left:${X0 + 560}px; top:${top - 40}px; width:210px; font-size:26px; color:var(--g-soft); text-align:right">In country</p>
         <p class="h-abs" data-qa-small style="left:${X0 + 750}px; top:${top - 40}px; width:150px; font-size:26px; color:var(--g-soft); text-align:right">All of us</p>`
-        + iconGrid(rest.map(c => c.key), 1, X0 + 312, top, cell, 6) + html
+        + iconGrid(rest.map(c => c.key), 1, X0 + 300, top, cell, 82) + html
         + small(1114, `The type that stands out most against all of us. From ${fmtInt(Math.min(...s.countries.map(c => c.puzzlers)))} (${COUNTRY[[...s.countries].sort((x, y) => x.puzzlers - y.puzzlers)[0].code]}) to ${fmtInt(Math.max(...s.countries.map(c => c.puzzlers)))} puzzlers (USA). No clear lean yet: ${list(s.noLean)}.`),
     }).html;
   };
 
   const close = () => {
     const cell = 208, size = cell * 3, top = 300, left = (W - size) / 2;
-    const jig = generateJigsaw({ cols: 3, rows: 3, width: size, height: size, x: left, y: top, seed: 8, tabSize: 0.2 });
     const order: Array<Key | 'you'> = ['explorer', 'weekender', 'no_peeking', 'event_regular', 'you', 'zen', 'steady', 'team_player', 'marathoner'];
+    // "You?" is fitted like an icon: the box of the word (120 × 46 at 46 px), so it never runs into the side bites either.
+    const word: Hull = [[0.03, 0.32], [0.97, 0.32], [0.97, 0.68], [0.03, 0.68]];
+    const { jig, fits } = roomiestCut({ cols: 3, rows: 3, width: size, height: size, x: left, y: top, tabSize: 0.19 }, j => j.pieces, order.map(k => (k === 'you' ? word : hull(k))), 128, cell * GAP);
     const path = (p: Piece, fill: string) => `<path d="${p.d}" fill="${fill}" stroke="#222a38" stroke-width="4" stroke-linejoin="round"/>`;
     const art = svg(jig.pieces.map((p, i) => (order[i] === 'you' ? '' : path(p, fillOf(p)))).join(''))
-      + jig.pieces.map((p, i) => (order[i] === 'you' ? '' : centred(order[i] as Key, p, 112))).join('');
-    const you = jig.pieces[4], [ux, uy] = bodyCentre(you), cx = left + size / 2, cy = top + size / 2;
+      + fits.map((f, i) => (order[i] === 'you' ? '' : fitted(order[i] as Key, f))).join('');
+    const you = jig.pieces[4], { x: ux, y: uy } = fits[4], cx = left + size / 2, cy = top + size / 2;
     const me = `<div style="position:absolute; left:0; top:0; width:${W}px; height:${FEED_H}px; transform-origin:${cx}px ${cy}px; transform:translate(0, -8px) rotate(-8deg); filter:drop-shadow(0 18px 18px rgba(8,11,18,.6))">${svg(path(you, '#ec726f'))}
       <p data-qa-bg="#ec726f" style="position:absolute; left:${f1(ux - 75)}px; top:${f1(uy - 27)}px; width:150px; text-align:center; font-size:46px; line-height:1.1; font-weight:800; color:#1d2433">You?</p></div>`;
     return slide(ctx(8), 'data', {

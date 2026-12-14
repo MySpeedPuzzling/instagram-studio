@@ -2,7 +2,8 @@
 
 MySpeedPuzzling is on the App Store since Mon 14 Dec 2026 (version 1.0). Android is with Google for review; the owner expects
 2–3 weeks. Covers, slides and Stories to look at: lab **APP1** (`node lab/app-launch/run.ts`,
-`/content/labs/APP1/`). Status: proposal, nothing approved or scheduled.
+`/content/labs/APP1/`). **Owner, 14 Dec:** cover A1, out as soon as it's ready, big push waits for Android, no footage for now. The
+carousel is drafted (`2026-12-14-app-launch`, builder `src/posts/app-launch.ts`); the later posts are proposals.
 
 ## The idea in one paragraph
 
@@ -28,7 +29,7 @@ All n = 1–3: hunches.
 
 | When | What | Goal |
 |---|---|---|
-| Tue 15 Dec 18:30 | **Launch carousel** "Puzzlers, we have an app." (8 slides) + Story with a link sticker. The puzzler types carousel moves to Thu 17 Dec 18:30 | installs, sends |
+| Mon 14 Dec, late evening | **Launch carousel** "Puzzlers, we have an app." (8 slides), right after the owner's OK, + Story with a link sticker. The puzzler types carousel stays Tue 15 Dec 18:30 | installs, sends |
 | Wed 16 Dec | **Story "Got the app? What's crooked?"** One-reply ask: a sentence or a screenshot | bug reports, first ratings later |
 | Sat 19 Dec | **"MISSING"**: funny-facts carousel on lending (`lending-now`: ~1500 puzzles out on loan). "Send this to whoever still has yours" | sends |
 | Mon 21 Dec | Weekly ep. 10: the app on "New in the app", with what we already fixed ("you said, we fixed") | trust |
@@ -75,7 +76,10 @@ The gift vouchers end 20 Dec, so no app post on that weekend except "MISSING".
 - Write "iPhone" and "App Store", never "iOS". Use Apple's badge unchanged, once per slide, never tilted or animated. Our own plain
   phone, no drawn iPhone.
 - No jokes about Google while it reviews us. No "best", no "free", no prices.
-- **Say what needs a membership:** lending and predicted times do. Timing, collection, wish list and the picker don't.
+- **Say what needs a membership** (checked 14 Dec against the store text and the code): charts and detailed statistics, predicted
+  times, lending, achievements and the **Scan shortcut** (it opens Multiscan, members only) do. Timing, the stopwatch, leaderboards,
+  the database, events, the collection, the wish list and the picker don't. The 25 Dec "Scan the box" post needs this too: the
+  single scan when adding a time or searching is open to everyone (check before drafting).
 - Screens come from the app repo's store captures: accounts that agreed for the store, or made-up people. Ask before a real player's
   screen is the main picture of a post.
 - Numbers fresh on the day.

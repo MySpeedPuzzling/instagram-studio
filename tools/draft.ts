@@ -14,6 +14,7 @@
 //   node tools/draft.ts piece-clubs               # Funny fact: Piece Cruncher clubs (10k / 100k / 500k / 1M / 2M pieces placed)
 //   node tools/draft.ts puzzler-types             # Puzzled 2026: the eight puzzler types across the community
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
+//   node tools/draft.ts app-launch                # The app is on the App Store: "Puzzlers, we have an app."
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -38,6 +39,7 @@ import { buildTeamSpec, teamAlt, teamCaption, teamSlides } from '../src/posts/te
 import { buildClubSpec, clubAlt, clubCaption, clubSlides } from '../src/posts/piece-clubs.ts';
 import { buildTypesSpec, typesAlt, typesCaption, typesSlides } from '../src/posts/puzzler-types.ts';
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
+import { appAlt, appCaption, appSlides, appStory, buildAppSpec } from '../src/posts/app-launch.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
 import { ROOT } from '../src/render/server.ts';
@@ -245,6 +247,22 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       tags: { series: 'feature-launch', slot: 'sunday-launch', mechanic: 'call-to-action+humour+send-a-friend', template: 'import-launch', style: 'H4', follows: '2026-11-13-story-spreadsheets' },
       facts, slides, alt: importAlt(spec), caption: importCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['spreadsheet import', 'puzzle collection'], properNouns: ['MySpeedPuzzling', 'Google Sheets', 'Excel', 'MSP', 'SANDBOX'],
+    };
+  },
+  // App launch (owner 2026-12-14): on the App Store, Android with Google. Story 1 is posted by hand (link sticker).
+  'app-launch': async () => {
+    const { spec, facts } = buildAppSpec({ fresh: !process.argv.includes('--cached') });
+    activateVariant(HOUSE);
+    const slides = appSlides(spec), stories = [appStory()];
+    activateVariant(undefined);
+    const box = (x: number, y: number) => [{ username: 'ravensburgerglobal', x, y }];
+    return {
+      id: '2026-12-14-app-launch', // fixed: a data refresh on another day stays the same draft
+      title: 'Puzzlers, we have an app. (App Store launch)', pillar: 'community', format: 'carousel',
+      tags: { series: 'feature-launch', slot: 'launch-night', mechanic: 'news+humour+send-a-friend', template: 'app-launch', style: 'H4', lab: 'APP1/A1' },
+      userTags: { 3: box(0.4, 0.7), 4: box(0.11, 0.34), 5: box(0.36, 0.68) },
+      facts, slides, stories, alt: appAlt(spec), caption: appCaption(), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzle tracker', 'puzzle tracker'], properNouns: ['MySpeedPuzzling', 'App Store', 'iPhone', 'Android', 'Google'],
     };
   },
   'faster-postcards': async () => {

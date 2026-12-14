@@ -437,3 +437,12 @@ posting, catches up a missed slot when the Mac is back (if the draft allows it, 
 every 18 h) and schedules the +24 h / +48 h checks itself. This is the standard for every approved post with a publish
 time from now on. Unattended Claude still never publishes or replies.
 
+
+## 2026-12-14: the app launch (iPhone live, Android in Google's review)
+
+- **Launch carousel with cover A1** "Puzzlers, we have an app." (lab APP1, `src/posts/app-launch.ts`); it goes out **as soon as it's
+  ready**, right after the owner's OK. The puzzler types carousel keeps its slot (Tue 15 Dec 18:30).
+- **The big push waits for Android:** now only Instagram, the website and a short newsletter item. Facebook groups, Reddit,
+  Discord, clubs and creators when both apps are out.
+- **No footage for now:** carousel and Stories are made from app screens.
+- **The feature request "An android/iPhone app" is marked completed** (owner, 14 Dec; through the app's console command).

@@ -114,7 +114,8 @@ Updated 2026-10-17.
 - [ ] Trial Reel idea from C2: put the question that invites comments on screen in the first seconds (C2 asked at ~21 s,
       the average view ended at ~8 s).
 - [ ] `insights.ts --summary`: leave posts younger than ~24 h out of the medians (C4, 4 min old with reach 0, moved the
-      2026 Reel median from 834 to 809 on 13 Dec).
+      2026 Reel median from 834 to 809 on 13 Dec). Also split Trial Reels from feed Reels (feed only: ~955, n = 12), and
+      skip or flag false zeros from the API (14 Dec 07:20: reach 0 with 1587 views on the gift Reel).
 - [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, pile Trial +5), so for future
       Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
 - [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line

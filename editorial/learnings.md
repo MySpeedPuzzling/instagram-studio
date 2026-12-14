@@ -2,6 +2,22 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly review 2026-12-14 (week 7–13 Dec; report `content/reports/weekly-review-2026-12-14.md`)
+- **Compare feed Reels with feed Reels.** The tool's 2026 Reel median (809) mixes 12 feed Reels with 6 Trial Reels
+  (94–193 reach, strangers only). Feed Reels alone: **about 955**. Against that: TV Reel 1322 (1.38×), Advent 983
+  (1.03×), gift 942 (0.99×). Earlier checks used ~832, so their multiples read a little high.
+- **Weekly Numbers is healthy (n = 8):** typical reach ~1040, and the send rate of eps. 5–8 is ~84 % of eps. 1–4 (redesign
+  line: 75 %). Ep. 8 is the best episode (1450 = 1.30× the carousel median 1117 at +6.7 d), ep. 7 the weakest (526),
+  with the same 10 slides: length isn't what held ep. 7 back.
+- **Send lines didn't lift sends on ep. 8 (0.42 % of reach) or the gift Reel (0.21 %).** n = 2, a hunch.
+- **Questions on Reels: 1 answer across 4 Reels** (Unlucky 13, Owls, Advent, clip C2). Ask on carousels.
+- **TV clips as Trials (n = 4): 114–193 reach whatever the topic** (C4 read at +12 h), 0 comments, 0 sends.
+- **Funny-facts carousels still grow in week 3** (n = 3, a hunch): Teamwork 1610 → 1718 (1.54×), clubs 1095 → 1166.
+- **Followers +27 (~4 a day), up from +15.** +20 of it came after Thursday evening, with 2 feed Reels and the clips out.
+  Cause unknown: the API gives no follows for Reels.
+- **The API can return false zeros** (14 Dec, 07:20: reach 0 on a Reel with 1587 views; zero sends or skip rate on
+  others). Before using a median, compare the pull with the previous one.
+
 ## Advent knock-knock Reel at +48 h (2026-12-12; report `content/reports/2026-12-11-reel-advent-check-48h.md`)
 - **A founders' greeting Reel is a follower Reel: warm, then flat.** 915 reach at +48 h (1.10× the Reel median, level
   with the gift Reel's 900, 1.17× Owls, 0.75× TV); day 2 only +6.6 %, the thinnest tail yet (gift +7.5 %, Owls +9 %,

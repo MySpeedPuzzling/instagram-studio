@@ -56,6 +56,9 @@ export interface PublishPolicy {
   /** Instagram handles of featured players: re-checked on production right before publishing (public profile, not
    *  opted out of rankings, not in do-not-feature); a failed check holds the post for the owner. */
   eligibility_handles?: string[];
+  /** Builder name in tools/draft.ts: on publishing day the publisher re-queries the data and re-renders the slides
+   *  (src/drafts/refresh.ts: same wording, numbers only a little different; anything else holds the post). */
+  refresh?: string;
   /** Extra context for the +24 h / +48 h check prompts. */
   check_note?: string;
 }

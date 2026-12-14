@@ -9,17 +9,20 @@
 //   3. publish_policy.eligibility_handles: each featured player is re-checked on production (read-only role):
 //      public profile, not opted out of rankings, not in content/do-not-feature.json. A failed check holds the draft
 //      (needs_reschedule) for the owner;
+//   (0. publish_policy.refresh, from 9 h before the slot: data that would be over 24 h old at the slot is queried again
+//      and the slides re-rendered by tools/draft.ts --refresh-scheduled; if more than small numbers changed, the draft
+//      is held for the owner with hours to spare;)
 //   4. publish, then schedule the unattended +24 h / +48 h checks (a Story: one check at +22 h, before it expires)
 //      from tools/scheduled/prompts/post-check.txt, and notify the owner.
 //
 //   node tools/scheduled/publisher.ts            # what launchd runs
 //   node tools/scheduled/publisher.ts --dry-run [--now 2026-12-12T09:00:00+01:00]  # what would happen, changes nothing
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runSql } from '../../src/data/db.ts';
 import { addFeedback, listDrafts, loadDraft, saveDraft, transition, type Draft } from '../../src/drafts/model.ts';
-import { publishDraft } from '../../src/publish/publish.ts';
+import { factsAge, publishDraft } from '../../src/publish/publish.ts';
 import { ROOT } from '../../src/render/server.ts';
 import { openStore } from '../../src/store/db.ts';
 
@@ -86,8 +89,29 @@ function scheduleCheck(d: Draft, permalink: string, publishedAt: Date, hours: nu
   return `${name} ${local(at).slice(5, 16).replace('T', ' ')}`;
 }
 
+/** Publishing-day data refresh (publish_policy.refresh). Failures are retried every 25 min until the slot, then the draft is held. */
+const REFRESH_HOURS = 9;
+function refresh(d: Draft, now: Date) {
+  const slot = new Date(d.scheduled_for!), atPublish = slot > now ? slot : now;
+  if (slot.getTime() - now.getTime() > REFRESH_HOURS * 3_600_000 || factsAge(d.id, atPublish).ok) return;
+  if (DRY) { log(`${d.id}: would refresh its data first (${d.publish_policy!.refresh})`); return; }
+  const mark = join(ROOT, `var/scheduled/refresh-failed-${d.id}`);
+  const isDue = slot <= now;
+  if (!isDue && existsSync(mark) && now.getTime() - statSync(mark).mtimeMs < 25 * 60_000) return;
+  const r = spawnSync(process.execPath, [join(ROOT, 'tools/draft.ts'), d.publish_policy!.refresh!, '--id', d.id, '--refresh-scheduled'], { cwd: ROOT, encoding: 'utf8', timeout: 8 * 60_000 });
+  const said = `${r.stdout ?? ''}\n${r.stderr ?? ''}`.split('\n').filter(l => l.trim() && !/ExperimentalWarning|trace-warnings/.test(l)).slice(-3).join(' | ').slice(0, 600);
+  if (r.status === 0) { rmSync(mark, { force: true }); log(`${d.id}: ${said}`); notify(`${d.title}: data refreshed, still on time.`); return; }
+  if (r.status !== 3 && !isDue) { writeFileSync(mark, said); log(`${d.id}: refresh failed, will retry: ${said}`); return; }
+  const held = loadDraft(d.id);
+  transition(held, 'needs_reschedule'); saveDraft(held); rmSync(mark, { force: true });
+  addFeedback(d.id, { author: 'claude', kind: 'comment', text: `background publisher held it, data refresh: ${said}` });
+  log(`${d.id}: HELD, data refresh: ${said}`);
+  notify(`Held ${d.title}: fresh data changed the post. See the review app.`);
+}
+
 async function main() {
   const now = NOW;
+  for (const d of listDrafts().filter(x => x.status === 'scheduled' && x.scheduled_for && x.publish_policy?.refresh)) refresh(d, now);
   const due = listDrafts()
     .filter(d => d.status === 'scheduled' && d.scheduled_for && Date.parse(d.scheduled_for) <= now.getTime())
     .sort((a, b) => Date.parse(a.scheduled_for!) - Date.parse(b.scheduled_for!));

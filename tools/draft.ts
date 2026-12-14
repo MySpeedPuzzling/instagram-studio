@@ -23,7 +23,8 @@ import { query, type QueryResult } from '../src/data/db.ts';
 import { HOUSE, HOUSE_CSS, STICKER_STORY_SAFE, activateVariant } from '../src/design/house.ts';
 import { page } from '../src/design/page.ts';
 import { existsSync } from 'node:fs';
-import { DRAFTS, loadDraft, saveDraft, type Draft } from '../src/drafts/model.ts';
+import { DRAFTS, addFeedback, loadDraft, saveDraft, type Draft } from '../src/drafts/model.ts';
+import { compareWording } from '../src/drafts/refresh.ts';
 import { aboutAlt, aboutSlides, plus, tens } from '../src/posts/about.ts';
 import { buildAboutSpec } from '../src/posts/about-data.ts';
 import { weeklyAlt, weeklyCaption, weeklyNames, weeklySlides, weeklyStories, weeklyTags, type Segment } from '../src/posts/weekly.ts';
@@ -295,7 +296,22 @@ const idArg = process.argv.indexOf('--id');
 if (idArg > 0) b.id = process.argv[idArg + 1];
 // A draft that is scheduled, publishing or published is frozen: only its follow-up Story frames may be re-rendered.
 const frozen = existsSync(join(DRAFTS, b.id, 'draft.yaml')) && ['scheduled', 'publishing', 'published'].includes(loadDraft(b.id).status);
-if (frozen) {
+// --refresh-scheduled (the background publisher, publish_policy.refresh): fresh numbers for an approved, scheduled draft,
+// which stays scheduled. Exit 3 = not the post the owner approved any more: the publisher holds it.
+const refreshing = process.argv.includes('--refresh-scheduled') ? loadDraft(b.id) : undefined;
+const hold = (why: string[]): never => { console.error(`refresh refused: ${why.join('; ')}`); process.exit(3); };
+let moved: string[] = [];
+if (refreshing) {
+  if (refreshing.status !== 'scheduled') hold([`draft is ${refreshing.status}, not scheduled`]);
+  if (refreshing.caption_author === 'human') hold(['the owner wrote the caption, its numbers need a look by hand']);
+  if (refreshing.slides.length !== b.slides.length) hold(['the number of slides changed']);
+  const cmp = compareWording([refreshing.caption, ...refreshing.slides.map(s => s.alt)], [b.caption, ...b.alt]);
+  if (!cmp.ok) hold(cmp.problems);
+  const bad = lintCaption(b.caption, b.captionPillar as Parameters<typeof lintCaption>[1], { searchPhrases: b.searchPhrases, properNouns: b.properNouns }).errors;
+  if (bad.length) hold(bad.map(e => `caption: ${e}`));
+  moved = cmp.moved;
+}
+if (frozen && !refreshing) {
   const r = await createRenderer(join(DRAFTS, b.id));
   try {
     for (const [i, body] of (b.stories ?? []).entries()) {
@@ -327,13 +343,19 @@ const slides = await metered(join(ROOT, 'content/drafts/runs.jsonl'), { draft: b
   } finally { await renderer.close(); }
   return out;
 });
-if (errors.length) { console.error(`QA errors, draft not saved:\n  ${errors.join('\n  ')}`); process.exit(1); }
+if (errors.length) { console.error(`QA errors, draft not saved:\n  ${errors.join('\n  ')}`); process.exit(refreshing ? 3 : 1); }
 if (!b.searchPhrases?.length) console.log('  note: the builder declares no searchPhrases, so the search-phrase check is skipped');
 const lint = lintCaption(b.caption, b.captionPillar as Parameters<typeof lintCaption>[1], { searchPhrases: b.searchPhrases, properNouns: b.properNouns });
 writeFileSync(join(DRAFTS, b.id, 'facts.json'), JSON.stringify(b.facts, null, 1) + '\n');
 const now = new Date().toISOString();
 // Re-running a builder updates the draft: the version goes up, feedback.jsonl stays, and a caption the owner edited
 // (caption_author: human) is never replaced.
+if (refreshing) {
+  saveDraft({ ...refreshing, caption: b.caption, slides, version: refreshing.version + 1 });
+  addFeedback(b.id, { author: 'claude', kind: 'comment', text: `background publisher refreshed the data: ${moved.join('; ') || 'no number changed'}`, version: refreshing.version + 1 });
+  console.log(`draft ${b.id}: refreshed, ${moved.length} numbers moved, still scheduled`);
+  process.exit(0);
+}
 const prev = existsSync(join(DRAFTS, b.id, 'draft.yaml')) ? loadDraft(b.id) : undefined;
 const keepCaption = prev?.caption_author === 'human';
 saveDraft({

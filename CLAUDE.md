@@ -116,7 +116,8 @@ automatically, never on request.
   `src/publish/publish.ts`, so the owner can close Claude Code. Per draft, `publish_policy` in draft.yaml: `catch_up`
   (a missed slot goes out when the Mac is back, 08:00–22:00), `min_gap_hours` (one post per `tags.series`),
   `eligibility_handles` (featured players re-checked on production right before; a failed check holds the draft),
-  `check_note`. After publishing it schedules the +24 h / +48 h checks itself (Story: +22 h) from
+  `check_note`, `refresh` (builder name in `tools/draft.ts`: from 9 h before the slot it re-queries data that would be over
+  24 h old and re-renders; only the approved wording with slightly moved numbers passes, else the draft is held). After publishing it schedules the +24 h / +48 h checks itself (Story: +22 h) from
   `tools/scheduled/prompts/post-check.txt` and notifies the owner. Test with `--dry-run [--now <iso>]`. Log:
   `var/scheduled/publisher.log`. **Use it for every approved post with a publish time**; drafts that need
   stickers or other manual steps stay with the owner.

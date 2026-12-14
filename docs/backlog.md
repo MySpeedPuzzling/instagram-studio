@@ -99,9 +99,10 @@ Updated 2026-10-17.
       graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` Mon 14 Dec 17:11.
       **C4** published Sun 13 Dec 19:03 (https://www.instagram.com/reel/Dg5emSuojqr/); checks `-24` Mon 14 Dec 19:03,
       `-48` Tue 15 Dec 19:03 (three minutes after C5's slot).
-- [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): owner's OK on the slides, caption and slot (proposed Tue 15 Dec
-      18:30). On the day: `node tools/draft.ts puzzler-types` (fresh data), re-check, then schedule through the publisher.
-- [ ] **Owner decision before Tue 15 Dec 19:00: hold C5 and C6?** **The stop rule triggered Sun 13 Dec 19:07** (C3 154,
+- [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): approved, scheduled Tue 15 Dec 18:30; the publisher refreshes the
+      data from 09:30 and schedules the `-24` / `-48` checks. If it is held (notification), look at the refreshed numbers.
+      After it is out: pin verdict at +48 h, one-tap Story share by the owner.
+- [x] **Hold C5 and C6? Owner, 14 Dec: no, both go out as scheduled.** **The stop rule triggered Sun 13 Dec 19:07** (C3 154,
       C1 193 at +48 h), and C2's +24 h (122, no sends, no graduation) didn't meet the condition for continuing. C4's
       +24 h (Mon 19:03) is the last new number before C5: continue only if it passes ~300, gets sends or graduates.
       Recommended: hold C5 (Tue 15) and C6 (Thu 17) by setting

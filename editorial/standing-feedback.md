@@ -13,6 +13,9 @@ How to maintain it:
 
 ## Design
 
+- **A phone or app screen stays whole:** never lay jigsaw cuts over it. One missing piece is fine, and the loose piece carries the
+  picture that is missing. Lead with the app's most striking real screen (the welcome screen's wall of covers), shown big.
+  (owner, 2026-12-14, app launch cover)
 - **Plain zeros, no slashed zero:** digits stay tabular and lining, but `slashed-zero` is off house-wide (it read as Ø or
   code to all three visual reviewers). (owner, 2026-11-29)
 - **Every draft gets a visual review by three AI reviewers before the owner sees it:** look at every rendered slide

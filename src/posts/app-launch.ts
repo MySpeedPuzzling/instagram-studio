@@ -1,13 +1,13 @@
-// App launch (owner 2026-12-14): MySpeedPuzzling is on the App Store, Android is with Google for review. Lab APP1; the owner
+// App launch (owner 2026-12-14): MySpeedPuzzling is on the App Store, Android is in testing and comes next (no date). Lab APP1; the owner
 // picked cover A1 ("we have an app."), "as soon as it's ready", app screens only (no footage), the big push waits for Android.
-//   1 cover       coral poster, the app's live feed cut into a jigsaw, one last piece (with our logo) to go in;
+//   1 cover       coral poster, a big turned phone (whole, never cut) with the real welcome screen, the balloons' piece missing;
 //   2 account     the website and the app as two pieces that fit; sign in and everything is there;
 //   3 shortcuts   press and hold the icon: Add time, Stopwatch, Scan (opens Multiscan: members only), Search; widget, notifications;
 //   4 picker      "What should I solve next?" (works without a membership);
 //   5 prediction  "Will I finish it tonight?" (membership);
 //   6 lending     puzzles out on loan right now (`lending-now`, anonymous total, private profiles out; lending: membership);
 //   7 version 1.0 one crooked piece; ☰ menu → Send feedback;
-//   8 get it      App Store badge, Android in review, "Send this to whoever still has your puzzle."
+//   8 get it      App Store badge, bio link, QR code (joke: it's on the phone you're holding), Android in testing, "Send this to whoever still has your puzzle."
 // What needs a membership was checked 2026-12-14 against the App Store description's Membership section and the app's code.
 // Local inputs (gitignored, content/labs/APP1): cap/*.png = the App Store's own English captures (1320 x 2868, consenting
 // accounts or made-up people), badge.svg = Apple's official badge, unmodified, one per layout, icon.png = the app icon.
@@ -22,6 +22,8 @@ import HULLS from '../../assets/brand/hulls.json' with { type: 'json' };
 
 const ART = '/content/labs/APP1', LOGO = '/assets/brand/speedpuzzling-logo-outline.svg';
 const LOGO_HULL = (HULLS as unknown as Record<string, Hull>)['speedpuzzling-logo-outline'];
+/** https://myspeedpuzzling.com/get-app?from=qr (counted apart from the bio link): qrencode -l M -m 4, dark on white. */
+const QR = '/assets/design/qr-get-app.svg';
 const RATIO = 2868 / 1320, INK = '#1d2433', CORAL = '#ec726f', EDGE = '#1d2431';
 
 export interface AppSpec { lent: number; asOf: string }
@@ -59,6 +61,31 @@ export function phone(o: PhoneOpts): string {
         <img src="${ART}/cap/${o.img}.png" alt="" style="position:absolute; left:0; top:${-s0}px; width:${sw}px; height:${f1(sh)}px; display:block">${cut}${o.dim ? `<div style="position:absolute; inset:0; background:rgba(20,27,38,${o.dim})"></div>` : ''}</div></div>${floating}`;
 }
 
+/** An uncut phone (owner 2026-12-14: "the phone itself should not be puzzled"), one piece of its picture missing. Unclipped and
+ *  turnable: put it inside `stage()`. `hole` is in the capture's own pixels. */
+export interface DeviceOpts { x: number; y: number; w: number; img: string; rot?: number; dim?: number; hole?: Hole }
+export interface Hole { x: number; y: number; size: number }
+const holePiece = (h: Hole) => generateJigsaw({ cols: 3, rows: 3, width: h.size * 3, height: h.size * 3, x: h.x - h.size * 1.5, y: h.y - h.size * 1.5, seed: 136, tabSize: 0.24, jitter: 0.03 }).pieces[4];
+export function device(o: DeviceOpts): string {
+  const b = Math.round(o.w * 0.03), sw = o.w - 2 * b, sh = sw * RATIO, r = o.w * 0.135;
+  const hole = o.hole ? (() => {
+    const d = holePiece(o.hole!).d;
+    return `<svg width="${f1(sw)}" height="${f1(sh)}" viewBox="0 0 1320 2868" style="position:absolute; left:0; top:0"><defs><clipPath id="hole"><path d="${d}"/></clipPath><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+      <path d="${d}" fill="#2b3548"/><g clip-path="url(#hole)"><path d="${d}" fill="none" stroke="#080c13" stroke-width="46" opacity=".75" transform="translate(12 18)" filter="url(#soft)"/></g><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>`;
+  })() : '';
+  return `<div style="position:absolute; left:${o.x}px; top:${o.y}px; width:${o.w}px; height:${f1(sh + 2 * b)}px; transform:rotate(${o.rot ?? 0}deg); border-radius:${f1(r)}px; background:#0f141d; box-shadow:0 0 0 3px #5a6479, 0 26px 70px 0 rgba(6,9,15,.8)">
+    <div style="position:absolute; left:${b}px; top:${b}px; width:${sw}px; height:${f1(sh)}px; border-radius:${f1(r - b)}px; overflow:hidden; background:#fff"><img src="${ART}/cap/${o.img}.png" alt="" style="position:absolute; left:0; top:0; width:${sw}px; height:${f1(sh)}px; display:block">${hole}${o.dim ? `<div style="position:absolute; inset:0; background:rgba(20,27,38,${o.dim})"></div>` : ''}</div></div>`;
+}
+/** Phones stand on the footer rule: everything below it is cut off. */
+export const stage = (bottom: number, html: string) => `<div data-qa-bleed data-qa-overlap-ok aria-hidden="true" style="position:absolute; left:0; top:0; width:${W}px; height:${bottom}px; overflow:hidden">${html}</div>`;
+/** The missing piece with its picture, centred on (cx, cy); `size` is the edge of its body in slide pixels. */
+export function loose(o: { img: string; hole: Hole; cx: number; cy: number; size: number; rot: number }): string {
+  const p = holePiece(o.hole), k = o.size / o.hole.size;
+  return `<svg data-qa-bleed data-qa-overlap-ok width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" style="position:absolute; left:0; top:0; overflow:visible" aria-hidden="true"><defs><clipPath id="loose"><path d="${p.d}"/></clipPath><filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${f1(9 / k)}"/></filter></defs>
+    <g transform="translate(${o.cx} ${o.cy}) rotate(${o.rot}) scale(${k.toFixed(4)}) translate(${f1(-o.hole.x)} ${f1(-o.hole.y)})"><path d="${p.d}" fill="#060a10" opacity=".6" transform="translate(${f1(12 / k)} ${f1(22 / k)})" filter="url(#drop)"/>
+      <g clip-path="url(#loose)"><rect x="${o.hole.x - o.hole.size}" y="${o.hole.y - o.hole.size}" width="${o.hole.size * 2}" height="${o.hole.size * 2}" fill="#fff"/><image href="${ART}/cap/${o.img}.png" x="0" y="0" width="1320" height="2868"/></g><path d="${p.d}" fill="none" stroke="#fff" stroke-width="${f1(6 / k)}" stroke-linejoin="round"/></g></svg>`;
+}
+
 // ---------------------------------------------------------------- shared bits (lab APP1 uses them too)
 export const text = (top: number, size: number, html: string, o: { x?: number; w?: number; color?: string; weight?: number; lh?: number; align?: string } = {}) =>
   `<p class="h-abs" style="left:${o.x ?? X0}px; width:${o.w ?? CW}px; top:${f1(top)}px; margin:0; font-size:${size}px; line-height:${o.lh ?? 1.2}; font-weight:${o.weight ?? 500}; color:${o.color ?? 'var(--g-ink)'}; ${o.align ? `text-align:${o.align};` : ''}">${html}</p>`;
@@ -75,8 +102,10 @@ export function poster(o: { ground?: GroundKey; lines: Array<[text: string, px: 
   const under = `<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${top.bg}"/></svg><div style="${groundVars(top)}" data-qa-bg="${top.bg}">${head}</div>`;
   return frame({ ground: 'navyDeep', kicker: '', device: 'piece', body: o.art(seam), src: o.src, under, noRule: true, headGround: top.key });
 }
-export const coverArt = (img: string) => (seam: number) =>
-  phone({ x: X0, y: seam + 74, w: 500, img, bottom: FEED.footRule, cut: { cols: 4, rows: 9, out: 10 }, float: { dx: 414, dy: 0, rot: 9, scale: 2.1 } });
+/** The hot-air balloons on the welcome screen's wall of covers (px in the capture): the missing piece. */
+export const HOLE: Hole = { x: 452, y: 474, size: 205 };
+/** The cover's art: one big turned phone rising over the seam, its missing piece next to it. */
+export const coverArt = (seam: number) => stage(FEED.footRule, device({ x: 112, y: seam - 10, w: 640, img: 'welcome', rot: -8, hole: HOLE })) + loose({ img: 'welcome-sharp', hole: HOLE, cx: 846, cy: seam + 196, size: 222, rot: 14 });
 
 const RX = 610, RW = X1 - RX, SRC = 'now on the App Store';
 /** A part of a capture (px in the 1320 x 2868 file), lifted out of the phone and shown large. */
@@ -151,7 +180,7 @@ export function crooked(x: number, y: number, cell: number, cols = 5, rows = 3, 
 /** The app's ☰ button, drawn (the glyph isn't in our font). */
 const MENU = `<svg width="38" height="30" viewBox="0 0 38 30" style="display:inline-block; vertical-align:-3px" role="img" aria-label="menu"><path d="M4 5h30M4 15h30M4 25h30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
 
-export const coverSlide = () => poster({ lines: [['Puzzlers,', 104], ['we have an app.', 118]], dek: 'MySpeedPuzzling is on the App Store.', art: coverArt('activity'), src: 'iPhone now, Android next' });
+export const coverSlide = () => poster({ lines: [['Puzzlers,', 104], ['we have an app.', 118]], dek: 'MySpeedPuzzling is on the App Store.', art: coverArt, src: 'iPhone now, Android next' });
 
 /** The carousel; render inside activateVariant(HOUSE). */
 export function appSlides(s: AppSpec): string[] {
@@ -167,43 +196,46 @@ export function appSlides(s: AppSpec): string[] {
     frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: 'version 1.0', body: `${title('It’s version 1.0.<br>Be gentle.', 96)}${crooked(X0, 335, 180)}
       ${text(905, 46, 'We tested it a lot. A piece or two may still sit crooked.', { weight: 700 })}${text(1042, 38, `Found one? Tap ${MENU}, then <b style="color:var(--g-ink)">Send feedback</b>.<br>Or message us here. We read everything.`, { color: 'var(--g-soft)' })}` }),
     frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: 'link in bio', body: `${title('Get it today.', 96)}
-      <img src="${ART}/icon.png" alt="" style="position:absolute; left:${X0}px; top:250px; width:210px; height:210px; border-radius:47px">
-      ${text(268, 52, 'iPhone', { x: 340, w: 650, weight: 800, lh: 1.05 })}${text(279, 38, 'free to download', { x: 548, w: 440, color: 'var(--g-soft)' })}${badge(340, 350, 330)}${text(375, 48, 'Link in bio', { x: 706, w: 284, weight: 800, lh: 1.1, color: 'var(--c-hot)' })}
-      ${text(530, 52, 'Android', { weight: 800, lh: 1.05 })}${text(598, 42, 'It’s with Google for review. We’ll post the day it’s out, and the website works on your phone meanwhile.', { color: 'var(--g-soft)' })}
-      <div class="h-abs" data-qa-bg="${CORAL}" style="top:830px; background:${CORAL}; border-radius:14px; padding:36px 40px 40px; box-sizing:border-box"><p style="margin:0; font-size:60px; font-weight:800; line-height:1.08; color:${INK}">Send this to whoever still has your puzzle.</p><p style="margin:16px 0 0; font-size:38px; font-weight:500; line-height:1.2; color:${INK}">They’ll know why.</p></div>` }),
+      <img src="${ART}/icon.png" alt="" style="position:absolute; left:${X0}px; top:232px; width:164px; height:164px; border-radius:37px">
+      ${text(236, 40, 'MySpeedPuzzling Puzzle Tracker', { x: 284, w: 706, weight: 800, lh: 1.1 })}${badge(284, 299, 290)}
+      ${text(296, 48, 'Link in bio', { x: 604, w: 386, weight: 800, lh: 1.1, color: 'var(--c-hot)' })}${text(354, 32, 'iPhone, free to download', { x: 604, w: 386, color: 'var(--g-soft)' })}
+      <img src="${QR}" alt="QR code to the app" style="position:absolute; left:${X0}px; top:440px; width:290px; height:290px; border-radius:18px; background:#fff">
+      ${text(466, 43, 'Yes, that’s a QR code on the phone you’re holding.', { x: 416, w: 574, weight: 800, lh: 1.12 })}${text(594, 36, 'Show it to a friend. That’s what puzzle friends are for.', { x: 416, w: 574, color: 'var(--g-soft)' })}
+      ${text(768, 44, 'Android', { weight: 800, lh: 1.05 })}${text(824, 36, 'It’s in testing and comes next. We’ll post the day it’s out. Until then, the website works on your phone.', { color: 'var(--g-soft)' })}
+      <div class="h-abs" data-qa-bg="${CORAL}" style="top:944px; background:${CORAL}; border-radius:14px; padding:28px 36px 30px; box-sizing:border-box"><p style="margin:0; font-size:52px; font-weight:800; line-height:1.08; color:${INK}">Send this to whoever still has your puzzle.</p><p style="margin:10px 0 0; font-size:34px; font-weight:500; line-height:1.2; color:${INK}">They’ll know why.</p></div>` }),
   ];
 }
 
 /** Launch Story: the link sticker goes into the empty band under the badge (posted by hand). */
 export const appStory = () => frame({ ground: 'navyDeep', kind: 'story', kicker: '', device: 'piece', src: 'Android is next', body: `<h1 class="h-title" style="top:216px; font-size:118px; line-height:1; letter-spacing:-0.025em; font-weight:800">Puzzlers,<br><span style="color:var(--c-hot)">we have an app.</span></h1>
-  ${phone({ x: X0, y: 510, w: 500, img: 'activity', bottom: 1290, cut: { cols: 4, rows: 9, out: 10 }, float: { dx: 414, dy: 60, rot: 9, scale: 2.1 } })}
+  ${stage(1290, device({ x: 130, y: 530, w: 690, img: 'welcome', rot: -8, hole: HOLE }))}${loose({ img: 'welcome-sharp', hole: HOLE, cx: 838, cy: 800, size: 232, rot: 14 })}
   <div class="h-rule" style="top:1290px"></div>${badge(375, 1330, 330)}` });
 
 export function appAlt(s: AppSpec): string[] {
   return [
-    'Cover on a coral and navy puzzle poster: Puzzlers, we have an app. MySpeedPuzzling is on the App Store. Below, a phone shows the app’s list of the latest speed puzzling times, cut into jigsaw pieces. One piece is missing, and a big coral piece with the MySpeedPuzzling logo waits next to the gap. iPhone now, Android next.',
+    'Cover on a coral and navy puzzle poster: Puzzlers, we have an app. MySpeedPuzzling is on the App Store. A big turned phone shows the app’s welcome screen: a wall of colourful puzzle covers and the line Your puzzles, all in one place. A piece is missing from one cover, and the piece with its hot-air balloons floats next to the phone. iPhone now, Android next.',
     'Same account. Same puzzles. Two big jigsaw pieces fit together: a blue one with a browser window, labelled Website, and a coral one with a phone, labelled App. Both show the MySpeedPuzzling logo. Sign in and it’s all there: your times, photos, collection and people. New here? Look around first, no account needed.',
     'Hold the icon. Start the clock. The app icon with two coral rings around it. Press and hold it for four shortcuts, shown as a column of four puzzle pieces: Add time, Stopwatch, Scan (box after box into your library, members only) and Search. Plus a home screen widget and notifications.',
     'What should I solve next? The app’s picker on a phone has moods like Surprise me, Quick one and Dust off the shelf. Its pick is enlarged: Visiting Paris by Ravensburger, 500 pieces, in your collection. Tell it your mood and it picks a puzzle from your shelf. Then blame the app. No membership needed.',
     'Will I finish it tonight? About 1 hour: your own predicted time, before you open the box. The example is Flower Market, France, 500 pieces by Ravensburger, with the app’s answer enlarged: about 1 hour for you, likely 59 to 65 minutes. “Just one more piece” not included. A membership feature.',
     `Who has that puzzle? ${fmtInt(s.lent)} puzzles are out on loan on MySpeedPuzzling. The app’s list of lent puzzles with one entry enlarged: Market Town Haven, 500 pieces by Ravensburger, lent to Grandma. Grandma, we know it’s you. A membership feature.`,
     'It’s version 1.0. Be gentle. A jigsaw of blue, purple and pink pieces with one coral piece, marked 1.0, sitting crooked in its place. We tested it a lot, but a piece or two may still sit crooked. Found one? Tap the menu in the app, then Send feedback. Or message us here. We read everything.',
-    'Get it today. iPhone: free to download, with the app icon and the Download on the App Store badge. Link in bio. Android: it’s with Google for review. We’ll post the day it’s out, and the website works on your phone meanwhile. Send this to whoever still has your puzzle. They’ll know why.',
+    'Get it today. MySpeedPuzzling Puzzle Tracker, with the app icon and the Download on the App Store badge. Link in bio. iPhone, free to download. A QR code to the app: Yes, that’s a QR code on the phone you’re holding. Show it to a friend. That’s what puzzle friends are for. Android: it’s in testing and comes next. We’ll post the day it’s out. Until then, the website works on your phone. Send this to whoever still has your puzzle. They’ll know why.',
   ].map(a => a.replace(/’/g, "'").replace(/[“”]/g, '"'));
 }
 
 export const appCaption = () => [
   'We have an app 🧩 MySpeedPuzzling, the jigsaw puzzle tracker, is now on the App Store.',
   '',
-  "Time your puzzles, keep your collection in order and let the app pick the next one from your shelf. It's the same account as on the website, so your times are already there when you sign in.",
+  "Keep your collection in order, log your puzzles with or without a timer, and let the app pick the next one from your shelf. It's the same account as on the website, so everything is there when you sign in.",
   '',
-  "This is version 1.0 and we're a small team, so a piece or two may still sit crooked. Tell us in the app (☰ → Send feedback) or message us here. We read everything.",
+  "This is version 1.0 and we're a small team, so a piece or two may still sit crooked. Tell us in the app (☰ → Send feedback) or message us here. We read everything. If you try it, an honest rating in the App Store helps other puzzlers find us.",
   '',
-  "Android puzzlers: your app is with Google for review. We'll post the day it's out, and until then the website works on your phone.",
+  'Android puzzlers: your app is in testing and comes next. Until then, the website works on your phone.',
   '',
-  'Timing, your collection and the picker work without a membership. Charts, predicted times and lending come with one.',
+  'Collection, timing and the picker work without a membership. Charts, predicted times and lending come with one.',
   '',
-  'iPhone link in bio. What should we add first?',
+  'iPhone link in bio, or look for MySpeedPuzzling Puzzle Tracker. What should we add first?',
   '',
   'Boxes on slides 4 to 6: @ravensburgerglobal',
   '',

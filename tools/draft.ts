@@ -259,7 +259,7 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
     return {
       id: '2026-12-14-app-launch', // fixed: a data refresh on another day stays the same draft
       title: 'Puzzlers, we have an app. (App Store launch)', pillar: 'community', format: 'carousel',
-      tags: { series: 'feature-launch', slot: 'launch-night', mechanic: 'news+humour+send-a-friend', template: 'app-launch', style: 'H4', lab: 'APP1/A1' },
+      tags: { series: 'feature-launch', slot: 'launch-night', mechanic: 'news+humour+send-a-friend', template: 'app-launch', style: 'H4', lab: 'APP1/A4' },
       userTags: { 3: box(0.4, 0.7), 4: box(0.11, 0.34), 5: box(0.36, 0.68) },
       facts, slides, stories, alt: appAlt(spec), caption: appCaption(), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzle tracker', 'puzzle tracker'], properNouns: ['MySpeedPuzzling', 'App Store', 'iPhone', 'Android', 'Google'],

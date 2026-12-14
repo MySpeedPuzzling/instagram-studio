@@ -438,11 +438,15 @@ every 18 h) and schedules the +24 h / +48 h checks itself. This is the standard 
 time from now on. Unattended Claude still never publishes or replies.
 
 
-## 2026-12-14: the app launch (iPhone live, Android in Google's review)
+## 2026-12-14: the app launch (iPhone live, Android in closed testing)
 
-- **Launch carousel with cover A1** "Puzzlers, we have an app." (lab APP1, `src/posts/app-launch.ts`); it goes out **as soon as it's
+- **Launch carousel with the A1 words** "Puzzlers, we have an app."; the owner then asked for a whole phone (no jigsaw cuts) and a more
+  striking screen, so the cover is now A4: the real welcome screen on a big turned phone (lab APP1, `src/posts/app-launch.ts`); it goes out **as soon as it's
   ready**, right after the owner's OK. The puzzler types carousel keeps its slot (Tue 15 Dec 18:30).
 - **The big push waits for Android:** now only Instagram, the website and a short newsletter item. Facebook groups, Reddit,
   Discord, clubs and creators when both apps are out.
 - **No footage for now:** carousel and Stories are made from app screens.
 - **The feature request "An android/iPhone app" is marked completed** (owner, 14 Dec; through the app's console command).
+- **QR code with the joke on the last slide** (owner, through the app session): it's on the phone you're holding, show it to a friend.
+  Link `/get-app?from=qr`; the bio link stays the main way.
+- **Android wording:** "in testing and comes next", no date (the app session, 14 Dec: only the Play store page is in review).

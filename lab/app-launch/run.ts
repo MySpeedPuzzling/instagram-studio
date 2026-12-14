@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FEED, GROUNDS, HOUSE, HOUSE_CSS, STICKER_STORY_SAFE, X0, X1, activateVariant, frame } from '../../src/design/house.ts';
 import { escapeHtml as h, fmtInt, page } from '../../src/design/page.ts';
-import { appSlides, appStory, buildAppSpec, coverArt, crooked, phone, poster, text as p } from '../../src/posts/app-launch.ts';
+import { HOLE, appSlides, appStory, buildAppSpec, coverArt, crooked, device, loose, phone, poster, stage, text as p } from '../../src/posts/app-launch.ts';
 import { metered } from '../../src/render/meter.ts';
 import { createRenderer, type FrameKind } from '../../src/render/render.ts';
 import { ROOT } from '../../src/render/server.ts';
@@ -26,10 +26,11 @@ const CORAL = GROUNDS.coral.bg, launch = appSlides(spec);
 const K = ['Slide 2: the website and the app are two pieces that fit; nothing to set up again.', 'Slide 3: what the website can’t do.', 'Slide 4: the picker (works without a membership).', 'Slide 5: predicted time (members).', `Slide 6: lending (members), with the number of puzzles on loan right now (${LENT}).`, 'Slide 7: version 1.0, said out loud. Sets expectations and asks for feedback.', 'Slide 8: where to get it, Android, and who to send it to.'];
 
 const frames: Frame[] = [
-  { id: 'A1', frame: 'feed', note: 'Cover A (recommended): the phone from the Android testers Story comes back, now with the real app on it and one last piece to go in.',
-    html: launch[0] },
-  { id: 'A2', frame: 'feed', note: 'Cover A, other words: for everyone who asked.',
-    html: poster({ lines: [['Is there an app?', 112], ['Now there is.', 112]], dek: 'MySpeedPuzzling is on the App Store.', art: coverArt('picker'), src: 'iPhone now, Android next' }) },
+  ...(([
+    ['A3', 'New (owner: the phone stays whole): the app’s real welcome screen, straight, with the balloons missing.', 60, (s: number) => stage(FEED.footRule, device({ x: X0, y: s + 60, w: 520, img: 'welcome', hole: HOLE })) + loose({ img: 'welcome', hole: HOLE, cx: 812, cy: s + 330, size: 215, rot: 10 })],
+    ['A4', 'The cover: one big turned phone rising over the seam, the balloons next to it.', 60, coverArt],
+    ['A5', 'New: three real screens, the welcome screen in front, the balloons flying in.', 60, (s: number) => stage(FEED.footRule, device({ x: 96, y: s + 120, w: 400, img: 'picker', rot: -11, dim: 0.12 }) + device({ x: 584, y: s + 120, w: 400, img: 'year', rot: 11, dim: 0.12 }) + device({ x: 305, y: s + 20, w: 470, img: 'welcome', hole: HOLE })) + loose({ img: 'welcome', hole: HOLE, cx: 840, cy: s + 440, size: 195, rot: 12 })],
+  ] as Array<[string, string, number, (s: number) => string]>).map(([id, note, gap, art]): Frame => ({ id, frame: 'feed', note, html: poster({ lines: [['Puzzlers,', 104], ['we have an app.', 118]], dek: 'MySpeedPuzzling is on the App Store.', gap, art, src: 'iPhone now, Android next' }) }))),
   { id: 'B1', frame: 'feed', note: 'Cover B: pays off the Advent Reel (“Knock knock… the biggest ones are still coming”). Works best as a Story.',
     html: poster({ lines: [['Knock knock.', 134]], gap: 70, art: s => p(s + 110, 60, 'Who’s there?', { align: 'right', color: 'var(--g-soft)', weight: 600 }) + p(s + 200, 120, 'App.', { weight: 800, lh: 1 }) + p(s + 350, 60, 'App who?', { align: 'right', color: 'var(--g-soft)', weight: 600 }) + p(s + 450, 164, '<span style="white-space:nowrap">App Store.</span>', { weight: 800, lh: 1, color: 'var(--c-hot)' }), src: 'now on iPhone' }) },
   { id: 'C1', frame: 'feed', note: 'Cover C: leads with the puzzler’s own questions (the App Store listing’s angle). Best for people who don’t know MSP yet.',

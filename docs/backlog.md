@@ -6,6 +6,11 @@ Updated 2026-10-17.
 
 ## Now
 
+- [ ] **App launch (iPhone live 14 Dec, Android in review):** owner picks from lab APP1 and the plan in `docs/ideas/app-launch.md`;
+      then draft the carousel with `ig-draft` (three-model review, fresh `lending-now`), move `2026-12-13-puzzler-types` to
+      Thu 17 Dec 18:30 if the owner agrees, and schedule the checks.
+- [ ] App launch, owner: app link in the bio (`/get-app?from=instagram`), the 20 s founders' clip or table footage, the Smart App
+      Banner and `APP_STORE_PROVIDER_TOKEN` with the app session, featuring nomination in App Store Connect.
 - [ ] **Advent knock-knock Reel PUBLISHED Thu 10 Dec 18:56** (https://www.instagram.com/reel/DgxvQjlxEJl/; owner: share it to
       the Story by hand; checks `check-2026-12-11-reel-advent-24` **done** Fri 11 Dec 18:56
       (`content/reports/2026-12-11-reel-advent-check-24h.md`: 858 reach = 1.00× Reel median, 1.03× gift; 6 follower
@@ -230,8 +235,9 @@ Updated 2026-10-17.
       a sticker-free version through `publish.ts` right after the carousel ("link in bio" in the frame).
 - [ ] Owner: ep. 8 comments: like the 😍 and the no-text comment; optionally like the artist's 07:35 reply. Idea: that
       long-time puzzler turned puzzle artist could feature in an artist-pages post (ask first).
-- [ ] **Weekly ep. 9** (`2026-12-14-weekly-rc1`): owner's OK, then publish through the publisher; the owner posts the Story
-      by hand with the link sticker. Judge the send line at +48 h (drop it if sends stay near 0.4 %).
+- [ ] **Weekly ep. 9 PUBLISHED Mon 14 Dec 20:03** (`2026-12-14-weekly-rc1`, https://www.instagram.com/p/Dg8KTxWEVTE/); checks
+      `check-weekly9-24` Tue 15 Dec 20:05, `check-weekly9-48` Wed 16 Dec 20:05; the owner posts the Story by hand with the link
+      sticker. Judge the send line at +48 h (drop it if sends stay near 0.4 %).
 - [ ] Weekly ideas from the ep. 9 review: a cropped app screenshot on "New in the app" (the only slide without a visual),
       a season line of weekly solves on the hours slide, the median solo 1000 on the fastest-1000s slide.
 - [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.

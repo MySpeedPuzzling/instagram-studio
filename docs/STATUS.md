@@ -2,7 +2,14 @@
 
 **Start here in every new Claude Code session.** Then read `docs/decisions.md` (owner decisions; they override
 everything else), `editorial/standing-feedback.md` (the owner's standing rules for every post, Reel and Story) and
-`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~07:30, unattended weekly review, week 7–13 Dec,
+`docs/backlog.md` (what to do next). **Newest (Mon 14 Dec ~17:15, unattended +48 h check of TV clip C2 "sky", Trial Reel,
+`content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`):** ended at **123 reach at +48.0 h, the weakest TV clip** (C1
+193, C3 154); day 2 added +1, 0 likes/comments/sends/saves, avg watch 8.3 s of 27 s, skip 37.6 %, no sign of graduation.
+Third clip in a row under ~600; the stop rule had triggered on Sunday and the owner decided on 14 Dec that C5 (Tue 19:00)
+and C6 (Thu 19:00) go out anyway. **C4 (sorting) is at 208 at +22 h, the first Trial over 200**, but with skip 55 %; its
+`-24` check runs tonight 19:03. No pin change (Trial). No new comments. Followers 2756. The Reel rows have no false zeros
+in this pull; feed Reel median ~988 (n = 12, without Trials). Weekly ep. 9 wasn't published at 17:11 and has no draft
+folder yet. No more C2 checks. **Before that (Mon 14 Dec ~07:30, unattended weekly review, week 7–13 Dec,
 `content/reports/weekly-review-2026-12-14.md`):** 12 items. **Weekly ep. 8 1450 reach = 1.30× the carousel median 1117
 (best episode)**; TV Reel 1322 = 1.38× the feed Reel median (~955 without the 6 Trials; the tool's 809 mixes them in);
 Advent 983 and gift 942 average; TV clips C1–C4 114–193, 0 sends. **Followers 2726 → 2753 (+27; the week before +15)**,

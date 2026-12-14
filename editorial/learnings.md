@@ -2,6 +2,15 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV clip C2 "sky" (Trial Reel) at +48 h (2026-12-14; report `content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`)
+- **For our Trials, the first day is the whole result:** C2 ended at 123 (day 2 +1; C3 +1, C1 +2). Third clip in a row
+  (n = 3).
+- **A fast start means little:** C2 had 107 at +1.7 h, far ahead of the other clips, and finished last (C1 193, C3 154).
+- **An opinion question got no reaction from strangers:** 0 likes, comments, sends and saves. It asks on screen at ~21 s
+  and the average view ends at 8.3 s. n = 1, a hunch.
+- C4 (a hard number as the hook) is the first Trial over 200 (208 at +22 h), despite the highest skip rate of the clips
+  (55 %). Judge it at its own check.
+
 ## Weekly review 2026-12-14 (week 7–13 Dec; report `content/reports/weekly-review-2026-12-14.md`)
 - **Compare feed Reels with feed Reels.** The tool's 2026 Reel median (809) mixes 12 feed Reels with 6 Trial Reels
   (94–193 reach, strangers only). Feed Reels alone: **about 955**. Against that: TV Reel 1322 (1.38×), Advent 983

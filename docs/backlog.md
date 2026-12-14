@@ -96,9 +96,12 @@ Updated 2026-10-17.
       graduated, 0 sends; **strike 2: STOP RULE TRIGGERED**; no pin change). No more C1 checks.
       **C2 checks:** `-24` **done** Sun 13 Dec 17:12 (`content/reports/2026-12-12-reel-tv-c2-sky-check-24h.md`: **122**,
       weakest of the three clips; 107 of it in the first 1.7 h, then stalled; 0 likes/comments/sends/saves, not
-      graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` Mon 14 Dec 17:11.
+      graduated; avg watch 8.2 s of 27 s, skip 37.9 %); `-48` **done** Mon 14 Dec 17:11
+      (`content/reports/2026-12-12-reel-tv-c2-sky-check-48h.md`: **123**, day 2 +1, still 0 interactions, not graduated;
+      third clip in a row under ~600, rule already overridden by the owner for C5/C6; no pin change). No more C2 checks.
       **C4** published Sun 13 Dec 19:03 (https://www.instagram.com/reel/Dg5emSuojqr/); checks `-24` Mon 14 Dec 19:03,
-      `-48` Tue 15 Dec 19:03 (three minutes after C5's slot).
+      `-48` Tue 15 Dec 19:03 (three minutes after C5's slot). Early read at +22.1 h: **208**, the first Trial over 200
+      (115 at +13 h), skip 55 %, avg watch 4.8 s.
 - [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): approved, scheduled Tue 15 Dec 18:30; the publisher refreshes the
       data from 09:30 and schedules the `-24` / `-48` checks. If it is held (notification), look at the refreshed numbers.
       After it is out: pin verdict at +48 h, one-tap Story share by the owner.
@@ -116,7 +119,7 @@ Updated 2026-10-17.
 - [ ] `insights.ts --summary`: leave posts younger than ~24 h out of the medians (C4, 4 min old with reach 0, moved the
       2026 Reel median from 834 to 809 on 13 Dec). Also split Trial Reels from feed Reels (feed only: ~955, n = 12), and
       skip or flag false zeros from the API (14 Dec 07:20: reach 0 with 1587 views on the gift Reel).
-- [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, pile Trial +5), so for future
+- [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, C2 +1, pile Trial +5), so for future
       Trials a +24 h check plus a later graduation look is enough; drop the +48 h check.
 - [x] **Owner decision before Sat 12 Dec 17:00: hold C2/C4 or let them run?** (No hold: C2 went out Sat 17:11.) C3 is under the ~300 early-warning line
       (153). Recommended: let them run (no cost to followers, the stop rule acts Sunday with C1's +48 h). To hold: set

@@ -7,7 +7,11 @@ Updated 2026-10-17.
 ## Now
 
 - [ ] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
-      `check-app-launch-24` Tue 15 Dec 22:55, `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict) → `content/reports/2026-12-14-app-launch-check-*.md`.
+      `check-app-launch-24` **done** Tue 15 Dec 22:55 (`content/reports/2026-12-14-app-launch-check-24h.md`: 1742 reach = 1.56× median,
+      73 sends, 94 profile visits, 10 follows, no bug reports); `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict).
+- [ ] Owner: app launch carousel: 10 open comments (proposals in the +24 h report §2); in the app: bio link taps, follower split; on the
+      admin page and in App Store Connect: first app days from Instagram, downloads, reviews.
+- [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.
 - [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25
       (`content/reports/2026-12-14-app-launch-story-check-22h.md`: 384 reach at +22.5 h = 0.91× Story median, 2 replies, 3 shares,
       exits 11 %). No more checks.

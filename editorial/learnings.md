@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## App launch carousel at +24 h (2026-12-15; report `content/reports/2026-12-14-app-launch-check-24h.md`)
+- **Big news for every follower is our strongest carousel at +24 h so far:** 1742 reach (1.56× the median), 73 sends (4.2 %), likes
+  13.3 %, 94 profile visits, 10 follows. The import launch, a tool for a few, had 667 reach and 47 sends. n = 1 each: a hunch.
+- **Launch sends come in the first night (n = 2):** 68 of 73 by +9.3 h; the import launch had all 47 by +11.5 h.
+- **A question near the end of a news caption gets few answers:** "What should we add first?" brought 1 feature request in 21 puzzler
+  comments; the rest were cheers, Android and praise. n = 1.
+- **A 22:52 slot didn't hold back big news:** the median's reach by +9.3 h. Not evidence for ordinary posts.
+
 ## App launch Story, final read (2026-12-15, +22.5 h; report `content/reports/2026-12-14-app-launch-story-check-22h.md`)
 - **Stories posted around 23:00 end under 400 reach (n = 2):** app launch 384, week 46 371, with almost the same growth (223 and
   215 at +9.2 h). The 19:44 and 09:08 Stories reached 489. A hunch: the topics differ, and a 12:30 Story also had only 401.

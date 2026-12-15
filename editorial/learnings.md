@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## App launch Story, final read (2026-12-15, +22.5 h; report `content/reports/2026-12-14-app-launch-story-check-22h.md`)
+- **Stories posted around 23:00 end under 400 reach (n = 2):** app launch 384, week 46 371, with almost the same growth (223 and
+  215 at +9.2 h). The 19:44 and 09:08 Stories reached 489. A hunch: the topics differ, and a 12:30 Story also had only 401.
+- **Fewest exits of our single Stories (11 % of views; others 17–25 %) and the most taps back (7 %).** One picture with a missing
+  piece plus real news. n = 1.
+- **A link Story gets few replies:** 2 replies and 3 shares, against 36 and 45 for the testers Story that asked for a reply. Judge
+  link Stories on link taps, which only the app shows.
+
 ## Weekly Numbers ep. 9 at +24 h (2026-12-15; report `content/reports/weekly9-check-24h.md`)
 - **The send line "someone you puzzled with" didn't lift sends (n = 2 episodes):** eps. 8–9 got 8 sends on 1905 reach
   (0.42 %) at +24 h, eps. 5–7 without it 13 on 1861 (0.70 %, 9 of them from ep. 5). No lift; not proof that it hurts.

@@ -8,8 +8,12 @@ Updated 2026-10-17.
 
 - [ ] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
       `check-app-launch-24` Tue 15 Dec 22:55, `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict) → `content/reports/2026-12-14-app-launch-check-*.md`.
-- [ ] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` Tue 15 Dec 21:25 →
-      `content/reports/2026-12-14-app-launch-story-check-22h.md`.
+- [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25
+      (`content/reports/2026-12-14-app-launch-story-check-22h.md`: 384 reach at +22.5 h = 0.91× Story median, 2 replies, 3 shares,
+      exits 11 %). No more checks.
+- [ ] Owner: note the app launch Story's **link taps** ("Get the app" sticker) from the app or the archive (not in the API), read its
+      2 replies in the DMs, and search the App Store for the app again (one commenter didn't find it on launch night).
+- [ ] App launch Story 2, suggested: post it in the daytime or early evening, not ~23:00, with a one-reply ask.
 - [ ] App launch carousel **pinned** 14 Dec (advice: in place of the postcard quiz). Temporary exception to the evergreen rule (1537
       lending, "Android in testing"): swap it for the Android launch post.
 - [ ] App launch, next (each needs its own draft and OK): Story 2 "What's crooked?" Wed 16 Dec, "MISSING" ~Sat 19 Dec, 25 Dec post, the

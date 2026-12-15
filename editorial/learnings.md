@@ -2,6 +2,15 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 9 at +24 h (2026-12-15; report `content/reports/weekly9-check-24h.md`)
+- **The send line "someone you puzzled with" didn't lift sends (n = 2 episodes):** eps. 8–9 got 8 sends on 1905 reach
+  (0.42 %) at +24 h, eps. 5–7 without it 13 on 1861 (0.70 %, 9 of them from ep. 5). No lift; not proof that it hurts.
+- **Evening is behind the afternoon at +24 h, 2 episodes each:** ep. 6 700 and ep. 9 613, ep. 5 763 and ep. 8 1292. A hunch;
+  ep. 8 carries most of the gap.
+- **A big post soon after a recap may cost it reach:** ep. 9 matched ep. 6 overnight (448 vs 460), then added 157 against
+  240 the next day, with the app launch carousel out 2 h 48 min after it. n = 1; two Reels 6 h apart on 10 Dec showed no
+  such effect.
+
 ## TV clip C4 "sorting" (Trial Reel) at +48 h (2026-12-15; report `content/reports/2026-12-13-reel-tv-c4-sort-check-48h.md`)
 - **A Trial gets about one day, also when it is growing at +24 h:** C4 went 257 → 260 (C3 +1, C1 +2, C2 +1). n = 4 clips.
   A +24 h check is enough for Trials.

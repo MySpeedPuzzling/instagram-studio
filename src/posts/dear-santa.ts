@@ -52,7 +52,7 @@ export async function buildSantaSpec(o: { fresh: boolean }): Promise<{ spec: San
     wish: of('wish').slice(0, 5), xmasBoxes: of('xmas'), pile: of('pile'), asOf, src: `Data: myspeedpuzzling.com · ${asOf}`,
   };
   if (spec.wish.some(b => b.brand !== 'Ravensburger' || b.pieces !== 500)) throw new Error('dear-santa: alt text and brand tag assume five Ravensburger 500s');
-  if (spec.letter.unsolved < 10 * spec.letter.wishes || spec.unsolved <= NOV.unsolved || spec.xmas.pct <= spec.pct) throw new Error('dear-santa: a punchline no longer holds, rethink the copy');
+  if (spec.letter.wishes <= spec.letter.unsolved || spec.unsolved <= NOV.unsolved || spec.xmas.pct <= spec.pct) throw new Error('dear-santa: a punchline no longer holds, rethink the copy');
   return { facts, spec };
 }
 
@@ -90,8 +90,9 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     const under = `${photo('letter', top, FEED.footRule - top, 'desk from above, blank letter paper', false)}<svg class="h-poster-top" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true"><path d="${posterTopPath(seam)}" fill="${topG.bg}"/></svg>${head}`;
     const paper = PLATES.letter ? '' : wirePaper(120, seam + 70, 840, 640, -1.5);
     const body = `${FONT}${paper}
-      ${hand(185, seam + 150, 760, 92, `I have <b>${s.letter.unsolved}</b> unsolved puzzles.`, -1.5)}
-      ${hand(185, seam + 390, 760, 92, `Please bring <b>${s.letter.wishes}</b> more.`, -1.5)}`;
+      ${hand(185, seam + 145, 780, 84, `I have <b>${s.letter.unsolved}</b> unsolved puzzles.`, -1.5)}
+      ${hand(185, seam + 355, 780, 84, `Please bring <b>${s.letter.wishes}</b> more.`, -1.5)}
+      ${hand(330, seam + 520, 620, 56, 'One puzzler on MSP<br>(we won’t say the name)', -1.5)}`;
     return frame({ ground: base.key, kicker: KICKER, idx: [1, N], device: v.device, body, src: `A real pile and a real wish list · ${s.asOf}`, under, noRule: true, headGround: topG.key });
   };
 
@@ -178,7 +179,7 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
 export function santaAlt(s: SantaSpec): string[] {
   const x = s.xmasBoxes.filter(b => b.ar > 1).slice().sort((a, b) => b.n / b.of - a.n / a.of).slice(0, 3), [a, ...rest] = s.wish;
   return [
-    `Cover: a handwritten letter on a desk. Dear Santa, I have ${s.letter.unsolved} unsolved puzzles. Please bring ${s.letter.wishes} more. The numbers come from a real pile and a real wish list on MySpeedPuzzling.`,
+    `Cover: a handwritten letter on a desk. Dear Santa, I have ${s.letter.unsolved} unsolved puzzles. Please bring ${s.letter.wishes} more. Signed: one puzzler on MSP (we won't say the name).`,
     `${fmtInt(s.unsolved)} puzzles are still waiting unsolved in MySpeedPuzzling collections. On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. The biggest pile has ${fmtInt(s.biggest)} puzzles. A wooden floor covered in puzzle boxes.`,
     `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers who already have a pile at home. An endless paper roll with a handwritten list: a 500, another 500, the one with the cats, a 1000, one more 500.`,
     `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% unsolved`).join('; ')}.`,
@@ -193,7 +194,7 @@ export function santaCaption(s: SantaSpec): string {
   return [
     `Dear Santa, I have ${s.letter.unsolved} unsolved jigsaw puzzles. Please bring ${s.letter.wishes} more 🎅`,
     '',
-    `That's a real pile and a real wish list from MySpeedPuzzling. Whose? We'd never tell. And ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
+    `That's one puzzler on MSP, with a real pile and a real wish list. We won't say the name. And ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
     '',
     `Altogether ${fmtInt(s.unsolved)} puzzles in your collections are waiting to be solved. In November it was ${fmtInt(NOV.unsolved)}. Some of that is new collections, some of it is you.`,
     '',

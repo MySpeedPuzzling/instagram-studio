@@ -6,7 +6,7 @@ The Christmas sequel to the pile of shame (12 Nov: our most commented post). Car
 
 | # | Slide | Data | Photo (ComfyUI) | Added by code |
 |---|---|---|---|---|
-| 1 | Coral poster "Dear Santa," running on into the letter: "I have 592 unsolved puzzles. Please bring 34 more." (owner, 17 Dec: 662 was too many) | one real pile and wish list, both public, not named | **A** writing desk from above, blank letter, fir, red pencil | handwriting |
+| 1 | Coral poster "Dear Santa," running on into the letter: "I have 566 unsolved puzzles. Please bring 662 more." signed "One puzzler on MSP (we won't say the name)" (owner, 17 Dec) | one real pile and wish list, both public, not named | **A** writing desk from above, blank letter, fir, red pencil | handwriting |
 | 2 | "43 749 puzzles are still waiting on your shelves" (39 179 on 12 November, "You had one job."); biggest pile 1077 | all collections | **B** dark wooden floor from above, fairy lights at the edges | 30 real boxes |
 | 3 | "But you still want 9590 more": wish lists of 328 puzzlers who already have a pile | piles + wish lists | **C** endless blank paper roll down a navy wall and over the floor | the list in handwriting |
 | 4 | "49% of the Christmas puzzles you own are still unsolved" (all puzzles: 36%) | 1221 of 2496 | **D** under the tree, empty floor, warm lights | real Christmas boxes with "% unsolved" labels |

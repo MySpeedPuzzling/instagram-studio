@@ -6,6 +6,10 @@ Updated 2026-10-17.
 
 ## Now
 
+- [ ] **Christmas slate proposed 16 Dec, waiting for the owner's pick** (query `christmas-quiz`): five-question Christmas quiz carousel
+      Sat 19 Dec; Reel about the Christmas puzzle solved again and again without the box Tue 22 Dec (reserved for December in the
+      27 Oct decision); funny-facts carousel "When did your Christmas start?" Wed 23 Dec or between the holidays. The lending post
+      "MISSING" would move to January.
 - [x] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
       `check-app-launch-24` **done** Tue 15 Dec 22:55 (`content/reports/2026-12-14-app-launch-check-24h.md`: 1742 reach = 1.56× median,
       73 sends, 94 profile visits, 10 follows, no bug reports); `check-app-launch-48` **done** Wed 16 Dec 22:55

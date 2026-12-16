@@ -124,6 +124,13 @@ Updated 2026-10-17.
       (`content/reports/2026-12-13-reel-tv-c4-sort-check-48h.md`: **260**, best Trial, day 2 +3, skip 57 %, 4 likes, 0
       comments/sends/saves, not graduated; **stop rule met again**, fourth clip in a row under ~600, already overridden by
       the owner for C5/C6; no pin change). No more C4 checks.
+      **C5** published Tue 15 Dec 19:08 (https://www.instagram.com/reel/Dg-osyShAY8/). **C5 checks:** `-24` **done** Wed
+      16 Dec 19:10 (`content/reports/2026-12-15-reel-tv-c5-competition-check-24h.md`: **106**, weakest of the five clips,
+      stopped at ~+13 h; 0 likes/comments/sends/saves, skip 52 %, avg watch 6.6 s of 25 s, no sign of graduation); `-48`
+      Thu 17 Dec 19:08 (stop rule; a fifth clip under ~600 is almost certain).
+- [ ] Owner, C5 in the app: follows and profile visits (could change the verdict), shared to followers? (the data says no),
+      views by source (search for "puzzle competition"?), retention at ~3.4 / 6.5 s.
+- [ ] Idea from C5: strangers skipped "how a puzzle competition works"; try it as a carousel for followers instead (untested).
 - [ ] Owner, after C6: end the TV clip series there (suggested), and replace the ~600 Trial bar with "graduated, or any
       sends/follows, or ~300 at +24 h".
 - [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): published Tue 15 Dec 18:37

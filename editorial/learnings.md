@@ -2,6 +2,12 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV clip C5 "competition" (Trial Reel) at +24 h (2026-12-16; report `content/reports/2026-12-15-reel-tv-c5-competition-check-24h.md`)
+- **A number in the title doesn't carry a Trial by itself:** C5 ("200 tables") got 106 at +24 h, the lowest of the five TV clips; C4
+  ("500 pieces in 2.5 minutes") got 257, the highest. n = 1 each; this weakens the number-hook hunch from C4.
+- **Titles that state the whole point go with the highest skip rates:** C4 57 %, C5 52 %; the other three 34–38 %. A hunch, n = 5.
+- **An explainer got no reaction from strangers:** 0 likes, comments, sends and saves. Still no comment or send on any TV clip (n = 5).
+
 ## Puzzler types carousel at +24 h (2026-12-16; report `content/reports/2026-12-13-puzzler-types-check-24h.md`)
 - **A broad send line on the last slide got nothing:** "Send this to your puzzle buddy and guess theirs" → 0 sends on 620 reach.
   It wasn't in the caption. Fits the belief that send lines need one specific other person. n = 1.

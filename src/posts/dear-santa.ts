@@ -8,7 +8,7 @@
 //   4 xmas    Christmas puzzles still unsolved, real boxes under the tree;
 //   5 top     the five most wished-for puzzles;
 //   6 jan     the developer's own wish (owner 2026-12-17): a note on the desk;
-//   7 close   the sealed envelope, "P.S." and the question.
+//   7 close   the sealed envelope, "P.S." with the question and "P.P.S." with the joke.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchBoxes } from '../data/boxes.ts';
@@ -166,9 +166,9 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     const top = 520, height = FEED.footRule - top;
     const paper = PLATES.envelope ? '' : wirePaper(200, top + 130, 680, 420, 2);
     return slide(ctx(7), 'data', {
-      kicker: KICKER, src: s.src, title: 'P.S. Which puzzle is on your list for Santa?',
+      kicker: KICKER, src: s.src, title: 'P.S. What is on your list for Santa?',
       body: `${photo('envelope', top, height, 'sealed envelope, coral wax seal, fir branch')}${paper}`
-        + at(X0, 370, CW, 38, `Send this to the person who is about to buy you ${hot('<b>another one</b>')}.`, '; font-weight:600'),
+        + at(X0, 375, CW, 52, `P.P.S. We know it’s ${hot('<b>a puzzle</b>')}.`, '; font-weight:700'),
     }).html;
   };
 
@@ -184,7 +184,7 @@ export function santaAlt(s: SantaSpec): string[] {
     `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% unsolved`).join('; ')}.`,
     `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
     'And what does Jan, our developer, wish for? A handwritten note on a desk: Android app approved by Google ASAP!!!',
-    'P.S. Which puzzle is on your list for Santa? Send this to the person who is about to buy you another one. A white envelope with a coral wax seal.',
+    'P.S. What is on your list for Santa? P.P.S. We know it is a puzzle. A white envelope with a coral wax seal.',
   ];
 }
 
@@ -193,17 +193,18 @@ export function santaCaption(s: SantaSpec): string {
   return [
     `Dear Santa, I have ${s.letter.unsolved} unsolved jigsaw puzzles. Please bring ${s.letter.wishes} more 🎅`,
     '',
-    `That's a real pile and a real wish list from MySpeedPuzzling. Whose? We'd never tell. And they're not alone: ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
+    `That's a real pile and a real wish list from MySpeedPuzzling. Whose? We'd never tell. But ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
     '',
-    `Altogether ${fmtInt(s.unsolved)} puzzles in your collections are waiting to be solved. In November it was ${fmtInt(NOV.unsolved)}. Some of that is new collections. Some of it is you.`,
+    `Altogether ${fmtInt(s.unsolved)} puzzles in your collections are waiting to be solved. In November it was ${fmtInt(NOV.unsolved)}. Some of that is new collections, some of it is you.`,
     '',
     `The puzzle Santa hears about most is ${a.puzzle} by @ravensburgerglobal, on ${a.n} wish lists.`,
     '',
-    'Jan, our developer, has only one wish this year. It\'s on slide 6.',
+    'Jan, our developer, has only one wish this year, and it\'s on slide 6.',
     '',
-    'Know someone who is about to buy you another one? Send them this, with the name of the right box.',
+    'Send this to whoever is about to buy you another one, with the name of the right box.',
     '',
-    'Which puzzle is on your list for Santa?',
+    'P.S. What is on your list for Santa?',
+    'P.P.S. We know it\'s a puzzle. Which one?',
     '',
     '#speedpuzzling #jigsawpuzzle #christmaspuzzle #ravensburger',
   ].join('\n');

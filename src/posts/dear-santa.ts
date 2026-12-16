@@ -7,7 +7,7 @@
 //   3 wishes  the wish lists of people who already have a pile, an endless paper roll;
 //   4 xmas    Christmas puzzles still unsolved, real boxes under the tree;
 //   5 top     the five most wished-for puzzles;
-//   6 jan     the developer's own wish (owner 2026-12-17): a note on his desk;
+//   6 jan     the developer's own wish (owner 2026-12-17): a note on the desk;
 //   7 close   the sealed envelope, "P.S." and the question.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -158,7 +158,7 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
       kicker: KICKER, src: 'myspeedpuzzling.com', title: 'And what does Jan, our developer, wish for?', titleSize: 's',
       body: `${FONT}${photo('note', top, height, 'a note on the developer’s desk, laptop edge, coffee mug')}${paper}`
         + hand(250, top + 190, 600, 88, 'Android app approved by Google', -2) + hand(262, top + 500, 600, 128, '<b>ASAP!!!</b>', -2)
-        + at(X0, 318, CW, 34, 'Just one thing this year. He’s been very good.', '; font-weight:600'),
+        + at(X0, 318, CW, 34, 'Just one thing this year. Santa, please.', '; font-weight:600'),
     }).html;
   };
 

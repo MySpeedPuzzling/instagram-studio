@@ -75,7 +75,7 @@ The gift vouchers end 20 Dec, so no app post on that weekend except "MISSING".
 
 - Write "iPhone" and "App Store", never "iOS". Use Apple's badge unchanged, once per slide, never tilted or animated. Our own plain
   phone, no drawn iPhone.
-- No jokes about Google while it reviews us. (One exception, owner 17 Dec: his own wish in the Dear Santa carousel,
+- No jokes about Google while it reviews us. (One exception, owner 17 Dec: the developer's wish in the Dear Santa carousel,
   "Android app approved by Google ASAP!!!".) No "best", no "free", no prices.
 - **Say what needs a membership** (checked 14 Dec against the store text and the code): charts and detailed statistics, predicted
   times, lending, achievements and the **Scan shortcut** (it opens Multiscan, members only) do. Timing, the stopwatch, leaderboards,

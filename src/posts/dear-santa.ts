@@ -7,7 +7,8 @@
 //   3 wishes  the wish lists of people who already have a pile, an endless paper roll;
 //   4 xmas    Christmas puzzles still unsolved, real boxes under the tree;
 //   5 top     the five most wished-for puzzles;
-//   6 close   the sealed envelope, "P.S." and the question.
+//   6 jan     the developer's own wish (owner 2026-12-17): a note on his desk;
+//   7 close   the sealed envelope, "P.S." and the question.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchBoxes } from '../data/boxes.ts';
@@ -25,7 +26,7 @@ const KICKER = 'Dear Santa';
 const NOV = { unsolved: 39_179, day: '12 November' };
 const HAND = '/content/labs/GV1/assets/lazy_dog.ttf';
 
-type PlateKey = 'letter' | 'floor' | 'scroll' | 'tree' | 'envelope';
+type PlateKey = 'letter' | 'floor' | 'scroll' | 'tree' | 'note' | 'envelope';
 interface Plate { src: string; /** Top-left offset and scale of the 1360×1088 plate on the slide. */ k?: number; dx?: number; dy?: number }
 const PLATES_FILE = join(ROOT, 'content/labs/SA1/plates.json');
 const PLATES: Partial<Record<PlateKey, Plate>> = existsSync(PLATES_FILE) ? JSON.parse(readFileSync(PLATES_FILE, 'utf8')) : {};
@@ -79,7 +80,7 @@ const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) % 429
 
 // ---------------------------------------------------------------- slides
 export function santaSlides(v: Variant, s: SantaSpec): string[] {
-  const N = 6, ctx = (i: number): SlideCtx => ({ v, post: POST, slide: i, of: N });
+  const N = 7, ctx = (i: number): SlideCtx => ({ v, post: POST, slide: i, of: N });
   const brands = (bs: Box[]) => `Box art: ${[...new Set(bs.map(b => b.brand))].slice(0, 4).join(', ')} · ${s.asOf}`;
 
   const cover = () => {
@@ -149,17 +150,29 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     }).html;
   };
 
+  /** "our developer" stays in the title: a bare "Jan" was read as January (Advent Reel review, 2026-12-10). */
+  const jan = () => {
+    const top = 420, height = FEED.footRule - top;
+    const paper = PLATES.note ? '' : wirePaper(190, top + 110, 700, 560, -2);
+    return slide(ctx(6), 'data', {
+      kicker: KICKER, src: 'myspeedpuzzling.com', title: 'And what does Jan, our developer, wish for?', titleSize: 's',
+      body: `${FONT}${photo('note', top, height, 'a note on the developer’s desk, laptop edge, coffee mug')}${paper}`
+        + hand(250, top + 190, 600, 88, 'Android app approved by Google', -2) + hand(262, top + 500, 600, 128, '<b>ASAP!!!</b>', -2)
+        + at(X0, 318, CW, 34, 'Just one thing this year. He’s been very good.', '; font-weight:600'),
+    }).html;
+  };
+
   const close = () => {
     const top = 520, height = FEED.footRule - top;
     const paper = PLATES.envelope ? '' : wirePaper(200, top + 130, 680, 420, 2);
-    return slide(ctx(6), 'data', {
+    return slide(ctx(7), 'data', {
       kicker: KICKER, src: s.src, title: 'P.S. Which puzzle is on your list for Santa?',
       body: `${photo('envelope', top, height, 'sealed envelope, coral wax seal, fir branch')}${paper}`
         + at(X0, 370, CW, 38, `Send this to the person who is about to buy you ${hot('<b>another one</b>')}.`, '; font-weight:600'),
     }).html;
   };
 
-  return [cover(), pile(), wishes(), xmas(), topWishes(), close()];
+  return [cover(), pile(), wishes(), xmas(), topWishes(), jan(), close()];
 }
 
 export function santaAlt(s: SantaSpec): string[] {
@@ -170,6 +183,7 @@ export function santaAlt(s: SantaSpec): string[] {
     `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers who already have a pile at home. An endless paper roll with a handwritten list: a 500, another 500, the one with the cats, a 1000, one more 500.`,
     `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% unsolved`).join('; ')}.`,
     `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
+    'And what does Jan, our developer, wish for? A handwritten note on a desk: Android app approved by Google ASAP!!!',
     'P.S. Which puzzle is on your list for Santa? Send this to the person who is about to buy you another one. A white envelope with a coral wax seal.',
   ];
 }
@@ -184,6 +198,8 @@ export function santaCaption(s: SantaSpec): string {
     `Altogether ${fmtInt(s.unsolved)} puzzles in your collections are waiting to be solved. In November it was ${fmtInt(NOV.unsolved)}. Some of that is new collections. Some of it is you.`,
     '',
     `The puzzle Santa hears about most is ${a.puzzle} by @ravensburgerglobal, on ${a.n} wish lists.`,
+    '',
+    'Jan, our developer, has only one wish this year. It\'s on slide 6.',
     '',
     'Know someone who is about to buy you another one? Send them this, with the name of the right box.',
     '',

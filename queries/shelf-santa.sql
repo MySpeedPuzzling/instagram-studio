@@ -2,6 +2,8 @@
 -- shelf-shame-totals: all collections, private ones included (owner 2026-11-12: aggregates that name nobody); private
 -- profiles never count; suspicious results don't count as solved; unsolved = the owner has no result for it. Aggregate only.
 -- Christmas puzzles = title match as in christmas-quiz. Wish list = wishes of the same puzzlers who have a pile.
+-- 'letter' = the cover: the biggest pile whose owner wishes for more puzzles than the pile holds, only when BOTH lists are
+-- public on the profile (unsolved puzzles + wish list): two numbers about one person never come from a private list. Never named.
 -- Collections exist since 5 Dec 2025, so "added around last Christmas" mixes gifts with people listing old shelves.
 WITH ci AS (
   SELECT c.player_id, c.puzzle_id, min(c.added_at) AS added FROM collection_item c JOIN player pl ON pl.id = c.player_id
@@ -21,6 +23,8 @@ UNION ALL SELECT 'last_christmas_cohort_active_listing_under_20', count(*)::text
 UNION ALL SELECT 'added_last_30d', count(*)::text, count(*) FILTER (WHERE unsolved)::text, count(DISTINCT player_id)::text, '' FROM x WHERE added >= now() - interval '30 days'
 UNION ALL SELECT 'pile_sizes ' || k, count(*) FILTER (WHERE n >= k)::text, count(*) FILTER (WHERE n > 0)::text, '', '' FROM per, (VALUES (1), (2), (5), (10), (12), (24), (25), (50), (100), (365)) v(k) GROUP BY k
 UNION ALL SELECT 'pile_and_wishes', count(*)::text, count(*) FILTER (WHERE w.wishes > 0)::text, coalesce(sum(w.wishes), 0)::text, round((percentile_cont(0.5) WITHIN GROUP (ORDER BY w.wishes) FILTER (WHERE w.wishes > 0))::numeric)::text FROM per LEFT JOIN w USING (player_id) WHERE per.n > 0
-UNION ALL SELECT 'biggest_pile_wishes', max(per.n)::text, (array_agg(coalesce(w.wishes, 0) ORDER BY per.n DESC))[1]::text, '', '' FROM per LEFT JOIN w USING (player_id)
+UNION ALL SELECT 'biggest_pile', max(n)::text, '', '', '' FROM per
 UNION ALL SELECT 'wishes_total', count(*)::text, sum(wishes)::text, '', '' FROM w
+UNION ALL (SELECT 'letter', per.n::text, w.wishes::text, '', '' FROM per JOIN w USING (player_id) JOIN player pl ON pl.id = per.player_id
+  WHERE pl.unsolved_puzzles_visibility = 'public' AND pl.wish_list_visibility = 'public' AND w.wishes > per.n ORDER BY per.n DESC LIMIT 1)
 UNION ALL SELECT 'top10_piles_with_wishes', count(*)::text, count(*) FILTER (WHERE wishes > 0)::text, sum(wishes)::text, '' FROM (SELECT per.n, w.wishes FROM per LEFT JOIN w USING (player_id) ORDER BY per.n DESC LIMIT 10) t;

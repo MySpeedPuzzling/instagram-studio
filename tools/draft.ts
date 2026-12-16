@@ -10,6 +10,7 @@
 //   node tools/draft.ts weekly-rc1 | weekly-rc2   # The Weekly Numbers, two release candidates (full / compact)
 //   node tools/draft.ts tier-list                 # Subject tier list + HELL tier (Krypt), weekend data carousel
 //   node tools/draft.ts pile-of-shame             # Funny fact: unsolved puzzles in collections, pile ladder, museum exhibits (SH1 A)
+//   node tools/draft.ts dear-santa                # Funny fact: unsolved piles vs wish lists before Christmas (lab SA1 plates)
 //   node tools/draft.ts teamwork                  # Funny fact: 2 puzzlers are not 2x faster (pairs and teams vs solo)
 //   node tools/draft.ts piece-clubs               # Funny fact: Piece Cruncher clubs (10k / 100k / 500k / 1M / 2M pieces placed)
 //   node tools/draft.ts puzzler-types             # Puzzled 2026: the eight puzzler types across the community
@@ -35,6 +36,7 @@ import { buildMonthlySpec } from '../src/posts/monthly-data.ts';
 import { fasterAlt, fasterSlides, fasterStories, type Contender, type FasterSpec } from '../src/posts/faster.ts';
 import { buildTierSpec, tierAlt, tierCaption, tierSlides } from '../src/posts/tier-list.ts';
 import { buildShelfSpec, shelfAlt, shelfCaption, shelfSlides } from '../src/posts/pile-of-shame.ts';
+import { buildSantaSpec, santaAlt, santaCaption, santaSlides } from '../src/posts/dear-santa.ts';
 import { buildTeamSpec, teamAlt, teamCaption, teamSlides } from '../src/posts/teamwork.ts';
 import { buildClubSpec, clubAlt, clubCaption, clubSlides } from '../src/posts/piece-clubs.ts';
 import { buildTypesSpec, typesAlt, typesCaption, typesSlides } from '../src/posts/puzzler-types.ts';
@@ -219,6 +221,22 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       tags: { series: 'puzzled-2026', slot: 'weekend-did-you-know', mechanic: 'identity+comparison+send-a-friend', template: 'puzzler-types', style: 'H4' },
       facts, slides, alt: typesAlt(spec), caption: typesCaption(spec), captionPillar: 'carousel',
       searchPhrases: ['jigsaw puzzlers', '500-piece'], properNouns: ['Puzzled 2026', 'Explorer', 'Explorers', 'Marathoner', 'Metronomes', 'No-Peekers', 'Czechia'],
+    };
+  },
+  // Christmas sequel to the pile of shame (owner 2026-12-17). Photo plates from lab SA1; nobody named.
+  'dear-santa': async () => {
+    const { spec, facts } = await buildSantaSpec({ fresh: !process.argv.includes('--cached') });
+    activateVariant(HOUSE);
+    const slides = santaSlides(HOUSE, spec);
+    activateVariant(undefined);
+    return {
+      id: '2026-12-17-dear-santa', // fixed: a data refresh on another day stays the same draft
+      title: 'Dear Santa (funny fact)', pillar: 'did-you-know', format: 'carousel',
+      tags: { series: 'funny-facts', slot: 'thursday-did-you-know', season: 'christmas', mechanic: 'humour+identity+send-a-friend', template: 'dear-santa', style: 'H4', lab: 'SA1' },
+      // Brand tag on the most-wished slide (all five are Ravensburger).
+      userTags: { 4: [{ username: 'ravensburgerglobal', x: 0.35, y: 0.35 }] },
+      facts, slides, alt: santaAlt(spec), caption: santaCaption(spec), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzles', 'puzzle'], properNouns: [...spec.wish, ...spec.xmasBoxes].map(b => b.puzzle),
     };
   },
   'pile-of-shame': async () => {

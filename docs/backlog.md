@@ -6,8 +6,9 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **"Dear Santa" carousel proposed for Thu 17 Dec ~16:00, waiting for the owner's OK** (Christmas sequel to the pile of shame,
-      query `shelf-santa`). Owner, 17 Dec: no quiz (the numbers don't support it); wants a proven format that hasn't run for a while,
+- [ ] **"Dear Santa" carousel, owner OK on the idea 17 Dec, for Thu 17 Dec ~16:00** (Christmas sequel to the pile of shame; scenario
+      `docs/ideas/dear-santa.md`, draft `2026-12-17-dear-santa` = wireframe with live data, status `drafted`). Waits for the ComfyUI run
+      (lab SA1, 10 stills), which starts when the other Claude Code sessions are quiet; then visual review and the owner's OK. Owner, 17 Dec: no quiz (the numbers don't support it); wants a proven format that hasn't run for a while,
       out today or tomorrow. Not picked so far: Reel about the Christmas puzzle solved again and again without the box (reserved for
       December, 27 Oct decision) and "When did your Christmas start?" (`christmas-quiz`). "MISSING" would move to January.
 - [x] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks

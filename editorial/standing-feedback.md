@@ -129,6 +129,8 @@ How to maintain it:
 - **"Biggest puzzle" picks come from approved puzzles only:** a pending puzzle's piece count is unchecked (week 48: a
   ~48-piece kids' puzzle was added with its product number 19682 as the piece count and topped the week). Look at the
   box picture of any surprising piece count before featuring it. (data, 2026-11-30)
+- **Two numbers about one unnamed puzzler only when both are public on their profile:** a public pile next to a private wish list
+  gives the private one away. (data check, 2026-12-17, Dear Santa cover)
 - **Anonymous aggregates may include private collections** (never names, never anything that identifies one person's
   private collection); private profiles stay out of everything. (owner, 2026-11-12, pile of shame)
 - **Medians follow MSP's own rule: each puzzler's best time on a puzzle counts once** (as `puzzle_statistics.median_time_solo`

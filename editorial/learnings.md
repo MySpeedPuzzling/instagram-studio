@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 9 at +48 h (2026-12-16; report `content/reports/weekly9-check-48h.md`)
+- **"Send this to someone you puzzled with" doesn't lift sends (n = 2 episodes, test closed):** eps. 8–9 got 8 sends on 2001 reach
+  (0.40 %) at +48 h; eps. 6–7 without it 0.39 %, ep. 5 alone 1.19 %. Drop it from the recap.
+- **Correction to "evening is behind the afternoon" (+24 h note below):** at +48 h the evening episodes have 864 and 660, the
+  afternoon ones 840 and 1341. Only ep. 8 puts the afternoon ahead, so the slot is open (n = 2 each).
+- **An evening recap doesn't always get a second day:** ep. 6 added 164 on day 2, ep. 9 added 47. The app launch was out next to
+  ep. 9; a hunch that it took the reach.
+
 ## TV clip C5 "competition" (Trial Reel) at +24 h (2026-12-16; report `content/reports/2026-12-15-reel-tv-c5-competition-check-24h.md`)
 - **A number in the title doesn't carry a Trial by itself:** C5 ("200 tables") got 106 at +24 h, the lowest of the five TV clips; C4
   ("500 pieces in 2.5 minutes") got 257, the highest. n = 1 each; this weakens the number-hook hunch from C4.

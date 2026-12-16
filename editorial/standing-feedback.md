@@ -118,6 +118,9 @@ How to maintain it:
 - **Poster colour by type of post:** data desk and atlas sky, the week indigo, milestones, events, funny facts and
   timely stories coral, puzzles ocean; intro / Start here posts coral. (owner, 2026-10-17; intro coral 2026-10-18)
 - **Branding notable:** myspeedpuzzling.com in bold in every footer source line; outlined logo 112 px. (owner, 2026-10-16)
+- **December logo with the Santa hat** (owner, 2026-12-17): feed and Story frames rendered in December use the hat logo with the
+  white outline (`frameLogo` in `src/design/house.ts`; file from `src/design/build-logo.ts`); from 1 January the normal one
+  comes back by itself. `MSP_LOGO=plain|santa` overrides. Reels, the animated logo and the app launch art still use the normal logo.
 - **No AI-looking illustration** (no cute outlined clip art, pastel washes, blush, glints); build art from real
   generator pieces and box images, flat poster shapes or type. (owner, 2026-10-14)
 - **No cream, beige, pastel or yellow grounds; white only with depth; purple never the main colour.** (owner, 2026-10-14)

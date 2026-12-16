@@ -151,6 +151,21 @@ export const LOGO_OUTLINE_URL = '/assets/brand/speedpuzzling-logo-outline.svg';
 /** Outlined logo, `px` tall including its outline (DL1 bug was 54 px wide; 112 px tall ≈ 1.8× the mark; owner 2026-10-16: branding more notable). */
 export const outlinedLogo = (px = 112, base = '') => `<img class="h-logo" src="${base}${LOGO_OUTLINE_URL}" alt="MySpeedPuzzling" style="height:${px}px">`;
 
+/** December logo with the Santa hat (owner 2026-12-17, as on the iOS 1.1.1 icon; built by build-logo.ts). */
+export const LOGO_SANTA_URL = '/assets/brand/speedpuzzling-logo-santa-outline.svg';
+const SANTA_RATIO = 8586.65 / 7389.65; // viewBox heights: the hat's extra height above the same mark
+/**
+ * The logo of feed and Story frames: in December (render day, Prague) the one with the hat, else the normal one. The mark
+ * keeps its size and place, the hat rises above it. MSP_LOGO=plain|santa overrides. Reels call outlinedLogo() themselves.
+ */
+export function frameLogo(px = 112): string {
+  const month = new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Prague' }).format(new Date());
+  const santa = process.env.MSP_LOGO ? process.env.MSP_LOGO === 'santa' : month === '12';
+  if (!santa) return outlinedLogo(px);
+  const hh = px * SANTA_RATIO;
+  return `<img class="h-logo" src="${LOGO_SANTA_URL}" alt="MySpeedPuzzling" style="height:${f1(hh)}px; margin-top:${f1(px - hh)}px">`;
+}
+
 /** One interlocking generator piece (the brand device), `px` wide. */
 export function pieceMark(fill = 'var(--g-device)', px = 44, seed = 5): string {
   const p = singlePiece(60, seed);
@@ -338,7 +353,7 @@ export function frame(o: FrameOptions): string {
     return `<div class="hf ${kind === 'story' ? 'story' : ''} v-${ACTIVE?.id ?? 'none'}" style="${groundVars(g)}">
   <div class="h-depth"></div>
   ${o.under ?? ''}
-  <header class="h-head"${headAttr}>${device}<span class="h-kick">${h(o.kicker)}</span><span style="margin-left:auto">${outlinedLogo(96)}</span></header>
+  <header class="h-head"${headAttr}>${device}<span class="h-kick">${h(o.kicker)}</span><span style="margin-left:auto">${frameLogo(96)}</span></header>
   <p class="h-src h-abs" style="top:${r.headTop + 92}px">${siteLine(o.src)}</p>
   ${o.body}
 </div>`;
@@ -350,7 +365,7 @@ export function frame(o: FrameOptions): string {
   ${o.noRule ? '' : `<div class="h-rule" style="top:${r.ruleTop}px"></div>`}`}
   ${o.body}
   <div class="h-rule" style="top:${r.footRule}px"></div>
-  <footer class="h-foot" style="top:${r.footTop - 20}px"><span class="h-src">${siteLine(o.src)}</span>${outlinedLogo()}</footer>
+  <footer class="h-foot" style="top:${r.footTop - 20}px"><span class="h-src">${siteLine(o.src)}</span>${frameLogo()}</footer>
 </div>`;
 }
 

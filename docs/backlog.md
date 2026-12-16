@@ -7,6 +7,8 @@ Updated 2026-10-17.
 ## Now
 
 - [ ] **"Dear Santa" carousel, owner OK on the idea 17 Dec, for Thu 17 Dec ~16:00** (Christmas sequel to the pile of shame; scenario
+  - 17 Dec ~00:55, owner notes done: cover is a real 592 / 34 pair (662 more was too many), slide 6 "the MSP tech guy", last slide
+    P.S. + P.P.S., Santa hat logo. Open: ComfyUI plates (waiting for a quiet Mac), fresh data, humanizer, three-model review, owner OK.
       `docs/ideas/dear-santa.md`, draft `2026-12-17-dear-santa` = wireframe with live data, status `drafted`). Waits for the ComfyUI run
       (lab SA1, 12 stills), which starts when the other Claude Code sessions are quiet; then visual review and the owner's OK. Owner, 17 Dec: no quiz (the numbers don't support it); wants a proven format that hasn't run for a while,
       out today or tomorrow. Not picked so far: Reel about the Christmas puzzle solved again and again without the box (reserved for

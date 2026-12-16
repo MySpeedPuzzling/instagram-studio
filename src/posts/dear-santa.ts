@@ -150,12 +150,12 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     }).html;
   };
 
-  /** "our developer" stays in the title: a bare "Jan" was read as January (Advent Reel review, 2026-12-10). */
+  /** "the MSP tech guy" (owner's wording) stays in the title: a bare "Jan" was read as January (Advent Reel review, 2026-12-10). */
   const jan = () => {
     const top = 420, height = FEED.footRule - top;
     const paper = PLATES.note ? '' : wirePaper(190, top + 110, 700, 560, -2);
     return slide(ctx(6), 'data', {
-      kicker: KICKER, src: 'myspeedpuzzling.com', title: 'And what does Jan, our developer, wish for?', titleSize: 's',
+      kicker: KICKER, src: 'myspeedpuzzling.com', title: 'And what does Jan, the MSP tech guy, wish for?', titleSize: 's',
       body: `${FONT}${photo('note', top, height, 'a note on the developer’s desk, laptop edge, coffee mug')}${paper}`
         + hand(250, top + 190, 600, 88, 'Android app approved by Google', -2) + hand(262, top + 500, 600, 128, '<b>ASAP!!!</b>', -2)
         + at(X0, 318, CW, 34, 'Just one thing this year. Santa, please.', '; font-weight:600'),
@@ -183,7 +183,7 @@ export function santaAlt(s: SantaSpec): string[] {
     `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers who already have a pile at home. An endless paper roll with a handwritten list: a 500, another 500, the one with the cats, a 1000, one more 500.`,
     `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% unsolved`).join('; ')}.`,
     `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
-    'And what does Jan, our developer, wish for? A handwritten note on a desk: Android app approved by Google ASAP!!!',
+    'And what does Jan, the MSP tech guy, wish for? A handwritten note on a desk: Android app approved by Google ASAP!!!',
     'P.S. What is on your list for Santa? P.P.S. We know it is a puzzle. A white envelope with a coral wax seal.',
   ];
 }
@@ -193,13 +193,13 @@ export function santaCaption(s: SantaSpec): string {
   return [
     `Dear Santa, I have ${s.letter.unsolved} unsolved jigsaw puzzles. Please bring ${s.letter.wishes} more 🎅`,
     '',
-    `That's a real pile and a real wish list from MySpeedPuzzling. Whose? We'd never tell. But ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
+    `That's a real pile and a real wish list from MySpeedPuzzling. Whose? We'd never tell. And ${s.wishers} of you have a pile at home and ${fmtInt(s.wishes)} more puzzles on your wish lists.`,
     '',
     `Altogether ${fmtInt(s.unsolved)} puzzles in your collections are waiting to be solved. In November it was ${fmtInt(NOV.unsolved)}. Some of that is new collections, some of it is you.`,
     '',
     `The puzzle Santa hears about most is ${a.puzzle} by @ravensburgerglobal, on ${a.n} wish lists.`,
     '',
-    'Jan, our developer, has only one wish this year, and it\'s on slide 6.',
+    'Jan, the MSP tech guy, has only one wish this year, and it\'s on slide 6.',
     '',
     'Send this to whoever is about to buy you another one, with the name of the right box.',
     '',

@@ -6,11 +6,14 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
+- [x] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
       `check-app-launch-24` **done** Tue 15 Dec 22:55 (`content/reports/2026-12-14-app-launch-check-24h.md`: 1742 reach = 1.56× median,
-      73 sends, 94 profile visits, 10 follows, no bug reports); `check-app-launch-48` Wed 16 Dec 22:55 (pin verdict).
-- [ ] Owner: app launch carousel: 10 open comments (proposals in the +24 h report §2); in the app: bio link taps, follower split; on the
+      73 sends, 94 profile visits, 10 follows, no bug reports); `check-app-launch-48` **done** Wed 16 Dec 22:55
+      (`content/reports/2026-12-14-app-launch-check-48h.md`: 1959 reach = 1.75× median, import launch 756; 74 sends, 101 profile
+      visits, 12 follows, no bug reports; **pin: keep until the Android launch post**). No more checks; judge at +7 d in the 21 Dec review.
+- [ ] Owner: app launch carousel: 10 open comments (proposals in the +48 h report §2); in the app: bio link taps, follower split; on the
       admin page and in App Store Connect: first app days from Instagram, downloads, reviews.
+- [ ] **On Android day:** reply to the 4 Android comments on the app launch carousel (one was promised a message) and swap the pin.
 - [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.
 - [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25
       (`content/reports/2026-12-14-app-launch-story-check-22h.md`: 384 reach at +22.5 h = 0.91× Story median, 2 replies, 3 shares,
@@ -20,8 +23,8 @@ Updated 2026-10-17.
 - [ ] App launch Story 2, suggested: post it in the daytime or early evening, not ~23:00, with a one-reply ask.
 - [ ] App launch carousel **pinned** 14 Dec (advice: in place of the postcard quiz). Temporary exception to the evergreen rule (1537
       lending, "Android in testing"): swap it for the Android launch post.
-- [ ] App launch, next (each needs its own draft and OK): Story 2 "What's crooked?" Wed 16 Dec, "MISSING" ~Sat 19 Dec, 25 Dec post, the
-      loud second launch when Android is out (`docs/ideas/app-launch.md`).
+- [ ] App launch, next (each needs its own draft and OK): Story 2 "What's crooked?" (planned Wed 16 Dec, not live and no draft that
+      evening; suggested Fri 18 Dec, daytime), "MISSING" ~Sat 19 Dec (no draft yet), 25 Dec post, the loud second launch when Android is out (`docs/ideas/app-launch.md`).
 - [ ] App launch, owner (bio link done 14 Dec): the 20 s founders' clip or table footage, the Smart App
       Banner and `APP_STORE_PROVIDER_TOKEN` with the app session, featuring nomination in App Store Connect.
 - [ ] **Advent knock-knock Reel PUBLISHED Thu 10 Dec 18:56** (https://www.instagram.com/reel/DgxvQjlxEJl/; owner: share it to
@@ -274,7 +277,8 @@ Updated 2026-10-17.
       the 21 Dec review.
 - [ ] Owner: ep. 9 and ep. 8 → View insights: followers vs non-followers and views by source (660 vs 1341 at +48 h).
 - [ ] Owner: which three posts are pinned now? The notes list Start here, WJPC "spot us" and the TV Reel (8 Dec), then the app
-      launch (14 Dec) without what it replaced.
+      launch (14 Dec) without what it replaced. Probably WJPC: since the launch Start here gained 54 reach and the TV Reel 37, WJPC
+      and the quiz 0 (a hint). If the TV Reel shows under ~10 follows in the app, suggested: WJPC back in its place (60 follows, quiz 33).
 - [ ] **Ep. 10 (Mon 21 Dec), suggested:** publish 15:00–16:00 with no other feed post that evening (the app launch followed ep. 9
       by 2 h 48 min), and no send line.
 - [ ] Weekly ideas from the ep. 9 review: a cropped app screenshot on "New in the app" (the only slide without a visual),

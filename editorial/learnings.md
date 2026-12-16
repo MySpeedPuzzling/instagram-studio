@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## App launch carousel at +48 h (2026-12-16; report `content/reports/2026-12-14-app-launch-check-48h.md`)
+- **Best +48 h figure of our carousels (n = 11 with a report):** 1959 reach (1.75× the median), 74 sends (3.8 %), 12 follows. Pile of
+  shame ~1500, ep. 8 1341, import launch 756.
+- **Launch sends stop after the first night (n = 2), and they don't make day 2 bigger:** 1 of 74 sends came on day 2 and reach grew
+  12 %; the import launch had 0 and 13 %. The pile of shame, with ~15 sends and a comment thread, grew ~30 %.
+- **A post that sends people to the profile seems to lift the pinned posts (a hunch, n = 1):** 101 profile visits, and in the same two
+  days Start here +54 reach and the TV Reel +37; WJPC and the quiz, probably not pinned, +0.
+
 ## Weekly Numbers ep. 9 at +48 h (2026-12-16; report `content/reports/weekly9-check-48h.md`)
 - **"Send this to someone you puzzled with" doesn't lift sends (n = 2 episodes, test closed):** eps. 8–9 got 8 sends on 2001 reach
   (0.40 %) at +48 h; eps. 6–7 without it 0.39 %, ep. 5 alone 1.19 %. Drop it from the recap.

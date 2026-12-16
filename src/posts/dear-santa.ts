@@ -52,7 +52,7 @@ export async function buildSantaSpec(o: { fresh: boolean }): Promise<{ spec: San
     wish: of('wish').slice(0, 5), xmasBoxes: of('xmas'), pile: of('pile'), asOf, src: `Data: myspeedpuzzling.com · ${asOf}`,
   };
   if (spec.wish.some(b => b.brand !== 'Ravensburger' || b.pieces !== 500)) throw new Error('dear-santa: alt text and brand tag assume five Ravensburger 500s');
-  if (spec.letter.wishes <= spec.letter.unsolved || spec.unsolved <= NOV.unsolved || spec.xmas.pct <= spec.pct) throw new Error('dear-santa: a punchline no longer holds, rethink the copy');
+  if (spec.letter.unsolved < 10 * spec.letter.wishes || spec.unsolved <= NOV.unsolved || spec.xmas.pct <= spec.pct) throw new Error('dear-santa: a punchline no longer holds, rethink the copy');
   return { facts, spec };
 }
 

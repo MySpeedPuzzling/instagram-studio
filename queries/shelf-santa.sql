@@ -2,7 +2,8 @@
 -- shelf-shame-totals: all collections, private ones included (owner 2026-11-12: aggregates that name nobody); private
 -- profiles never count; suspicious results don't count as solved; unsolved = the owner has no result for it. Aggregate only.
 -- Christmas puzzles = title match as in christmas-quiz. Wish list = wishes of the same puzzlers who have a pile.
--- 'letter' = the cover: the biggest pile whose owner wishes for more puzzles than the pile holds, only when BOTH lists are
+-- 'letter' = the cover: the biggest pile whose owner has a small wish list, 10 to 40 (owner, 17 Dec: 662 more was too much to
+-- relate to), only when BOTH lists are
 -- public on the profile (unsolved puzzles + wish list): two numbers about one person never come from a private list. Never named.
 -- Collections exist since 5 Dec 2025, so "added around last Christmas" mixes gifts with people listing old shelves.
 WITH ci AS (
@@ -26,5 +27,5 @@ UNION ALL SELECT 'pile_and_wishes', count(*)::text, count(*) FILTER (WHERE w.wis
 UNION ALL SELECT 'biggest_pile', max(n)::text, '', '', '' FROM per
 UNION ALL SELECT 'wishes_total', count(*)::text, sum(wishes)::text, '', '' FROM w
 UNION ALL (SELECT 'letter', per.n::text, w.wishes::text, '', '' FROM per JOIN w USING (player_id) JOIN player pl ON pl.id = per.player_id
-  WHERE pl.unsolved_puzzles_visibility = 'public' AND pl.wish_list_visibility = 'public' AND w.wishes > per.n ORDER BY per.n DESC LIMIT 1)
+  WHERE pl.unsolved_puzzles_visibility = 'public' AND pl.wish_list_visibility = 'public' AND w.wishes BETWEEN 10 AND 40 ORDER BY per.n DESC LIMIT 1)
 UNION ALL SELECT 'top10_piles_with_wishes', count(*)::text, count(*) FILTER (WHERE wishes > 0)::text, sum(wishes)::text, '' FROM (SELECT per.n, w.wishes FROM per LEFT JOIN w USING (player_id) ORDER BY per.n DESC LIMIT 10) t;

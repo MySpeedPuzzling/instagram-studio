@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Puzzler types carousel at +24 h (2026-12-16; report `content/reports/2026-12-13-puzzler-types-check-24h.md`)
+- **A broad send line on the last slide got nothing:** "Send this to your puzzle buddy and guess theirs" → 0 sends on 620 reach.
+  It wasn't in the caption. Fits the belief that send lines need one specific other person. n = 1.
+- **"Which one are you?" got 2 answers (0.32 % of reach)**, against 9 comments (1.04 %) for the clubs' piece count. A guess: people
+  had to open MSP to find their type.
+- **Reach 0.56× the median, likes normal (9.5 %).** The app launch carousel was out 20 h earlier and still growing; ep. 9, also next
+  to it, ended its first day at 613. A hunch that a big post costs its neighbours reach, now n = 2.
+
 ## App launch carousel at +24 h (2026-12-15; report `content/reports/2026-12-14-app-launch-check-24h.md`)
 - **Big news for every follower is our strongest carousel at +24 h so far:** 1742 reach (1.56× the median), 73 sends (4.2 %), likes
   13.3 %, 94 profile visits, 10 follows. The import launch, a tool for a few, had 667 reach and 47 sends. n = 1 each: a hunch.

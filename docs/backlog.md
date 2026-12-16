@@ -127,8 +127,14 @@ Updated 2026-10-17.
 - [ ] Owner, after C6: end the TV clip series there (suggested), and replace the ~600 Trial bar with "graduated, or any
       sends/follows, or ~300 at +24 h".
 - [ ] **Puzzler types carousel** (`2026-12-13-puzzler-types`): published Tue 15 Dec 18:37
-      (https://www.instagram.com/p/Dg-lOdqiA2L/); checks `-24` Wed 16 Dec 18:37, `-48` Thu 17 Dec 18:37 (pin verdict).
-      Open: one-tap Story share by the owner.
+      (https://www.instagram.com/p/Dg-lOdqiA2L/); checks `-24` **done** Wed 16 Dec 18:40
+      (`content/reports/2026-12-13-puzzler-types-check-24h.md`: 620 reach = 0.56× median, 0 sends, 2 comments naming a
+      type, likes 9.5 %, 1 follow), `-48` Thu 17 Dec 18:37 (pin verdict).
+      Open: Story share by the owner (suggested: early evening, question sticker "Which type are you?").
+- [ ] Owner: puzzler types: answer 2 comments, plus 1 new Android comment on the app launch (proposals in the +24 h report
+      §2); in the app: follower split; Puzzled 2026 visits since Tue 15 Dec evening.
+- [ ] Next identity post: send line in the caption (not only on the last slide), naming one specific person, and a question
+      people can answer without opening MSP. Idea: a country post (the country slide got one of the 2 comments).
 - [x] **Hold C5 and C6? Owner, 14 Dec: no, both go out as scheduled.** **The stop rule triggered Sun 13 Dec 19:07** (C3 154,
       C1 193 at +48 h), and C2's +24 h (122, no sends, no graduation) didn't meet the condition for continuing. C4's
       +24 h (Mon 19:03) is the last new number before C5: continue only if it passes ~300, gets sends or graduates.

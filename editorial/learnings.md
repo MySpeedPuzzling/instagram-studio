@@ -2,6 +2,13 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Puzzler types carousel at +48 h (2026-12-17; report `content/reports/2026-12-13-puzzler-types-check-48h.md`)
+- **An identity post with a broad send line got no sends at all (n = 1):** 674 reach (0.60× the median), 0 sends, 2 comments, likes
+  normal (9.1 %). "Your puzzle buddy" was only on the last slide. Teamwork, which named one person, got 11 sends on 1096 reach.
+- **Two ordinary carousels next to the app launch ended level at +48 h:** ep. 9 660, this one 674. Fits the hunch that a big post costs
+  its neighbours reach; it can't explain the missing sends.
+- **Next test:** Dear Santa has its send line in the caption, names one person and asks something people can answer from memory.
+
 ## App launch carousel at +48 h (2026-12-16; report `content/reports/2026-12-14-app-launch-check-48h.md`)
 - **Best +48 h figure of our carousels (n = 11 with a report):** 1959 reach (1.75× the median), 74 sends (3.8 %), 12 follows. Pile of
   shame ~1500, ep. 8 1341, import launch 756.

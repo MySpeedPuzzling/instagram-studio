@@ -181,11 +181,11 @@ export function santaAlt(s: SantaSpec): string[] {
   return [
     `Cover: a handwritten letter on a desk. Dear Santa, I have ${s.letter.unsolved} unsolved puzzles. Please bring ${s.letter.wishes} more. Signed: one puzzler on MSP (we won't say the name).`,
     `${fmtInt(s.unsolved)} puzzles are still waiting unsolved in ${fmtInt(s.collections)} MySpeedPuzzling collections. On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. The biggest pile has ${fmtInt(s.biggest)} puzzles. A wooden floor covered in puzzle boxes.`,
-    `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers who already have a pile at home. An endless paper roll with a handwritten list: a 500, another 500, the one with the cats, a 1000, one more 500.`,
-    `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% of owners haven't solved it`).join('; ')}.`,
-    `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
+    `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers on MSP who already have a pile at home. A long paper list in handwriting: a 500, another 500, the cat one, a 1000, one more 500 (I can stop any time).`,
+    `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Three boxes under a Christmas tree, with the share of their owners who haven't solved them: ${x.map(b => `${b.puzzle} ${Math.round((100 * b.n) / b.of)}%`).join(', ')}.`,
+    `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} on ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
     'And what does Jan, the MSP tech guy, wish for? Our app is out on iPhone, the Android one is still waiting for Google. A handwritten note on a desk: Android app approved by Google ASAP!!!',
-    'P.S. What is on your list for Santa? P.P.S. We know it is a puzzle. A white envelope with a coral wax seal.',
+    'P.S. What is on your list for Santa? P.P.S. We know it\'s a puzzle. A white envelope with a coral wax seal.',
   ];
 }
 

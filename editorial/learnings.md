@@ -2,6 +2,11 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV clip C5 "competition" (Trial Reel) at +48 h (2026-12-17; report `content/reports/2026-12-15-reel-tv-c5-competition-check-48h.md`)
+- **Check Trials at +24 h only:** day 2 added 1, 2, 1, 3 and 0 accounts to the five TV clips (C5 stayed at 106). n = 5.
+- **Five different hooks, one result:** race, rules, opinion, number and explainer ended at 106–260 reach with 0 comments and 0 sends.
+  The likely limit is the format (subtitled Czech TV talk shown to strangers), not the topic. A hunch; C6 is the last one to read.
+
 ## Puzzler types carousel at +48 h (2026-12-17; report `content/reports/2026-12-13-puzzler-types-check-48h.md`)
 - **An identity post with a broad send line got no sends at all (n = 1):** 674 reach (0.60× the median), 0 sends, 2 comments, likes
   normal (9.1 %). "Your puzzle buddy" was only on the last slide. Teamwork, which named one person, got 11 sends on 1096 reach.

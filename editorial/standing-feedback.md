@@ -215,6 +215,7 @@ How to maintain it:
   normal time look bad: no "fastest 10%" ladders aimed at the reader; pair a record with the typical time; frame
   progress as your own ("watch your times drop"). Don't swing to the other side either: a post that hides speed
   misses what MSP is. (owner, 2026-10-18, two notes on the Start here post)
+- **Never call puzzlers "slow"** (owner, 2026-12-17, Facebook picture "fast or slow"): say "relax and speed puzzlers".
 
 - **Tone: a friendly speed-puzzling community, heavily data-driven.** A fellow puzzler who loves the numbers: the
   number first, then what it means for a normal puzzler, then one honest question. Warm, a little nerdy, gently funny,

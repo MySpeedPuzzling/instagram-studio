@@ -331,7 +331,8 @@ export interface FrameOptions {
 /** Source line with the site name set as the brand mention (bold, ink, slightly larger) so every post promotes MSP. */
 export const siteLine = (src: string) => {
   const site = '<b class="h-site">myspeedpuzzling.com</b>';
-  return /myspeedpuzzling\.com/i.test(src) ? h(src).replace(/myspeedpuzzling\.com/gi, site) : src.trim() ? `${site} · ${h(src)}` : site;
+  // An address people should type ("myspeedpuzzling.com/get-app") is bold as a whole.
+  return /myspeedpuzzling\.com/i.test(src) ? h(src).replace(/myspeedpuzzling\.com(\/get-app)?/gi, (_, path = '') => site.replace('</b>', `${path}</b>`)) : src.trim() ? `${site} · ${h(src)}` : site;
 };
 
 /** Owner 2026-11-13: "remove these kind of headers above each post/story/reel": no piece mark, kicker, carousel index

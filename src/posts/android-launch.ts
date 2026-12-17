@@ -22,6 +22,8 @@ import { MENU, badge, device, poster, shortcuts, stage, text, title } from './ap
 const ART = '/content/labs/APP1', LOGO = '/assets/brand/speedpuzzling-logo-outline.svg';
 const INK = '#1d2433', CORAL = '#ec726f', SKY = '#69b3fe', PEACH = '#ffb0ab', LILAC = '#97a5f9', BG = GROUNDS.navyDeep.bg;
 const SRC = 'now on Google Play';
+/** Owner 2026-12-17: the address people can type; it opens the right store (a computer gets the app page). */
+const GET = 'myspeedpuzzling.com/get-app';
 
 // Google's flat robot head (developer.android.com, android-head_flat.svg), 152 x 89.
 const HEAD = 'M151.025 85.224q-.071-.464-.147-.92a75.665 75.665 0 0 0-7.546-22.597 76.5 76.5 0 0 0-5.511-8.995 76 76 0 0 0-8.322-9.808 76.034 76.034 0 0 0-13.398-10.626q.042-.074.085-.148 2.286-3.948 4.572-7.897l4.47-7.712a3946 3946 0 0 0 3.208-5.54q.38-.658.604-1.355a6.97 6.97 0 0 0-.652-5.702 6.9 6.9 0 0 0-2.406-2.398 7 7 0 0 0-2.954-.95 7 7 0 0 0-2.376.206 6.93 6.93 0 0 0-4.22 3.227q-1.606 2.77-3.208 5.54l-4.47 7.712c-1.523 2.634-3.05 5.263-4.573 7.897q-.25.43-.5.865c-.232-.092-.46-.184-.692-.272-8.398-3.205-17.511-4.958-27.036-4.958q-.39-.001-.78.004A75.7 75.7 0 0 0 50.977 25q-1.317.46-2.608.968-.234-.404-.467-.806-2.286-3.95-4.573-7.897l-4.47-7.713a4385 4385 0 0 1-3.208-5.54A6.93 6.93 0 0 0 29.055.58a6.9 6.9 0 0 0-2.954.95 6.92 6.92 0 0 0-3.157 4.185 6.96 6.96 0 0 0 .703 5.27l3.208 5.54 4.47 7.713c1.523 2.634 3.05 5.263 4.573 7.897.01.022.025.044.036.066a76.3 76.3 0 0 0-13.527 10.711 76.5 76.5 0 0 0-8.322 9.808 75.4 75.4 0 0 0-5.51 8.995 75.7 75.7 0 0 0-7.546 22.597 76.038 76.038 0 0 0-.581 4.247h151a77 77 0 0 0-.434-3.327z';
@@ -42,7 +44,7 @@ export function droid(o: { x: number; y: number; w: number; img: string; rot?: n
 const svg = (h: number, body: string) => `<svg data-qa-bleed data-qa-overlap-ok style="position:absolute; left:0; top:0; overflow:visible" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" aria-hidden="true">${body}</svg>`;
 
 const cover = () => poster({
-  ground: 'indigo', lines: [['Android puzzlers,', 104], ['it’s your turn!', 124]], dek: 'MySpeedPuzzling is now on Google Play.', src: 'in time for Christmas',
+  ground: 'indigo', lines: [['Android puzzlers,', 104], ['it’s your turn!', 124]], dek: 'MySpeedPuzzling is now on Google Play.', src: GET,
   art: seam => stage(FEED.footRule, droid({ x: 400, y: seam + 10, w: 560, img: 'and-welcome', rot: -7 }) + svg(FEED.footRule, robot({ cx: 268, cy: FEED.footRule - 86, w: 420, rot: 4, hat: true }))),
 });
 
@@ -105,7 +107,7 @@ const LEGAL = 'The Android robot is reproduced or modified from work created and
 function spread() {
   const top = 296, h = 418, pw = 316, /* wide enough that the cut falls above the live community list: no puzzler's name shows */ cx = [X0 + CW / 4, X0 + 3 * CW / 4];
   const { jig } = roomiestCut({ cols: 2, rows: 1, width: CW, height: h, x: X0, y: top, tabSize: 0.16 }, j => j.pieces, [[[0.2, 0.05], [0.8, 0.05], [0.8, 0.95], [0.2, 0.95]], [[0.2, 0.05], [0.8, 0.05], [0.8, 0.95], [0.2, 0.95]]], 300, 10, 200);
-  return frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: 'link in bio', body: `${title('Spread the word!', 104)}
+  return frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: `${GET} · link in bio`, body: `${title('Spread the word!', 104)}
     ${text(218, 44, 'MySpeedPuzzling is now fully on mobile.', { weight: 700 })}
     ${svg(FEED_H, jig.pieces.map((p, i) => `<path d="${p.d}" fill="${[CORAL, LILAC][i]}" stroke="${BG}" stroke-width="5" stroke-linejoin="round"/>`).join(''))}
     ${stage(top + h - 3, droid({ x: cx[0] - pw / 2, y: top + 34, w: pw, img: 'and-welcome' }) + device({ x: cx[1] - pw / 2, y: top + 34, w: pw, img: 'welcome' }))}
@@ -118,17 +120,17 @@ function spread() {
 export const androidSlides = (): string[] => [cover(), calendar(), lastPiece(), shortcuts({ src: SRC, icon: 'icon-santa.png', plus: 'Plus home screen widgets and notifications.' }), gentle(), spread()];
 
 /** Launch Story: the link sticker goes into the empty band under the badge (posted by hand). */
-export const androidStory = () => frame({ ground: 'navyDeep', kind: 'story', kicker: '', device: 'piece', src: 'in time for Christmas', body: `<h1 class="h-title" style="top:216px; font-size:112px; line-height:1; letter-spacing:-0.025em; font-weight:800">Android puzzlers,<br><span style="color:var(--c-hot)">it’s your turn!</span></h1>
+export const androidStory = () => frame({ ground: 'navyDeep', kind: 'story', kicker: '', device: 'piece', src: GET, body: `<h1 class="h-title" style="top:216px; font-size:112px; line-height:1; letter-spacing:-0.025em; font-weight:800">Android puzzlers,<br><span style="color:var(--c-hot)">it’s your turn!</span></h1>
   ${stage(1290, droid({ x: 404, y: 606, w: 590, img: 'and-welcome', rot: -7 }) + svg(1290, robot({ cx: 270, cy: 1290 - 88, w: 430, rot: 4, hat: true })))}
   <div class="h-rule" style="top:1290px"></div>${playBadge(370, 1330, 340)}` });
 
 export const androidAlt = (): string[] => [
-  'Cover on an indigo and navy puzzle poster: Android puzzlers, it’s your turn! MySpeedPuzzling is now on Google Play. The green Android robot in a Santa hat looks up next to a phone with the app’s welcome screen: a wall of colourful puzzle covers and the line Your puzzles, all in one place.',
+  'Cover on an indigo and navy puzzle poster: Android puzzlers, it’s your turn! MySpeedPuzzling is now on Google Play. The green Android robot in a Santa hat looks up next to a phone with the app’s welcome screen: a wall of colourful puzzle covers and the line Your puzzles, all in one place. Get it at myspeedpuzzling.com/get-app.',
   'We said three weeks. It came the next day. A jigsaw calendar with one piece per day from 17 December to 6 January. The first piece, the 17th, is coral with the Android robot on it: approved. The last one, 6 January, is pink: what we expected. Our newsletter on Wednesday said Google’s approval can still take up to three weeks. On Thursday the app was out. Thank you to the 40 or so puzzlers who tested it first.',
   'The last piece is in. Three jigsaw pieces fit together: Website, iPhone and, with the robot on it, Android. One account, everywhere: sign in and your times, photos and collection are all there. New here? Look around first, no account needed.',
   'Hold the icon. Start the clock. Press and hold the app icon for four shortcuts, shown as a column of four puzzle pieces: Add time, Stopwatch, Scan (box after box into your library, members only) and Search. Plus home screen widgets and notifications.',
   'It’s still early. Please be gentle. A jigsaw of blue, purple and pink pieces with one coral piece, the one with the Android robot, sitting crooked. Found a crooked piece? Got an idea? We want both. In the app, tap the menu, then Send feedback. Or message us here.',
-  'Spread the word! MySpeedPuzzling is now fully on mobile. An Android phone and an iPhone show the same app, each on its own jigsaw piece, and the two pieces lock together. Under them are the Google Play and App Store badges. Link in bio. Know a puzzler with an Android phone? Send them this.',
+  'Spread the word! MySpeedPuzzling is now fully on mobile. An Android phone and an iPhone show the same app, each on its own jigsaw piece, and the two pieces lock together. Under them are the Google Play and App Store badges. Get it at myspeedpuzzling.com/get-app, link in bio. Know a puzzler with an Android phone? Send them this.',
 ].map(a => a.replace(/’/g, "'").replace(/[“”]/g, '"'));
 
 export const androidCaption = () => [

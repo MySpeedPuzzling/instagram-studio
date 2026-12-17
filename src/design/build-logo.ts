@@ -20,7 +20,7 @@ export const SANTA_LOGO = join(ROOT, 'assets/brand/speedpuzzling-logo-santa-outl
  * drawn on a 1024 tile that holds the mark 860.16 wide with its corner at (37.19, 128.03); `place` maps it onto the mark.
  */
 const HAT_TOP = 135; // tile units the hat (with its stroke) rises above the mark's box, rounded up
-function santaHat(markWidth: number): { defs: string; body: string; rise: number } {
+export function santaHat(markWidth: number): { defs: string; body: string; rise: number } {
   const navy = '#2C3679', st = 22, fw = 64, k = markWidth / 860.16, px = 812, py = 180, pr = 40;
   const body = 'M 372 284 C 378 160 455 52 585 46 C 690 42 770 92 806 168 C 740 150 684 200 668 285 A 290 290 0 0 0 372 284 Z';
   const fur = 'M 383 278 A 290 290 0 0 1 655 278', line = 'fill="none" stroke-linejoin="round" stroke-linecap="round"';

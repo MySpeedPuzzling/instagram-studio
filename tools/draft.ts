@@ -16,6 +16,7 @@
 //   node tools/draft.ts puzzler-types             # Puzzled 2026: the eight puzzler types across the community
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
 //   node tools/draft.ts app-launch                # The app is on the App Store: "Puzzlers, we have an app."
+//   node tools/draft.ts android-launch            # The app is on Google Play: "Android puzzlers, it's your turn!"
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -42,6 +43,7 @@ import { buildClubSpec, clubAlt, clubCaption, clubSlides } from '../src/posts/pi
 import { buildTypesSpec, typesAlt, typesCaption, typesSlides } from '../src/posts/puzzler-types.ts';
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
 import { appAlt, appCaption, appSlides, appStory, buildAppSpec } from '../src/posts/app-launch.ts';
+import { androidAlt, androidCaption, androidSlides, androidStory } from '../src/posts/android-launch.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
 import { ROOT } from '../src/render/server.ts';
@@ -49,7 +51,7 @@ import { ROOT } from '../src/render/server.ts';
 /** One tag per account and slide (week 44: a puzzler on two rows, a club handle shared by two members); the first row keeps it. */
 const uniqueTags = <T extends { username: string }>(tags: T[]): T[] => tags.filter((t, i) => tags.findIndex(u => u.username === t.username) === i);
 
-interface Built { userTags?: Record<number, Array<{ username: string; x: number; y: number }>>; stories?: string[]; id: string; title: string; pillar: string; format: Draft['format']; tags: Record<string, string | number>; facts: Record<string, QueryResult>; slides: string[]; alt: string[]; caption: string; captionPillar: string; searchPhrases?: string[]; properNouns?: string[] }
+interface Built { userTags?: Record<number, Array<{ username: string; x: number; y: number }>>; stories?: string[]; id: string; title: string; pillar: string; format: Draft['format']; tags: Record<string, string | number>; facts: Record<string, QueryResult>; noData?: boolean; slides: string[]; alt: string[]; caption: string; captionPillar: string; searchPhrases?: string[]; properNouns?: string[] }
 
 const dayOf = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Prague' });
 
@@ -283,6 +285,18 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       searchPhrases: ['jigsaw puzzle tracker', 'puzzle tracker'], properNouns: ['MySpeedPuzzling', 'App Store', 'iPhone', 'Android', 'Google'],
     };
   },
+  // Android launch (owner 2026-12-17): on Google Play, a day after our "up to three weeks". No data, so facts.json says so.
+  'android-launch': async () => {
+    activateVariant(HOUSE);
+    const slides = androidSlides(), stories = [androidStory()];
+    activateVariant(undefined);
+    return {
+      id: '2026-12-17-android-launch', title: "Android puzzlers, it's your turn! (Google Play launch)", pillar: 'community', format: 'carousel',
+      tags: { series: 'feature-launch', slot: 'launch-night', mechanic: 'news+humour+send-a-friend', template: 'android-launch', style: 'H4', follows: '2026-12-14-app-launch' },
+      facts: {}, noData: true, slides, stories, alt: androidAlt(), caption: androidCaption(), captionPillar: 'carousel',
+      searchPhrases: ['puzzle tracker'], properNouns: ['MySpeedPuzzling', 'MSP', 'Google Play', 'iPhone', 'Android', 'Google', 'Christmas'],
+    };
+  },
   'faster-postcards': async () => {
     const q = query('quiz-postcards', { fresh: true });
     const want: Array<[string, string]> = [['Postcard from Paris', 'Paris'], ['London Postcard', 'London'], ['New York Postcard', 'New York']];
@@ -382,7 +396,7 @@ const slides = await metered(join(ROOT, 'content/drafts/runs.jsonl'), { draft: b
 if (errors.length) { console.error(`QA errors, draft not saved:\n  ${errors.join('\n  ')}`); process.exit(refreshing ? 3 : 1); }
 if (!b.searchPhrases?.length) console.log('  note: the builder declares no searchPhrases, so the search-phrase check is skipped');
 const lint = lintCaption(b.caption, b.captionPillar as Parameters<typeof lintCaption>[1], { searchPhrases: b.searchPhrases, properNouns: b.properNouns });
-writeFileSync(join(DRAFTS, b.id, 'facts.json'), JSON.stringify(b.facts, null, 1) + '\n');
+writeFileSync(join(DRAFTS, b.id, 'facts.json'), JSON.stringify(b.noData ? { no_data: true } : b.facts, null, 1) + '\n');
 const now = new Date().toISOString();
 // Re-running a builder updates the draft: the version goes up, feedback.jsonl stays, and a caption the owner edited
 // (caption_author: human) is never replaced.

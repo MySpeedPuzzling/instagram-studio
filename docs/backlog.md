@@ -21,6 +21,8 @@ Updated 2026-10-17.
       visits, 12 follows, no bug reports; **pin: keep until the Android launch post**). No more checks; judge at +7 d in the 21 Dec review.
 - [ ] Owner: app launch carousel: 10 open comments (proposals in the +48 h report §2); in the app: bio link taps, follower split; on the
       admin page and in App Store Connect: first app days from Instagram, downloads, reviews.
+- [ ] **Android launch carousel `2026-12-17-android-launch`**: drafted 17 Dec, in review, waits for the owner's OK and a time. Then: Story by
+      hand (link sticker `https://myspeedpuzzling.com/get-app?from=instagram`), checks +24 h / +48 h / Story +22 h, pin it in place of the app launch.
 - [ ] **On Android day:** reply to the 4 Android comments on the app launch carousel (one was promised a message) and swap the pin.
 - [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.
 - [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25

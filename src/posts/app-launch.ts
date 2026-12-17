@@ -90,7 +90,7 @@ export function loose(o: { img: string; hole: Hole; cx: number; cy: number; size
 export const text = (top: number, size: number, html: string, o: { x?: number; w?: number; color?: string; weight?: number; lh?: number; align?: string } = {}) =>
   `<p class="h-abs" style="left:${o.x ?? X0}px; width:${o.w ?? CW}px; top:${f1(top)}px; margin:0; font-size:${size}px; line-height:${o.lh ?? 1.2}; font-weight:${o.weight ?? 500}; color:${o.color ?? 'var(--g-ink)'}; ${o.align ? `text-align:${o.align};` : ''}">${html}</p>`;
 export const badge = (x: number, y: number, w: number) => `<img src="${ART}/badge.svg" alt="Download on the App Store" style="position:absolute; left:${x}px; top:${y}px; width:${w}px; height:${f1(w * 40 / 119.664)}px">`;
-const title = (html: string, size: number, top = 96) => `<h1 class="h-title" style="top:${top}px; font-size:${size}px; line-height:1.03; letter-spacing:-0.02em; font-weight:800">${html}</h1>`;
+export const title = (html: string, size: number, top = 96) => `<h1 class="h-title" style="top:${top}px; font-size:${size}px; line-height:1.03; letter-spacing:-0.02em; font-weight:800">${html}</h1>`;
 
 /** Poster cover: coloured top piece with the headline, art on the navy below. The seam follows the text (60 px clear of knobs). */
 export function poster(o: { ground?: GroundKey; lines: Array<[text: string, px: number]>; dek?: string; art: (seam: number) => string; src: string; gap?: number }) {
@@ -148,7 +148,8 @@ const ICONS: Record<string, string> = {
 };
 const ICON_HULL: Hull = [[0.16, 0.12], [0.84, 0.12], [0.84, 0.88], [0.16, 0.88]];
 
-function shortcuts() {
+/** `plus` = the line under the four pieces, `src` = the footer (the Android launch reuses the slide). */
+export function shortcuts(o: { plus?: string; src?: string; icon?: string } = {}) {
   const rows: Array<[icon: string, name: string, line: string]> = [
     ['add', 'Add time', 'Finished? Type it in, done.'],
     ['watch', 'Stopwatch', 'Start it before the box is open.'],
@@ -159,12 +160,12 @@ function shortcuts() {
   const { jig, fits } = roomiestCut({ cols: 1, rows: 4, width: s, height: s * 4, x: X0, y: top, tabSize: 0.24 }, j => j.pieces, rows.map(() => ICON_HULL), 92, 15, 200);
   const art = jig.pieces.map((pc, i) => `<path d="${pc.d}" fill="${col[i]}" stroke="${GROUNDS.navyDeep.bg}" stroke-width="4"/>`).join('')
     + rows.map(([k], i) => `<g transform="translate(${f1(fits[i].x - fits[i].px / 2)} ${f1(fits[i].y - fits[i].px / 2)}) scale(${(fits[i].px / 24).toFixed(3)})" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g>`).join('');
-  return frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: SRC, body: `${title('Hold the icon.<br>Start the clock.', 84)}
-    ${[30, 15].map((d, i) => `<div aria-hidden="true" style="position:absolute; left:${X1 - 30 - 150 - d}px; top:${100 - d}px; width:${150 + 2 * d}px; height:${150 + 2 * d}px; box-sizing:border-box; border-radius:${36 + d}px; border:4px solid ${CORAL}; opacity:${i ? 0.9 : 0.4}"></div>`).join('')}<img src="${ART}/icon.png" alt="" style="position:absolute; left:${X1 - 30 - 150}px; top:100px; width:150px; height:150px; border-radius:34px">
+  return frame({ ground: 'navyDeep', kicker: '', device: 'piece', src: o.src ?? SRC, body: `${title('Hold the icon.<br>Start the clock.', 84)}
+    ${[30, 15].map((d, i) => `<div aria-hidden="true" style="position:absolute; left:${X1 - 30 - 150 - d}px; top:${100 - d}px; width:${150 + 2 * d}px; height:${150 + 2 * d}px; box-sizing:border-box; border-radius:${36 + d}px; border:4px solid ${CORAL}; opacity:${i ? 0.9 : 0.4}"></div>`).join('')}<img src="${ART}/${o.icon ?? 'icon.png'}" alt="" style="position:absolute; left:${X1 - 30 - 150}px; top:100px; width:150px; height:150px; border-radius:34px">
     ${text(296, 36, 'Press and hold the app icon for four shortcuts:', { color: 'var(--g-soft)' })}
     <svg style="position:absolute; left:0; top:0" width="${W}" height="${FEED_H}" viewBox="0 0 ${W} ${FEED_H}" aria-hidden="true">${art}</svg>
     ${rows.map(([, t, d], i) => text(top + i * s + 34, 52, t, { x: tx, w: tw, weight: 800, lh: 1.05 }) + text(top + i * s + 96, 34, d, { x: tx, w: tw, color: 'var(--g-soft)' })).join('')}
-    ${text(top + 4 * s + 34, 36, 'Plus a home screen widget and notifications.', { weight: 700 })}` });
+    ${text(top + 4 * s + 34, 36, o.plus ?? 'Plus a home screen widget and notifications.', { weight: 700 })}` });
 }
 
 /** Version 1.0: a 5 x 3 jigsaw, one piece sits crooked. The cut is the one that leaves "1.0" the most room. */
@@ -178,7 +179,7 @@ export function crooked(x: number, y: number, cell: number, cols = 5, rows = 3, 
       <text x="${f1(fit.x)}" y="${f1(fit.y + size * 0.35)}" text-anchor="middle" style="font-size:${size}px; font-weight:800; fill:${INK}">1.0</text></g></g></svg>`;
 }
 /** The app's ☰ button, drawn (the glyph isn't in our font). */
-const MENU = `<svg width="38" height="30" viewBox="0 0 38 30" style="display:inline-block; vertical-align:-3px" role="img" aria-label="menu"><path d="M4 5h30M4 15h30M4 25h30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
+export const MENU = `<svg width="38" height="30" viewBox="0 0 38 30" style="display:inline-block; vertical-align:-3px" role="img" aria-label="menu"><path d="M4 5h30M4 15h30M4 25h30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
 
 export const coverSlide = () => poster({ lines: [['Puzzlers,', 104], ['we have an app.', 118]], dek: 'MySpeedPuzzling is on the App Store.', art: coverArt, src: 'iPhone now, Android next' });
 

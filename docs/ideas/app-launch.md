@@ -83,6 +83,10 @@ The gift vouchers end 20 Dec, so no app post on that weekend except "MISSING".
   single scan when adding a time or searching is open to everyone (check before drafting).
 - Screens come from the app repo's store captures: accounts that agreed for the store, or made-up people. Ask before a real player's
   screen is the main picture of a post.
+- **Android** (17 Dec): the robot may be used and changed when its Creative Commons line is in the post; never the Android wordmark; the Google Play
+  badge is the official file, unmodified, at least as large as the App Store one. Android posts show Android captures, never iPhone ones.
+- The guest welcome screen lists live solves with puzzlers' names under "Today in the community": always crop above it. Lean a phone
+  with that screen to the left only; to the right its tilted wall of covers looks level, like a glitch.
 - Numbers fresh on the day.
 
 ## How we judge it

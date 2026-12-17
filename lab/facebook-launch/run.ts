@@ -74,16 +74,16 @@ function iphone(x: number, y: number, w: number, img: string, rot = 0) {
   const b = Math.round(w * 0.026), sw = w - 2 * b, sh = sw * 2868 / 1320, r = w * 0.155;
   return `<div data-qa-bleed data-qa-overlap-ok aria-hidden="true" style="position:absolute; left:${x}px; top:${y}px; width:${w}px; height:${f1(sh + 2 * b)}px; border-radius:${f1(r)}px; background:#0f141d; transform:rotate(${rot}deg); box-shadow:0 30px 70px -8px rgba(40,10,50,.6)"><div style="position:absolute; left:${b}px; top:${b}px; width:${sw}px; height:${f1(sh)}px; border-radius:${f1(r - b)}px; overflow:hidden; background:#fff"><img src="${ART}/cap/${img}.png" alt="" style="width:${sw}px; height:${f1(sh)}px; display:block"><div style="position:absolute; left:${f1(sw * 0.36)}px; top:${f1(sw * 0.028)}px; width:${f1(sw * 0.28)}px; height:${f1(sw * 0.083)}px; border-radius:99px; background:#0f141d"></div></div></div>`;
 }
-function year() {
+function year(title: string, sub: string, lang = '') {
   return sheet(CORALS, `${WAVES}
-    ${text(45, 46, 1000, 114, 'How many pieces<br>this year?', { weight: 800, lh: 1.0 })}
-    ${text(45, 292, 990, 43, 'Your puzzle year and your whole collection.', { weight: 600 })}
-    ${phone(34, 462, 500, 'collection')}${iphone(452, 378, 588, 'year')}`);
+    ${text(45, 46, 1000, 114, title, { weight: 800, lh: 1.0 })}
+    ${text(45, 292, 990, 43, sub, { weight: 600 })}
+    ${phone(34, lang ? 480 : 462, 500, `collection${lang}`)}${iphone(452, lang ? 394 : 378, 588, `year${lang}`)}`);
 }
 
 const r = await createRenderer(DIR);
 try {
-  for (const [id, html] of [['F3', year()], ['F1', days()], ['F2', questions()]] as const) {
+  for (const [id, html] of [['F3', year('How many pieces<br>this year?', 'Your puzzle year and your whole collection.')], ['F3-cs', year('Kolik dílků<br>letos?', 'Celý puzzle rok a celá sbírka v jedné aplikaci.', '-cs')], ['F1', days()], ['F2', questions()]] as const) {
     const res = await r.render({ id, html: page(html, { css: HOUSE_CSS, title: `FB1 ${id}` }) });
     console.log(id, res.qa.errors.length ? `ERRORS ${res.qa.errors.join(' | ')}` : 'ok');
   }

@@ -66,7 +66,7 @@ function questions() {
   const Q: Array<[string, string]> = [['Who has my puzzle?', 'lent'], ['Which one is next?', 'picker'], ['Can I finish it tonight?', 'prediction']];
   return sheet(CORALS, `${WAVES}${text(45, 56, 990, 84, 'Three questions every puzzler asks.', { weight: 800, lh: 1.04 })}
     ${Q.map(([q, img], i) => text(x0 + i * (w + gap), 356, w, 42, q, { weight: 800, lh: 1.12, align: 'center' }) + phone(x0 + i * (w + gap), y, w, img)).join('')}
-    ${text(45, 1242, 990, 38, 'For every puzzler, fast or slow.', { weight: 600, align: 'center' })}`);
+    ${text(45, 1242, 990, 38, 'MySpeedPuzzling, for every puzzler, fast or slow.', { weight: 600, align: 'center' })}`);
 }
 
 // ---------------------------------------------------------------- F3

@@ -194,6 +194,11 @@ How to maintain it:
 
 ## Captions and voice
 
+- **Anything that could raise a question is explained right where it stands** (owner, 2026-12-17: "anything that could raise a
+  questions must be explained"). Before showing a draft, read each slide alone and ask: who is this about, what is counted,
+  where does it come from, why is it so high or low? A surprising number or an unnamed person gets its few words on the same
+  slide, not only in the caption ("One puzzler on MSP, we won't say the name"). The AI reviewers get the same question.
+
 - **Paths in the app are named exactly where people click:** "Your profile → Import a spreadsheet" (the avatar
   dropdown), never "Menu → …": MSP also has a hamburger menu, so "menu" misleads. Check the label in the app's EN
   translations. (owner, 2026-11-15, import launch)

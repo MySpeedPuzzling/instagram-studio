@@ -11,7 +11,7 @@ The Christmas sequel to the pile of shame (12 Nov: our most commented post). Car
 | 3 | "But you still want 9590 more": wish lists of 328 puzzlers who already have a pile | piles + wish lists | **C** endless blank paper roll down a navy wall and over the floor | the list in handwriting |
 | 4 | "49% of the Christmas puzzles you own are still unsolved" (all puzzles: 36%) | 1221 of 2496 | **D** under the tree, empty floor, warm lights | real Christmas boxes with "% unsolved" labels |
 | 5 | "What Santa hears most": top five, Disney & Pixar Color Palette on 57 wish lists | wish lists | none, the boxes are the picture | real boxes |
-| 6 | "And what does Jan, the MSP tech guy, wish for?" "Android app approved by Google ASAP!!!" (owner, 17 Dec) | | **F** a note on the developer's desk, laptop edge, coffee | handwriting |
+| 6 | "And what does Jan, the MSP tech guy, wish for?" "Our app is out on iPhone. The Android one is still waiting for Google." + "Android app approved by Google ASAP!!!" (owner, 17 Dec) | | **F** a note on the developer's desk, laptop edge, coffee | handwriting |
 | 7 | "P.S. What is on your list for Santa?" + "P.P.S. We know it's a puzzle." (owner, 17 Dec; the send line is only in the caption) | | **E** sealed envelope, coral wax seal | |
 
 ## Rules for the photos

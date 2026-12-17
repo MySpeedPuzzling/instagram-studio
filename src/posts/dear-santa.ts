@@ -106,8 +106,8 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     return slide(ctx(2), 'data', {
       kicker: KICKER, src: brands(s.pile), title: `${fmtInt(s.unsolved)} puzzles are still waiting on your shelves`, titleSize: 's',
       body: `${photo('floor', top, height, 'dark wooden floor from above, fairy lights at the edges')}<div style="position:absolute; left:0; top:${top}px; width:${W}px; height:${height}px; overflow:hidden"><div style="position:absolute; left:0; top:${-top}px">${heap}</div></div>`
-        + at(X0, 318, CW, 36, `On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. You had one job.`, '; font-weight:600')
-        + at(X0, 376, CW, 30, `The biggest pile: ${hot(`<b>${fmtInt(s.biggest)} puzzles</b>`)}. We hope that shelf is bolted to the wall.`, '; color:var(--g-soft)'),
+        + at(X0, 318, CW, 34, `From ${fmtInt(s.collections)} collections on MSP. On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. You had one job.`, '; font-weight:600')
+        + at(X0, 418, CW, 30, `Biggest pile: ${hot(`<b>${fmtInt(s.biggest)}</b>`)}. We hope that shelf is bolted to the wall.`, '; color:var(--g-soft)'),
     }).html;
   };
 
@@ -118,23 +118,23 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     return slide(ctx(3), 'data', {
       kicker: KICKER, src: s.src, title: `But you still want ${fmtInt(s.wishes)} more`, titleSize: 's',
       body: `${FONT}${photo('scroll', top, height, 'an endless blank paper roll down a navy wall and over the floor')}${paper}`
-        + at(X0, 262, CW, 36, `That’s what the wish lists of ${hot(`<b>${s.wishers} puzzlers</b>`)} add up to. Every one of them already has a pile at home.`, '; font-weight:600')
+        + at(X0, 262, CW, 34, `From the wish lists of ${hot(`<b>${s.wishers} puzzlers</b>`)} on MSP. Every one of them already has a pile at home.`, '; font-weight:600')
         + list.map((t, i) => hand(310, top + 170 + i * 88, 480, 58, `${t.startsWith('(') ? '' : '– '}${h(t)}`)).join(''),
     }).html;
   };
 
   const xmas = () => {
-    const top = 440, height = FEED.footRule - top, floor = 1130;
+    const top = 440, height = FEED.footRule - top, floor = 1085;
     const bs = s.xmasBoxes.filter(b => b.ar > 1).slice().sort((a, b) => b.n / b.of - a.n / a.of).slice(0, 4);
     const w = 300, spots = [[70, floor - 250, -2], [390, floor - 250, 1.5], [710, floor - 250, -1], [390, floor - 20, 0]];
     const boxes = bs.slice(0, 3).map((b, i) => {
       const hh = w / b.ar, [x, , rot] = spots[i], y = floor - hh - 40;
-      return boxImg(b, x, y, w, hh, rot) + `<p data-qa-bg="#ec726f" style="position:absolute; left:${x + w / 2 - 110}px; top:${f1(y + hh + 14)}px; width:220px; padding:8px 0 10px; text-align:center; background:#ec726f; color:#1d2433; border-radius:8px; font-size:30px; line-height:1.1; font-weight:800">${Math.round((100 * b.n) / b.of)}% unsolved</p>`;
+      return boxImg(b, x, y, w, hh, rot) + `<p data-qa-bg="#ec726f" style="position:absolute; left:${x + w / 2 - 140}px; top:${f1(y + hh + 14)}px; width:280px; padding:8px 0 10px; text-align:center; background:#ec726f; color:#1d2433; border-radius:8px; font-size:30px; line-height:1.1; font-weight:800">${Math.round((100 * b.n) / b.of)}% of owners<br>haven’t solved it</p>`;
     }).join('');
     return slide(ctx(4), 'data', {
       kicker: KICKER, src: brands(bs), title: `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved`, titleSize: 's',
       body: photo('tree', top, height, 'under the Christmas tree, empty floor') + boxes
-        + at(X0, 318, CW, 34, `${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it’s ${s.pct}%. There’s still time!`, '; font-weight:600'),
+        + at(X0, 318, CW, 34, `${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)} in your collections on MSP. For all puzzles it’s ${s.pct}%. There’s still time!`, '; font-weight:600'),
     }).html;
   };
 
@@ -147,7 +147,7 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
     return slide(ctx(5), 'data', {
       kicker: KICKER, src: brands(s.wish), title: 'What Santa hears most', titleSize: 's',
       body: boxImg(a, X0, y0, aw, ah, -1.5) + at(X0 + aw + 40, y0 + 30, CW - aw - 40, 130, hot(String(a.n)), '; font-weight:800; line-height:1')
-        + at(X0 + aw + 40, y0 + 172, CW - aw - 40, 34, 'wish lists want', '; font-weight:600') + at(X0 + aw + 40, y0 + 222, CW - aw - 40, 38, h(a.puzzle), '; font-weight:800; line-height:1.15') + rows,
+        + at(X0 + aw + 40, y0 + 172, CW - aw - 40, 30, 'MSP wish lists want', '; font-weight:600') + at(X0 + aw + 40, y0 + 222, CW - aw - 40, 38, h(a.puzzle), '; font-weight:800; line-height:1.15') + rows,
     }).html;
   };
 
@@ -159,7 +159,7 @@ export function santaSlides(v: Variant, s: SantaSpec): string[] {
       kicker: KICKER, src: 'myspeedpuzzling.com', title: 'And what does Jan, the MSP tech guy, wish for?', titleSize: 's',
       body: `${FONT}${photo('note', top, height, 'a note on the developer’s desk, laptop edge, coffee mug')}${paper}`
         + hand(250, top + 190, 600, 88, 'Android app approved by Google', -2) + hand(262, top + 500, 600, 128, '<b>ASAP!!!</b>', -2)
-        + at(X0, 318, CW, 34, 'Just one thing this year. Santa, please.', '; font-weight:600'),
+        + at(X0, 318, CW, 34, 'Our app is out on iPhone. The Android one is still waiting for Google.', '; font-weight:600'),
     }).html;
   };
 
@@ -180,11 +180,11 @@ export function santaAlt(s: SantaSpec): string[] {
   const x = s.xmasBoxes.filter(b => b.ar > 1).slice().sort((a, b) => b.n / b.of - a.n / a.of).slice(0, 3), [a, ...rest] = s.wish;
   return [
     `Cover: a handwritten letter on a desk. Dear Santa, I have ${s.letter.unsolved} unsolved puzzles. Please bring ${s.letter.wishes} more. Signed: one puzzler on MSP (we won't say the name).`,
-    `${fmtInt(s.unsolved)} puzzles are still waiting unsolved in MySpeedPuzzling collections. On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. The biggest pile has ${fmtInt(s.biggest)} puzzles. A wooden floor covered in puzzle boxes.`,
+    `${fmtInt(s.unsolved)} puzzles are still waiting unsolved in ${fmtInt(s.collections)} MySpeedPuzzling collections. On ${NOV.day} it was ${fmtInt(NOV.unsolved)}. The biggest pile has ${fmtInt(s.biggest)} puzzles. A wooden floor covered in puzzle boxes.`,
     `But you still want ${fmtInt(s.wishes)} more: the wish lists of ${s.wishers} puzzlers who already have a pile at home. An endless paper roll with a handwritten list: a 500, another 500, the one with the cats, a 1000, one more 500.`,
-    `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% unsolved`).join('; ')}.`,
+    `${s.xmas.pct}% of the Christmas puzzles you own are still unsolved, ${fmtInt(s.xmas.unsolved)} of ${fmtInt(s.xmas.owned)}. For all puzzles it is ${s.pct}%. Under a Christmas tree: ${x.map(b => `${b.puzzle}, ${Math.round((100 * b.n) / b.of)}% of owners haven't solved it`).join('; ')}.`,
     `What Santa hears most: ${a.puzzle} is on ${a.n} wish lists. Then ${rest.map(b => `${b.puzzle} ${b.n}`).join(', ')}. All by Ravensburger, 500 pieces.`,
-    'And what does Jan, the MSP tech guy, wish for? A handwritten note on a desk: Android app approved by Google ASAP!!!',
+    'And what does Jan, the MSP tech guy, wish for? Our app is out on iPhone, the Android one is still waiting for Google. A handwritten note on a desk: Android app approved by Google ASAP!!!',
     'P.S. What is on your list for Santa? P.P.S. We know it is a puzzle. A white envelope with a coral wax seal.',
   ];
 }

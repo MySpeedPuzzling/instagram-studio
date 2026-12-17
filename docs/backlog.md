@@ -29,6 +29,7 @@ Updated 2026-10-17.
   (`content/labs/FB1/post-cs.txt`, owner's photo first, then `F3-cs.jpg`). Next: help with the comments when the owner pastes them. How it was made: pictures: the owner's WJPC photo first, then F3 (yearly stats + collection; F2, three questions, stays out) from
   `lab/facebook-launch/run.ts`, text and ready answers in `content/labs/FB1/post.md`, link `get-app?from=facebook` in a comment. When the compact
   library page is live in the app (its step 2 was still being built on 17 Dec), capture it for later posts.
+- [ ] Owner: Christmas profile picture (Santa hat logo, `content/labs/AV1/msp-avatar-santa.jpg`, built by `lab/logo/avatar.ts`); early January: back to the plain logo.
 - [ ] **Android day, left with the owner:** swap the pin, post the Story (then schedule its +22 h check). The 4 Android comments on the app launch
   carousel were answered 17 Dec 19:41.
 - [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.

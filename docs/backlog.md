@@ -25,7 +25,8 @@ Updated 2026-10-17.
       `check-android-launch-24` Fri 18 Dec 19:40, `check-android-launch-48` Sat 19 Dec 19:40 (pin verdict).
 - [ ] Owner: Android launch Story by hand (link sticker `https://myspeedpuzzling.com/get-app?from=instagram`); then schedule its check at +22 h.
 - [ ] Android launch, next: the loud push from `docs/ideas/app-launch.md` (Facebook groups, Reddit, clubs, creators, newsletter).
-- [ ] **Facebook puzzle group post** (owner posts by hand, openly as the maker): pictures: the owner's WJPC photo first, then F3 (yearly stats + collection; F2, three questions, stays out) from
+- [ ] **Facebook puzzle group post: English one POSTED by the owner Thu 17 Dec evening, waiting for the group admins' approval; Czech version ready for a Czech group**
+  (`content/labs/FB1/post-cs.txt`, owner's photo first, then `F3-cs.jpg`). Next: help with the comments when the owner pastes them. How it was made: pictures: the owner's WJPC photo first, then F3 (yearly stats + collection; F2, three questions, stays out) from
   `lab/facebook-launch/run.ts`, text and ready answers in `content/labs/FB1/post.md`, link `get-app?from=facebook` in a comment. When the compact
   library page is live in the app (its step 2 was still being built on 17 Dec), capture it for later posts.
 - [ ] **Android day, left with the owner:** swap the pin, post the Story (then schedule its +22 h check). The 4 Android comments on the app launch

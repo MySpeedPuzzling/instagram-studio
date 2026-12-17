@@ -6,13 +6,14 @@ Updated 2026-10-17.
 
 ## Now
 
-- [ ] **"Dear Santa" carousel, owner OK on the idea 17 Dec, for Thu 17 Dec ~16:00** (Christmas sequel to the pile of shame; scenario
-  - 17 Dec ~00:55, owner notes done: cover 566 / 662 signed "One puzzler on MSP (we won't say the name)", slide 6 "the MSP tech guy", last slide
-    P.S. + P.P.S., Santa hat logo. Open: ComfyUI plates (owner says when, in the morning of 17 Dec; no watcher runs), fresh data, humanizer, three-model review, owner OK.
-      `docs/ideas/dear-santa.md`, draft `2026-12-17-dear-santa` = wireframe with live data, status `drafted`). Waits for the ComfyUI run
-      (lab SA1, 12 stills), which starts when the other Claude Code sessions are quiet; then visual review and the owner's OK. Owner, 17 Dec: no quiz (the numbers don't support it); wants a proven format that hasn't run for a while,
-      out today or tomorrow. Not picked so far: Reel about the Christmas puzzle solved again and again without the box (reserved for
-      December, 27 Oct decision) and "When did your Christmas start?" (`christmas-quiz`). "MISSING" would move to January.
+- [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;
+  scenario `docs/ideas/dear-santa.md`, builder `src/posts/dear-santa.ts`, draft `2026-12-17-dear-santa` = wireframe with live data (status `drafted`,
+  numbers from 17 Dec: re-query `--fresh` before any use). Done: cover 566 / 662 signed "One puzzler on MSP (we won't say the name)", slide 6
+  "the MSP tech guy" + Android wish, P.S. + P.P.S. last slide, Santa hat logo, every number explained, humanizer pass. Not done: plates fitting,
+  three-model review, owner OK. Lab SA1 stopped after 3 of 12 stills (a-letter 811, b-floor 821, c-scroll 831, not yet looked at), run with
+  Docker on (27 containers): 1794 s / 458 s / 1640 s per image, 19 GB peak, so about 3–10× slower than on a calm Mac. Only fits before
+  Christmas; otherwise reuse the idea in December 2027. Not picked on 17 Dec: Reel about the Christmas puzzle solved again and again without
+  the box (reserved for December, 27 Oct decision) and "When did your Christmas start?" (`christmas-quiz`). "MISSING" would move to January.
 - [x] **App launch carousel PUBLISHED Mon 14 Dec 22:52** (https://www.instagram.com/p/Dg8dj5wkXgH/, `2026-12-14-app-launch`): checks
       `check-app-launch-24` **done** Tue 15 Dec 22:55 (`content/reports/2026-12-14-app-launch-check-24h.md`: 1742 reach = 1.56× median,
       73 sends, 94 profile visits, 10 follows, no bug reports); `check-app-launch-48` **done** Wed 16 Dec 22:55

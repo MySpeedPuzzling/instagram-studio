@@ -25,7 +25,11 @@ Updated 2026-10-17.
       `check-android-launch-24` Fri 18 Dec 19:40, `check-android-launch-48` Sat 19 Dec 19:40 (pin verdict).
 - [ ] Owner: Android launch Story by hand (link sticker `https://myspeedpuzzling.com/get-app?from=instagram`); then schedule its check at +22 h.
 - [ ] Android launch, next: the loud push from `docs/ideas/app-launch.md` (Facebook groups, Reddit, clubs, creators, newsletter).
-- [ ] **On Android day:** reply to the 4 Android comments on the app launch carousel (one was promised a message) and swap the pin.
+- [ ] **Facebook puzzle group post** (owner posts by hand, openly as the maker): pictures F3 (yearly stats + collection) and F2 (three questions) from
+  `lab/facebook-launch/run.ts`, text and ready answers in `content/labs/FB1/post.md`, link `get-app?from=facebook` in a comment. When the compact
+  library page is live in the app (its step 2 was still being built on 17 Dec), capture it for later posts.
+- [ ] **Android day, left with the owner:** swap the pin, post the Story (then schedule its +22 h check). The 4 Android comments on the app launch
+  carousel were answered 17 Dec 19:41.
 - [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.
 - [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25
       (`content/reports/2026-12-14-app-launch-story-check-22h.md`: 384 reach at +22.5 h = 0.91× Story median, 2 replies, 3 shares,

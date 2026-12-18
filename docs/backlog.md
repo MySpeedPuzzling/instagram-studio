@@ -151,9 +151,15 @@ Updated 2026-10-17.
       Thu 17 Dec 19:10 (`content/reports/2026-12-15-reel-tv-c5-competition-check-48h.md`: still **106**, day 2 +0, 0
       interactions, not graduated; **stop rule met**, fifth clip in a row under ~600, nothing left to hold; no pin change). No
       more C5 checks.
-      **C6** (the last clip) published Thu 17 Dec 19:06 (https://www.instagram.com/reel/DhDyB0qhksK/). **C6 checks:** `-24` Fri
-      18 Dec 19:06, `-48` Sat 19 Dec 19:06 (suggested: drop it, day 2 added 0 to 3 accounts on all five clips:
+      **C6** (the last clip) published Thu 17 Dec 19:06 (https://www.instagram.com/reel/DhDyB0qhksK/). **C6 checks:** `-24` **done** Fri
+      18 Dec 19:06 (`content/reports/2026-12-17-reel-tv-c6-training-check-24h.md`: **106**, tied with C5 for the weakest,
+      stopped at ~+13 h; 0 likes/comments/sends, 1 save, skip 46 %, avg watch 5.4 s of 16 s, not graduated; series done),
+      `-48` Sat 19 Dec 19:06 (suggested: drop it, day 2 added 0 to 3 accounts on all five clips:
       `tools/scheduled/schedule.sh remove check-2026-12-17-reel-tv-c6-training-48`).
+- [ ] Owner, C6 in the app: follows and profile visits, shared to followers? (the data says no), views by source (search for
+      "speed puzzling" / "1000 piece puzzle"?), what is on screen at ~5 s where the average viewer leaves.
+- [ ] Owner: open comments on the Android launch (6 short ones, one in German) and the app launch ("RIP to the tab", 5 likes;
+      "app picks the next box"; "partner finder"); replies in `content/reports/2026-12-17-reel-tv-c6-training-check-24h.md` §2.
 - [ ] Owner, C5 in the app: follows and profile visits (could change the verdict), shared to followers? (the data says no),
       views by source (search for "puzzle competition"?), retention at ~3.4 / 6.5 s.
 - [ ] Idea from C5: strangers skipped "how a puzzle competition works"; try it as a carousel for followers instead (untested).

@@ -22,8 +22,14 @@ Updated 2026-10-17.
 - [ ] Owner: app launch carousel: 10 open comments (proposals in the +48 h report §2); in the app: bio link taps, follower split; on the
       admin page and in App Store Connect: first app days from Instagram, downloads, reviews.
 - [x] **Android launch carousel PUBLISHED Thu 17 Dec 19:36** (https://www.instagram.com/p/DhD1ijCoQpK/, `2026-12-17-android-launch`): checks
-      `check-android-launch-24` Fri 18 Dec 19:40, `check-android-launch-48` Sat 19 Dec 19:40 (pin verdict).
-- [ ] Owner: Android launch Story by hand (link sticker `https://myspeedpuzzling.com/get-app?from=instagram`); then schedule its check at +22 h.
+      `check-android-launch-24` **done** Fri 18 Dec 19:40 (`content/reports/2026-12-17-android-launch-check-24h.md`: 650 reach =
+      0.60× median, 0.37× the App Store launch; 50 sends = 7.7 % of reach, likes 17.7 %; 12 profile visits, 0 follows; no bug
+      reports), `check-android-launch-48` Sat 19 Dec 19:40 (pin verdict).
+- [x] Android launch Story posted by the owner Thu 17 Dec 22:47. No check prompt was found; its numbers at +20.9 h are in the carousel's
+      +24 h report (365 reach, 2 replies, 1 share). No more checks.
+- [ ] Owner, Android launch in the apps: Story link taps (before it expires ~22:47 Fri), Google Play installs 17–18 Dec and reviews,
+      `get-app?from=instagram` hits, follower split of the carousel; 6 short open comments (replies in the +24 h report §2).
+- [ ] App session: Google Play lists the app under "Sports", not "Puzzle" (a launch commenter noticed; owner said they'd recheck).
 - [ ] Android launch, next: the loud push from `docs/ideas/app-launch.md` (Facebook groups, Reddit, clubs, creators, newsletter).
 - [ ] **Facebook puzzle group post: English one POSTED by the owner Thu 17 Dec evening, waiting for the group admins' approval; Czech version ready for a Czech group**
   (`content/labs/FB1/post-cs.txt`, owner's photo first, then `F3-cs.jpg`). Next: help with the comments when the owner pastes them. How it was made: pictures: the owner's WJPC photo first, then F3 (yearly stats + collection; F2, three questions, stays out) from
@@ -158,7 +164,7 @@ Updated 2026-10-17.
       `tools/scheduled/schedule.sh remove check-2026-12-17-reel-tv-c6-training-48`).
 - [ ] Owner, C6 in the app: follows and profile visits, shared to followers? (the data says no), views by source (search for
       "speed puzzling" / "1000 piece puzzle"?), what is on screen at ~5 s where the average viewer leaves.
-- [ ] Owner: open comments on the Android launch (6 short ones, one in German) and the app launch ("RIP to the tab", 5 likes;
+- [ ] Owner: open comments on the Android launch (6 short ones, one in German; still open at the +24 h check) and the app launch ("RIP to the tab", 5 likes;
       "app picks the next box"; "partner finder"); replies in `content/reports/2026-12-17-reel-tv-c6-training-check-24h.md` §2.
 - [ ] Owner, C5 in the app: follows and profile visits (could change the verdict), shared to followers? (the data says no),
       views by source (search for "puzzle competition"?), retention at ~3.4 / 6.5 s.

@@ -2,6 +2,13 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Android launch carousel at +48 h (2026-12-19; report `content/reports/2026-12-17-android-launch-check-48h.md`)
+- **Launch sends come on the first night (n = 3):** 50 of 50 here, 47 of 47 for the import launch, 68 of 74 for the App Store launch.
+- **A high send rate didn't bring reach or follows (a hunch, n = 2):** Android 7.2 % and import 6.2 % of reach sent, but 696 and 756
+  reach, 0 and 1 follows.
+- **The second "the app is out" post in three days reached about a third of the first** (696 against 1959). Smaller audience or
+  repetition: one post can't tell.
+
 ## TV clip C6 "training" (Trial Reel) at +48 h, series closed (2026-12-19; report `content/reports/2026-12-17-reel-tv-c6-training-check-48h.md`)
 - **Subtitled TV clips as Trials didn't find a new audience (n = 6):** 106–260 reach each, together 9 likes, 2 saves, 0 comments, 0
   sends, none shared to followers as far as the API shows. The limit is probably the format, not the topic; no other format was tested.

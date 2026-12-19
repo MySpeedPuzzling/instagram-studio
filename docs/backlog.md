@@ -24,11 +24,15 @@ Updated 2026-10-17.
 - [x] **Android launch carousel PUBLISHED Thu 17 Dec 19:36** (https://www.instagram.com/p/DhD1ijCoQpK/, `2026-12-17-android-launch`): checks
       `check-android-launch-24` **done** Fri 18 Dec 19:40 (`content/reports/2026-12-17-android-launch-check-24h.md`: 650 reach =
       0.60× median, 0.37× the App Store launch; 50 sends = 7.7 % of reach, likes 17.7 %; 12 profile visits, 0 follows; no bug
-      reports), `check-android-launch-48` Sat 19 Dec 19:40 (pin verdict).
+      reports), `check-android-launch-48` **done** Sat 19 Dec 19:40 (`content/reports/2026-12-17-android-launch-check-48h.md`:
+      696 reach = 0.64× median, App Store launch 1959; 50 sends, none on day 2; 0 follows; **pin: swap the app launch carousel for
+      this one**). No more checks; look again in the 21 Dec review.
+- [ ] Idea, early January: an evergreen "MSP on your phone" post for both stores, pinned in place of the Android launch carousel
+      (Santa hat and "three weeks" slide go stale). Needs the owner's OK and a draft.
 - [x] Android launch Story posted by the owner Thu 17 Dec 22:47. No check prompt was found; its numbers at +20.9 h are in the carousel's
       +24 h report (365 reach, 2 replies, 1 share). No more checks.
-- [ ] Owner, Android launch in the apps: Story link taps (before it expires ~22:47 Fri), Google Play installs 17–18 Dec and reviews,
-      `get-app?from=instagram` hits, follower split of the carousel; 6 short open comments (replies in the +24 h report §2).
+- [ ] Owner, Android launch in the apps: Story link taps (Story archive), Google Play installs 17–19 Dec and reviews,
+      `get-app?from=instagram` hits, follower split of the carousel; 7 short open comments (replies in the +48 h report §2).
 - [ ] App session: Google Play lists the app under "Sports", not "Puzzle" (a launch commenter noticed; owner said they'd recheck).
 - [ ] Android launch, next: the loud push from `docs/ideas/app-launch.md` (Facebook groups, Reddit, clubs, creators, newsletter).
 - [ ] **Facebook puzzle group post: English one POSTED by the owner Thu 17 Dec evening, waiting for the group admins' approval; Czech version ready for a Czech group**
@@ -36,8 +40,8 @@ Updated 2026-10-17.
   `lab/facebook-launch/run.ts`, text and ready answers in `content/labs/FB1/post.md`, link `get-app?from=facebook` in a comment. When the compact
   library page is live in the app (its step 2 was still being built on 17 Dec), capture it for later posts.
 - [ ] Owner: Christmas profile picture (Santa hat logo, `content/labs/AV1/msp-avatar-santa-gloss.jpg` = the app icon's tint; plain white and glass versions beside it, built by `lab/logo/avatar.ts`); early January: back to the plain logo.
-- [ ] **Android day, left with the owner:** swap the pin, post the Story (then schedule its +22 h check). The 4 Android comments on the app launch
-  carousel were answered 17 Dec 19:41.
+- [ ] **Android day, left with the owner:** swap the pin if not done yet (confirmed by the +48 h check; app steps in its §4). Story posted
+  17 Dec, expired. The 4 Android comments on the app launch carousel were answered 17 Dec 19:41.
 - [ ] App session: feature request from the launch comments: personal puzzling streak in the home screen widget.
 - [x] App launch Story 1 posted by the owner Mon 14 Dec 22:56: check `check-app-launch-story` **done** Tue 15 Dec 21:25
       (`content/reports/2026-12-14-app-launch-story-check-22h.md`: 384 reach at +22.5 h = 0.91× Story median, 2 replies, 3 shares,

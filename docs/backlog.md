@@ -160,16 +160,17 @@ Updated 2026-10-17.
       **C6** (the last clip) published Thu 17 Dec 19:06 (https://www.instagram.com/reel/DhDyB0qhksK/). **C6 checks:** `-24` **done** Fri
       18 Dec 19:06 (`content/reports/2026-12-17-reel-tv-c6-training-check-24h.md`: **106**, tied with C5 for the weakest,
       stopped at ~+13 h; 0 likes/comments/sends, 1 save, skip 46 %, avg watch 5.4 s of 16 s, not graduated; series done),
-      `-48` Sat 19 Dec 19:06 (suggested: drop it, day 2 added 0 to 3 accounts on all five clips:
-      `tools/scheduled/schedule.sh remove check-2026-12-17-reel-tv-c6-training-48`).
+      `-48` **done** Sat 19 Dec 19:06 (`content/reports/2026-12-17-reel-tv-c6-training-check-48h.md`: **107**, day 2 +1, 0
+      likes/comments/sends, 1 save, not graduated; **stop rule met**, sixth clip in a row under ~600, nothing left to hold; no pin
+      change). No more C6 checks; all six clips are out and checked.
 - [ ] Owner, C6 in the app: follows and profile visits, shared to followers? (the data says no), views by source (search for
       "speed puzzling" / "1000 piece puzzle"?), what is on screen at ~5 s where the average viewer leaves.
-- [ ] Owner: open comments on the Android launch (6 short ones, one in German; still open at the +24 h check) and the app launch ("RIP to the tab", 5 likes;
-      "app picks the next box"; "partner finder"); replies in `content/reports/2026-12-17-reel-tv-c6-training-check-24h.md` §2.
+- [ ] Owner: open comments on the Android launch (7 short ones, one in German, one new on Sat 19 Dec) and the app launch ("RIP to the tab", 5 likes;
+      "app picks the next box"; "partner finder"); replies in `content/reports/2026-12-17-reel-tv-c6-training-check-48h.md` §2.
 - [ ] Owner, C5 in the app: follows and profile visits (could change the verdict), shared to followers? (the data says no),
       views by source (search for "puzzle competition"?), retention at ~3.4 / 6.5 s.
 - [ ] Idea from C5: strangers skipped "how a puzzle competition works"; try it as a carousel for followers instead (untested).
-- [ ] Owner, now that C6 is out: end the TV clip series there (suggested; C1–C5 ended at 106–260, 0 comments, 0 sends), and replace the ~600 Trial bar with "graduated, or any
+- [ ] Owner, now that C6 is out: end the TV clip series there (suggested; C1–C6 ended at 106–260, 0 comments, 0 sends), and replace the ~600 Trial bar with "graduated, or any
       sends/follows, or ~300 at +24 h".
 - [x] **Puzzler types carousel** (`2026-12-13-puzzler-types`): published Tue 15 Dec 18:37
       (https://www.instagram.com/p/Dg-lOdqiA2L/); checks `-24` **done** Wed 16 Dec 18:40
@@ -198,8 +199,8 @@ Updated 2026-10-17.
       2026 Reel median from 834 to 809 on 13 Dec). Also split Trial Reels from feed Reels (feed only: ~955, n = 12), and
       skip or flag false zeros from the API (14 Dec 07:20: reach 0 with 1587 views on the gift Reel).
 - [ ] Trial Reel checks: a Trial stops getting views at ~+24 h (day 2: C3 +1, C1 +2, C2 +1, pile Trial +5), so for future
-      Trials a +24 h check plus a later graduation look is enough; drop the +48 h check. C4 (257 → 260) and C5
-      (106 → 106) confirmed it, so 5 of 5 TV clips. To do: let the publisher schedule only `-24` for `reel_mode: trial`.
+      Trials a +24 h check plus a later graduation look is enough; drop the +48 h check. C4 (257 → 260), C5
+      (106 → 106) and C6 (106 → 107) confirmed it, so 6 of 6 TV clips. To do: let the publisher schedule only `-24` for `reel_mode: trial`.
 - [ ] Owner, C4 in the app: follows and profile visits (could change the verdict), shared to followers? (the data says no),
       views by source (Mon 17:00–19:00), retention at ~3 / 4.4 / 13 s.
 - [ ] Trial Reel idea from C4: a number hook travels, but the title gave away the answer (avg watch 4.7 s). Next time ask

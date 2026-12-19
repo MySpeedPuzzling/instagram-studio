@@ -2,6 +2,12 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## TV clip C6 "training" (Trial Reel) at +48 h, series closed (2026-12-19; report `content/reports/2026-12-17-reel-tv-c6-training-check-48h.md`)
+- **Subtitled TV clips as Trials didn't find a new audience (n = 6):** 106–260 reach each, together 9 likes, 2 saves, 0 comments, 0
+  sends, none shared to followers as far as the API shows. The limit is probably the format, not the topic; no other format was tested.
+- **Trials end after day 1 (6 of 6):** day 2 added 1, 2, 1, 3, 0 and 1 accounts. Check at +24 h only.
+- **Shorter didn't mean wider:** C6 (16 s, the shortest) kept the largest share of its length (34 %) and ended at 107.
+
 ## TV clip C5 "competition" (Trial Reel) at +48 h (2026-12-17; report `content/reports/2026-12-15-reel-tv-c5-competition-check-48h.md`)
 - **Check Trials at +24 h only:** day 2 added 1, 2, 1, 3 and 0 accounts to the five TV clips (C5 stayed at 106). n = 5.
 - **Five different hooks, one result:** race, rules, opinion, number and explainer ended at 106–260 reach with 0 comments and 0 sends.

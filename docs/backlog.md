@@ -6,6 +6,12 @@ Updated 2026-10-17.
 
 ## Now
 
+- [x] Weekly review Mon 21 Dec **done** (`content/reports/weekly-review-2026-12-21.md`), including the last looks at the app launch (2135 reach),
+  Android launch (738), puzzler types (785) and ep. 9 (720).
+- [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); needs a
+  draft and the owner's OK. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
+- [ ] After ep. 10: check the series' send rate. Under ~0.42 % of reach, Weekly Numbers crosses the redesign line (eps. 7–10 below 75 % of eps. 1–4).
+
 - [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;
   scenario `docs/ideas/dear-santa.md`, builder `src/posts/dear-santa.ts`, draft `2026-12-17-dear-santa` = wireframe with live data (status `drafted`,
   numbers from 17 Dec: re-query `--fresh` before any use). Done: cover 566 / 662 signed "One puzzler on MSP (we won't say the name)", slide 6

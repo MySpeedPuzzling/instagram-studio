@@ -2,6 +2,19 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly review 2026-12-21 (week 14–20 Dec; report `content/reports/weekly-review-2026-12-21.md`)
+- **One big post, three small ones:** app launch 2135 reach (1.98× the carousel median 1081) at +6.4 d; puzzler types 785, Android
+  launch 738 and ep. 9 720 (0.67–0.73×). Fits the hunch that a big post costs its neighbours reach; topic and slot can't be ruled out.
+- **Launch carousels get sent, but sends don't bring reach (n = 3, a hunch):** 47, 74 and 50 sends; only the app launch passed the median.
+- **Weekly Numbers is near the redesign line (n = 9):** median sends per reach of eps. 6–9 is 0.45 % against 0.56 % for eps. 1–4 (81 %;
+  redesign below 75 %). Likes 109 %, median reach 1028. Ep. 10 under ~0.42 % would cross it; ep. 7's 0 sends weigh on the window.
+- **Correction to "recaps barely grow after day 2":** ep. 8 went 1341 (+48 h) → 1450 (+6.7 d) → 1639 (+13.7 d), sends 5 → 8. The other
+  recaps stayed nearly flat, so this is one episode. Judge recaps at +14 d too.
+- **The gift Reel kept growing before Christmas:** 942 → 1114 in its second week (1.03× the feed Reel median ~1077). n = 1.
+- **Link Stories posted around 23:00 (n = 2):** 384 and 367 reach, 2 replies each. The testers Story that asked for a reply got 36.
+- **Followers +40 (~6 a day), the best week since mid-November;** +24 of it in the two days around the app launch. The API credits 13
+  follows to posts.
+
 ## Android launch carousel at +48 h (2026-12-19; report `content/reports/2026-12-17-android-launch-check-48h.md`)
 - **Launch sends come on the first night (n = 3):** 50 of 50 here, 47 of 47 for the import launch, 68 of 74 for the App Store launch.
 - **A high send rate didn't bring reach or follows (a hunch, n = 2):** Android 7.2 % and import 6.2 % of reach sent, but 696 and 756

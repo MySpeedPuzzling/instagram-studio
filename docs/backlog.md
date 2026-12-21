@@ -333,8 +333,10 @@ Updated 2026-10-17.
 - [ ] Weekly ideas from the ep. 9 review: a cropped app screenshot on "New in the app" (the only slide without a visual),
       a season line of weekly solves on the hours slide, the median solo 1000 on the fastest-1000s slide.
 - [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.
-- [ ] **Ep. 10 drafted Mon 21 Dec** (`2026-12-21-weekly-rc1`): owner's OK, then publish and schedule the +24 h / +48 h checks (the +48 h one
-      judges the redesign line, ~0.42 % sends) and suggest pins. One photo tag on slide 5 was refused by the API.
+- [x] **Weekly ep. 10 PUBLISHED Mon 21 Dec 16:12** (`2026-12-21-weekly-rc1`, https://www.instagram.com/p/DhNxbfHjSvS/). Checks
+      `check-weekly10-24` Tue 22 Dec 16:15, `check-weekly10-48` Wed 23 Dec 16:15 (redesign line ~0.42 % sends, pins).
+- [ ] Owner: week-51 Story by hand (`stories/story-1-video-sound.mp4`, link sticker "Full report" bottom right, then Recaps); one refused
+      photo tag on slide 5; pins: app launch out, Android launch in, if not done yet.
 - [ ] Weekly ideas from the ep. 10 review: one real app screenshot on "New in the app", a four-week solves sparkline, a "record of the
       week" as two bars, "different puzzles" on the hours slide.
 - [x] **Before ep. 10 is drafted: take the send line `send-to-puzzle-partner` out of `src/posts/weekly.ts` (lines 554–555)** and

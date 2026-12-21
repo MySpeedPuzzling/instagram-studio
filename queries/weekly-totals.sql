@@ -30,6 +30,7 @@ SELECT (SELECT to_char(start, 'YYYY-MM-DD') FROM w) AS week_start,
   count(DISTINCT player_id) FILTER (WHERE wk = 'last') AS puzzlers, count(DISTINCT player_id) FILTER (WHERE wk = 'previous') AS puzzlers_prev,
   sum(pieces_count) FILTER (WHERE wk = 'last') AS pieces,
   (SELECT count(*) FROM player, w WHERE registered_at >= w.start AND registered_at < w.stop AND NOT is_private) AS new_puzzlers,
+  (SELECT count(*) FROM player, w WHERE registered_at >= w.start - interval '7 days' AND registered_at < w.start AND NOT is_private) AS new_puzzlers_prev,
   (SELECT count(*) FROM player_moment m JOIN player pl ON pl.id = m.player_id, w
      WHERE m.type = 'personal_best' AND m.occurred_at >= w.start AND m.occurred_at < w.stop AND NOT pl.is_private) AS personal_bests
 FROM t;

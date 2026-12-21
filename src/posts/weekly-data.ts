@@ -70,6 +70,13 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
       .map(({ r, people }) => ({ kind: r.type as Kind, people, results: num(r.results), pieces: num(r.pieces), teamName: r.team_name || undefined, image: r.last_image || undefined })),
   ];
 
+  // Every row on the board shows a different box: a puzzler's next-latest one when a row above already has it (ep. 10).
+  const usedBoxes = new Set<string>(), soloImages = new Map(q['weekly-active'].rows.filter(r => r.type === 'solo').map(r => [r.player_id, JSON.parse(r.last_images || '[]') as string[]]));
+  for (const a of active) {
+    if (a.kind === 'solo') a.image = (soloImages.get(a.people[0].id) ?? []).find(i => !usedBoxes.has(i)) ?? a.image;
+    if (a.image) usedBoxes.add(a.image);
+  }
+
   const top = q['boxes-week-top'].rows.slice(0, 5);
 
   // Shoutout draw: everyone who solved something, minus anyone already named on another slide, drawn with a seed made
@@ -123,7 +130,7 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
     key: 'weekly', season: o.season, episode: o.episode, segments: o.segments, question: o.question,
     weekStart: t.week_start, range, src: `Data: myspeedpuzzling.com · ${range}`,
     results: num(t.results), resultsPrev: num(t.results_prev), puzzlers: num(t.puzzlers), participants: num(t.participants), pieces: num(t.pieces),
-    newPuzzlers: num(t.new_puzzlers), personalBests: num(t.personal_bests),
+    newPuzzlers: num(t.new_puzzlers), newPuzzlersPrev: num(t.new_puzzlers_prev ?? 0), personalBests: num(t.personal_bests),
     days: days.map(d => ({ weekday: d.weekday, day: d.day, results: num(d.results) })),
     median500s: num(days[0].week_median_solo500_s), solo500Results: num(days[0].week_solo500_results),
     top: top.map(r => ({ puzzle: r.puzzle, brand: r.brand, pieces: num(r.pieces), solvers: num(r.solvers_week), img: imgs.get(r.image)! })),

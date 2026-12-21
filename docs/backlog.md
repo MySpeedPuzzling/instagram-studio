@@ -328,12 +328,16 @@ Updated 2026-10-17.
 - [ ] Owner: which three posts are pinned now? The notes list Start here, WJPC "spot us" and the TV Reel (8 Dec), then the app
       launch (14 Dec) without what it replaced. Probably WJPC: since the launch Start here gained 54 reach and the TV Reel 37, WJPC
       and the quiz 0 (a hint). If the TV Reel shows under ~10 follows in the app, suggested: WJPC back in its place (60 follows, quiz 33).
-- [ ] **Ep. 10 (Mon 21 Dec), suggested:** publish 15:00–16:00 with no other feed post that evening (the app launch followed ep. 9
+- [x] **Ep. 10 (Mon 21 Dec), suggested:** publish 15:00–16:00 with no other feed post that evening (the app launch followed ep. 9
       by 2 h 48 min), and no send line.
 - [ ] Weekly ideas from the ep. 9 review: a cropped app screenshot on "New in the app" (the only slide without a visual),
       a season line of weekly solves on the hours slide, the median solo 1000 on the fastest-1000s slide.
 - [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.
-- [ ] **Before ep. 10 is drafted: take the send line `send-to-puzzle-partner` out of `src/posts/weekly.ts` (lines 554–555)** and
+- [ ] **Ep. 10 drafted Mon 21 Dec** (`2026-12-21-weekly-rc1`): owner's OK, then publish and schedule the +24 h / +48 h checks (the +48 h one
+      judges the redesign line, ~0.42 % sends) and suggest pins. One photo tag on slide 5 was refused by the API.
+- [ ] Weekly ideas from the ep. 10 review: one real app screenshot on "New in the app", a four-week solves sparkline, a "record of the
+      week" as two bars, "different puzzles" on the hours slide.
+- [x] **Before ep. 10 is drafted: take the send line `send-to-puzzle-partner` out of `src/posts/weekly.ts` (lines 554–555)** and
       out of the draft's tags. Verdict at +48 h: no lift (eps. 8–9 0.40 %; eps. 6–7 without it 0.39 %, eps. 5–7 0.70 %). Owner
       picks the replacement; suggested: "What did you finish last week, and was it a personal best?" (as on slide 10).
 - [x] **Ep. 8 PUBLISHED Mon 7 Dec ~15:50** (https://www.instagram.com/p/DgprpG9juld/). Checks `check-weekly8-24` Tue 8 Dec 15:55, `check-weekly8-48` Wed 9 Dec 16:00. Owner: post `stories/story-1-sound.mp4` tonight with the link sticker; tag Marina by hand if wanted (@ilovepuzzle_ refused). Lesson: run `check-tags.ts` before handing a draft over, not only before publishing.

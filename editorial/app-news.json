@@ -57,5 +57,25 @@
       "where": "Puzzle page → Tips and questions",
       "source": "Puzzle Q&A on for everybody Fri 11 Dec, #781 (your questions and tips) 12 Dec; signed in to ask, guests read"
     }
+  ],
+  "2026-12-14": [
+    {
+      "title": "The app, on iPhone and Android",
+      "text": "Your times, photos and collection on your phone, with the same account as on the website.",
+      "where": "App Store and Google Play",
+      "source": "App Store 14 Dec, Google Play 17 Dec 2026; both had their own posts"
+    },
+    {
+      "title": "Your picture to share",
+      "text": "Put your time on your own photo, or turn it into a stamp, a front page or a race number.",
+      "where": "Your result → Share your result",
+      "source": "git (app-news agent) 2026-12-21: #948, #945, #939, #951 (~+11 900 lines); merged Wed 16 Dec; signed in"
+    },
+    {
+      "title": "A better stopwatch",
+      "text": "Name each stopwatch, pick its puzzle even while it runs, and keep several going.",
+      "where": "Stopwatch",
+      "source": "#1048 (+3457/−271); merged Sat 19 Dec; signed in, taps kept offline"
+    }
   ]
 }

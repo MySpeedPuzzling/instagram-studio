@@ -68,15 +68,15 @@ const weekly = (rc: string, segments: Segment[], coverStyle: 'stats' | 'boxes' =
   // --cached re-renders from the last fresh run (e.g. the Story of an episode already published, numbers as posted).
   const { spec, facts } = await buildWeeklySpec({ fresh: !process.argv.includes('--cached'), season: 1, episode, segments, question: 'What did you finish last week, and was it a personal best?' });
   spec.coverStyle = coverStyle;
-  // A week without public events or notable app news skips that slide rather than showing an empty one.
-  spec.segments = spec.segments.filter(sg => !(sg === 'events' && !spec.events.length) && !(sg === 'app' && !spec.appNews.length));
+  // A week with fewer than 3 public events (thin data, ep. 10 had one) or without notable app news skips that slide rather than showing an empty one.
+  spec.segments = spec.segments.filter(sg => !(sg === 'events' && spec.events.length < 3) && !(sg === 'app' && !spec.appNews.length));
   activateVariant(HOUSE);
   const slides = weeklySlides(HOUSE, spec), stories = weeklyStories(HOUSE, spec);
   activateVariant(undefined);
   return {
     stories,
     id: `${monday}-weekly-${rc}`, title: `The Weekly Numbers, ep. ${episode} (${rc})`, pillar: 'data', format: 'carousel',
-    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart, cta: 'send-to-puzzle-partner' },
+    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart, cta: 'question-last-week-pb' },
     userTags: weeklyTags(spec), facts, slides, alt: weeklyAlt(spec), caption: weeklyCaption(spec), captionPillar: 'carousel',
     searchPhrases: ['puzzling', 'puzzle'], properNouns: weeklyNames(spec),
   };

@@ -48,6 +48,8 @@ export interface WeeklySpec {
   participants: number;
   pieces: number;
   newPuzzlers: number;
+  /** Sign-ups of the week before: a jump (2x or more) gets a line on the last slide and in the caption (ep. 10). */
+  newPuzzlersPrev: number;
   personalBests: number;
   days: Array<{ weekday: string; day: string; results: number }>;
   /** The week's median solo 500-piece time and the results it rests on. */
@@ -94,14 +96,19 @@ const box = (img?: string) => (img ? `<span class="wk-thumb wk-box"><img src="${
 const NAME_PX = 36, NAME_LH = 43, PERSON_GAP = 18;
 const shortName = (p: Person, group: boolean) => cut(p.name, group ? 18 : 28);
 const nameHtml = (n: string) => (/\d/.test(n) ? h(n) : `<span class="wk-pn">${h(n)}</span>`);
-const whoLine = (people: Person[]) => people.length < 2 ? people.map(p => `${flag(p)}${nameHtml(shortName(p, false))}`).join('')
-  : people.map((p, i) => `<span class="wk-person">${i && !p.country ? ', ' : ''}${flag(p)}${h(shortName(p, true))}</span>`).join('');
+const whoLine = (people: Person[], width?: number) => people.length < 2 ? people.map(p => `${flag(p)}${nameHtml(shortName(p, false))}`).join('')
+  : people.map((p, i, all) => {
+      const at = width ? nameLayout(all, width).at : undefined;
+      return `${at && i && at[i].line > at[i - 1].line ? '<br>' : ''}<span class="wk-person">${i && !p.country ? ', ' : ''}${flag(p)}${h(shortName(p, true))}</span>`;
+    }).join('');
+/** Width of a name in the 600-weight house font, on the generous side (ep. 10: an average width put two names on one line that didn't fit). */
+const nameW = (n: string) => [...n].reduce((a, c) => a + (/[mwMW@]/.test(c) ? 0.9 : /[A-Z0-9]/.test(c) ? 0.68 : /[iljtfrI .,'’]/.test(c) ? 0.36 : 0.6), 0) * NAME_PX;
 /** Greedy line fill of whoLine in a name column `width` px wide: the line count and each member's line and x. */
 function nameLayout(people: Person[], width: number): { lines: number; at: Array<{ line: number; x: number }> } {
   const at: Array<{ line: number; x: number }> = [];
   let line = 0, x = 0;
   for (const [i, p] of people.entries()) {
-    const w = (p.country ? 50 : 0) + (i && !p.country ? 14 : 0) + shortName(p, people.length > 1).length * 0.6 * NAME_PX;
+    const w = (p.country ? 50 : 0) + (i && !p.country ? 14 : 0) + nameW(shortName(p, people.length > 1));
     if (x > 0 && x + w > width) { line++; x = 0; }
     at.push({ line, x });
     x += w + PERSON_GAP;
@@ -117,8 +124,13 @@ const weekday = (d: string) => ({ Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday
 
 // Board geometry, shared by the slides and the photo tags so each tag sits on its puzzler's row.
 const FAST_TOP = 262, SEC_H = 52, SEC_GAP = 28, FAST_ROW = 104, ACT_ROW = 98, SHOUT_ROW = 236;
-const ACTIVE_TITLE = 'Most solves last week', ACTIVE_DEK = 'Puzzles finished last week. Pairs and teams: the same line-up every time.';
+const ACTIVE_TITLE = 'Most solves last week', ACTIVE_DEK = 'The box is one of their puzzles. Pairs and teams: always the same people.';
 const shoutDek = (s: WeeklySpec) => `${s.shout.length === 1 ? 'One puzzler' : `${s.shout.length === 2 ? 'Two' : 'Three'} puzzlers`}, drawn at random from everyone who finished a puzzle last week, pairs and teams included. Every solve counts.`;
+/** Two lines at most: the board under it starts at a fixed y (ep. 10: three lines ran into the table header). */
+const topTitle = (s: WeeklySpec) => [`${s.top[0].puzzle} was the week's most-solved puzzle`, `${s.top[0].puzzle} was solved the most`].find(t => linesOf(t, 62, CW, true) <= 2) ?? 'Most-solved puzzles last week';
+const newJump = (s: WeeklySpec) => (s.newPuzzlersPrev > 0 && s.newPuzzlers >= 2 * s.newPuzzlersPrev ? (Math.round((s.newPuzzlers / s.newPuzzlersPrev) * 10) / 10).toFixed(1).replace('.0', '') : '');
+/** Room between the day chart and the stat strip (ep. 10 review: at 70 the strip read as part of the chart). */
+const STRIP_GAP = 96;
 const EV_ROW = 100, REC_ROW = 104, NEWS_TITLE = 'Records and firsts last week', APP_TITLE = 'New in the app', EVENTS_TITLE = "Last week's events";
 /** Event names lose this year's number ("… Championship 2026"): the dates already say when. */
 const evName = (n: string) => cut(n.replace(/\s+20\d\d$/, '').replace(/ - /g, ' – '), 42);
@@ -142,12 +154,15 @@ function secGap(top: number, heights: number[][], below = 0): number {
   return Math.max(8, Math.min(SEC_GAP, Math.floor((FEED.contentBottom - top - below - used) / (heights.length - 1))));
 }
 const NOTE_H = 18 + 2 * 39;
-const fastHeights = (s: WeeklySpec, pieces: number) => fastSections(s, pieces).map(x => x.rows.map(r => fastRowH(r.people)));
+const fastHeights = (s: WeeklySpec, pieces: number) => fastSections(s, pieces).map(x => x.rows.map(r => fastRowH(r)));
 const fastNote = (s: WeeklySpec, pieces: number) => pieces === 500 && s.solo500Results >= 100;
 const fastGap = (s: WeeklySpec, pieces: number) => secGap(FAST_TOP, fastHeights(s, pieces), fastNote(s, pieces) ? NOTE_H : 0);
 const actHeights = (s: WeeklySpec) => activeSections(s).map(x => x.rows.map(g => actRowH(g.people)));
+/** A puzzle name too long to share the line with its brand gets its own line, the brand under it (ep. 10: "Picturesque…" said nothing). */
+const SUB_LH = 38;
+const longName = (r: FastRow) => r.puzzle.length + 3 + Math.min(r.brand.length, 14) > 37;
 /** Row heights: one extra name line per wrapped line of members. */
-const fastRowH = (people: Person[]) => FAST_ROW + (nameLayout(people, FAST_WHO_W).lines - 1) * NAME_LH;
+const fastRowH = (r: FastRow) => FAST_ROW + (nameLayout(r.people, FAST_WHO_W).lines - 1) * NAME_LH + (longName(r) ? SUB_LH : 0);
 const actRowH = (people: Person[]) => ACT_ROW + (nameLayout(people, ACT_WHO_W).lines - 1) * NAME_LH;
 const fastSections = (s: WeeklySpec, pieces: number) => ([['solo', 3], ['duo', 1], ['team', 1]] as Array<[Kind, number]>)
   .map(([k, t]) => ({ k, rows: s.fast.filter(r => r.kind === k && r.pieces === pieces).slice(0, t) })).filter(x => x.rows.length);
@@ -177,6 +192,7 @@ const CSS = `<style>
 .wk-sec span + span { margin-left: auto; }
 .h-br .who .nm.group { white-space: normal; text-overflow: clip; }
 .wk-person { display: inline-block; white-space: nowrap; margin-right: ${PERSON_GAP}px; }
+.wk-person:last-child { margin-right: 0; }
 .wk-thumb { flex: none; background: #ffffff; padding: 6px; border-radius: 4px; margin-right: 24px; box-shadow: 0 12px 26px -12px rgba(10, 14, 24, 0.6); }
 .wk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Owner 2026-10-19: box images instead of ranks on people boards (the H4 house style drops the leader's accent bar). */
@@ -200,12 +216,6 @@ const CSS = `<style>
 .wk-note b { color: var(--g-ink); font-weight: 700; }
 .wk-who .wk-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>`;
-
-/** "· 7 solves" after brand and kind, only when the line still fits (puzzle, brand, kind and time always stay). */
-const shoutCount = (x: Shout): string => {
-  const extra = ` · ${fmtInt(x.results)} solves`;
-  return x.results > 1 && cut(x.brand, 16).length + 3 + KIND_ONE[x.kind].length + extra.length <= 30 ? extra : '';
-};
 
 export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
   const n = s.segments.length;
@@ -234,7 +244,7 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
 
     top: () => {
       const rowH = 150;
-      return slide(ctx('top'), 'data', { kicker: kick, src: s.src, title: `${s.top[0].puzzle} was the week's most-solved puzzle`, body: CSS + `
+      return slide(ctx('top'), 'data', { kicker: kick, src: s.src, title: topTitle(s), body: CSS + `
         <div class="h-board" style="top:380px">
           <div class="h-bh"><span style="width:76px">#</span><span style="flex:1">Puzzle</span><span style="width:180px; text-align:right">Puzzlers</span></div>
           ${s.top.map((p, i) => `<div class="h-br ${i === 0 ? 'hot' : ''}" style="height:${rowH}px${i === s.top.length - 1 ? '; border-bottom:0' : ''}">
@@ -256,7 +266,7 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
           ${sections.map(({ k, rows }, si) => `<div class="wk-sec"${si ? ` style="margin-top:${secGap(activeTop(), actHeights(s))}px"` : ''}><span>${KIND[k]}</span>${si === 0 ? '<span>Solves</span>' : ''}</div>
             ${rows.map((g, i) => `<div class="h-br ${i === 0 ? 'hot' : ''}" style="height:${actRowH(g.people) - 2}px">
               ${box(g.img)}
-              <div class="who"><p class="nm${g.people.length > 1 ? ' group' : ''}">${whoLine(g.people)}</p><p class="sub">${fmtInt(g.pieces)} pieces</p></div>
+              <div class="who"><p class="nm${g.people.length > 1 ? ' group' : ''}">${whoLine(g.people, ACT_WHO_W)}</p><p class="sub">${fmtInt(g.pieces)} pieces in total</p></div>
               <span class="wk-time" style="width:100px">${fmtInt(g.results)}</span></div>`).join('')}`).join('')}
         </div>` }).html;
     },
@@ -270,8 +280,8 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
           ${x.img ? `<span class="wk-thumb" style="width:210px; height:158px"><img src="${x.img}" alt=""></span>` : ''}
           <div class="wk-who" style="flex:1; min-width:0; overflow:hidden; padding-right:20px">
             <p style="font-size:44px; font-weight:700; line-height:1.15; color:var(--g-ink); overflow-wrap:anywhere">${flag(x.person)}${h(cut(x.person.name, 30))}</p>
-            <p class="wk-note" style="margin-top:6px; color:var(--g-ink)">${h(cut(x.puzzle, 29))}</p>
-            <p class="wk-note">${h(cut(x.brand, 16))} · ${KIND_ONE[x.kind]}${shoutCount(x)}</p>
+            <p class="wk-note" style="margin-top:6px; color:var(--g-ink); white-space:normal">${h(cut(x.puzzle, 52))}</p>
+            <p class="wk-note">${h(cut(x.brand, 16))} · ${KIND_ONE[x.kind]}</p>
           </div>
           <div style="flex:none; width:230px; text-align:right">
             ${x.seconds ? `<span class="wk-time" style="display:block; width:auto">${clock(sec(x.seconds))}</span>` : ''}
@@ -305,7 +315,7 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
           <text class="${hot ? 'c-lab-b' : 'c-lab'}" x="${f1(x + barW / 2)}" y="${CH + 44}" text-anchor="middle">${d.weekday}</text>`;
       }).join('');
       const daysRound = Math.floor(s.week.hours / 24);
-      const stripTop = top + CH + 70;
+      const stripTop = top + CH + STRIP_GAP;
       return slide(ctx('days'), 'data', { kicker: kick, src: s.src, title, body: CSS + `
         <p class="h-abs h-dek" style="top:${y0}px">That's ${fmtInt(daysRound)} days around the clock. Busiest day: ${weekday(busiest.weekday)}, with ${fmtInt(max)} solves.</p>
         <svg width="${CW}" height="${CH + 60}" style="position:absolute; left:${X0}px; top:${top}px" aria-hidden="true">${bars}</svg>
@@ -352,11 +362,11 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
       return slide(ctx('news'), 'data', { kicker: kick, src: s.src, title: NEWS_TITLE, body: CSS + `
         <p class="h-abs h-dek" style="top:${y0}px"><b style="color:var(--g-hot)">${fmtInt(r.broken)}</b> solo records fell on puzzles with 20+ solvers.</p>
         ${r.rows.length ? `<div class="h-board wk-rec" style="top:${top}px">
-          <div class="wk-sec"><span>New solo records${new Set(r.rows.map(x => x.pieces)).size === 1 ? ` · ${fmtInt(r.rows[0].pieces)} pieces` : ''}</span><span>Time</span></div>
+          <div class="wk-sec"><span>${['', 'One', 'Two', 'Three'][r.rows.length] ?? fmtInt(r.rows.length)} of them${new Set(r.rows.map(x => x.pieces)).size === 1 ? ` · ${fmtInt(r.rows[0].pieces)} pieces` : ''}</span><span>Time</span></div>
           ${r.rows.map(x => `<div class="h-br" style="height:${REC_ROW - 2}px">
             ${box(x.img)}
             <div class="who"><p class="nm">${whoLine([x.person])}<span class="wk-gain">${gainOf(x)}</span></p>
-              <p class="sub">${h(cut(x.puzzle, 24))} · ${h(cut(x.brand, Math.max(12, 37 - Math.min(24, x.puzzle.length))))}</p></div>
+              <p class="sub">${h(cut(x.puzzle, 26))} · ${h(cut(x.brand, Math.max(12, 38 - Math.min(26, x.puzzle.length))))}</p></div>
             <span class="wk-time">${clock(sec(x.seconds))}<span class="wk-was">was ${sec(x.prevSeconds)}</span></span></div>`).join('')}
         </div>` : ''}
         <div class="h-abs h-strip" style="top:${stripTop}px">
@@ -364,7 +374,8 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
           <div><p class="k">First solves</p><p class="v">${fmtInt(s.week.firstEver)}</p></div>
           <div><p class="k">New puzzlers</p><p class="v">${fmtInt(s.newPuzzlers)}</p></div>
         </div>
-        <p class="h-abs h-ask" style="top:${stripTop + 170}px">${h(s.question)}</p>` }).html;
+        ${newJump(s) ? `<p class="h-abs wk-note" style="top:${stripTop + 142}px">Welcome, new puzzlers! The week before, <b>${fmtInt(s.newPuzzlersPrev)}</b> joined.</p>` : ''}
+        <p class="h-abs h-ask" style="top:${stripTop + (newJump(s) ? 226 : 170)}px">${h(s.question)}</p>` }).html;
     },
 
     close: () => {
@@ -384,6 +395,7 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
       // One line in the ~600 px name column: at most ~37 characters of 30 px text.
       // Puzzle + brand always stay (brand credit); "First attempt", then the team name, drop when the puzzle
       // would get fewer than 16 characters (week 44: team + first attempt left the puzzle a negative budget).
+      if (longName(r)) return `${h(cut(r.puzzle, 34))}<br>${h(r.firstAttempt ? 'First attempt · ' : '')}${h(cut(r.brand, r.firstAttempt ? 20 : 34))}`;
       const MIN_PUZZLE = 16, brand = cut(r.brand, Math.max(14, 37 - 3 - r.puzzle.length)); // a short puzzle name leaves room for the full brand
       const team = r.teamName ? `${cut(r.teamName, 16)} · ` : '', first = r.firstAttempt ? 'First attempt · ' : '';
       const fits = (pre: string) => 37 - pre.length - brand.length - 3 >= Math.min(MIN_PUZZLE, r.puzzle.length);
@@ -395,9 +407,9 @@ export function weeklySlides(v: Variant, s: WeeklySpec): string[] {
     return slide(ctx(seg), 'data', { kicker: kick, src: s.src, title: `The week's fastest ${sizeOf(pieces)}s`, body: CSS + `
       <div class="h-abs" style="top:${FAST_TOP}px"><div class="h-board" style="position:static">
         ${sections.map(({ k, rows: rs }, si) => `<div class="wk-sec"${si ? ` style="margin-top:${fastGap(s, pieces)}px"` : ''}><span>${KIND[k]} · ${sizeOf(pieces)} pieces</span>${si === 0 ? '<span>Time</span>' : ''}</div>
-          ${rs.map((r, i) => `<div class="h-br ${i === 0 ? 'hot' : ''}" style="height:${fastRowH(r.people) - 2}px">
+          ${rs.map((r, i) => `<div class="h-br ${i === 0 ? 'hot' : ''}" style="height:${fastRowH(r) - 2}px">
             ${box(r.img)}
-            <div class="who"><p class="nm${r.people.length > 1 ? ' group' : ''}">${whoLine(r.people)}</p>
+            <div class="who"><p class="nm${r.people.length > 1 ? ' group' : ''}">${whoLine(r.people, FAST_WHO_W)}</p>
               <p class="sub">${detail(r)}</p></div>
             <span class="wk-time">${clock(sec(r.seconds))}</span></div>`).join('')}`).join('')}
       </div>${note}</div>` }).html;
@@ -456,10 +468,10 @@ export function weeklyAlt(s: WeeklySpec): string[] {
     fast1000: () => fastAlt(1000),
     active: () => `Most solves last week. ${(['solo', 'duo', 'team'] as Kind[]).map(k => `${KIND[k]}: ${activeGroups(s.active, k, k === 'solo' ? 3 : 1).map(g => `${andJoin(g.people.map(p => p.name))} ${g.results}`).join(', ')}`).join('. ')}.`,
     shout: () => `Shoutout to puzzlers drawn at random from everyone who finished a puzzle last week: ${s.shout.map(x => `${x.person.name}, ${x.puzzle} by ${x.brand} (${fmtInt(x.pieces)} pieces)${x.seconds ? ` in ${sec(x.seconds)}` : ''} (${KIND_ONE[x.kind].toLowerCase()})`).join('; ')}.`,
-    days: () => `${fmtInt(s.week.hours)} hours of puzzling in one week. Bar chart of solves per day: ${s.days.map(d => `${d.weekday} ${fmtInt(d.results)}`).join(', ')}; the busiest day had ${fmtInt(max)}. ${s.week.countries} countries, ${fmtInt(s.week.puzzles)} different puzzles, ${(Math.floor(s.pieces / 1e5) / 10).toFixed(1)} million pieces. Biggest puzzle finished: ${s.week.biggest.puzzle} by ${s.week.biggest.brand}, ${fmtInt(s.week.biggest.pieces)} pieces${s.week.biggest.people.length ? `, finished by ${andJoin(s.week.biggest.people.map(p => p.name))}` : ''}.`,
+    days: () => `${fmtInt(s.week.hours)} hours of puzzling in one week. Bar chart of solves per day: ${s.days.map(d => `${d.weekday} ${fmtInt(d.results)}`).join(', ')}; the busiest day had ${fmtInt(max)}. ${s.week.countries} countries, ${fmtInt(s.week.puzzles)} different puzzles, ${(Math.floor(s.pieces / 1e5) / 10).toFixed(1)} million pieces. Biggest puzzle finished: ${s.week.biggest.puzzle} by ${s.week.biggest.brand}, ${fmtInt(s.week.biggest.pieces)} pieces${s.week.biggest.people.length ? `, finished by ${andJoin(s.week.biggest.people.map(p => p.name))}` : ''}.`.replace(/\.\.$/, '.'),
     events: () => `Last week's public events on MSP, with the number of MSP puzzlers taking part (not the whole field): ${s.events.slice(0, 7).map(e => `${e.name}, ${e.dates}${e.place ? `, ${e.place}` : ''}${e.mspPuzzlers ? `, ${e.mspPuzzlers} MSP puzzler${e.mspPuzzlers === 1 ? '' : 's'}` : ', no MSP times yet'}`).join('; ')}.`,
     app: () => `New in the app last week: ${s.appNews.slice(0, 3).map(a => `${a.title}: ${a.text}${a.where ? ` (${a.where})` : ''}`).join(' ')} Curious for more? Check it on github.com/myspeedpuzzling/myspeedpuzzling.com.`,
-    news: () => `Records and firsts last week: ${fmtInt(s.records.broken)} solo records fell on popular puzzles (20 or more solvers). New records: ${s.records.rows.map(x => `${x.person.name}, ${x.puzzle} by ${x.brand} (${x.pieces} pieces) in ${sec(x.seconds)}, previous record ${sec(x.prevSeconds)} (${gainOf(x).replace('−', '').replace(' s', ' seconds')} faster)`).join('; ')}. ${fmtInt(s.personalBests)} personal bests, ${fmtInt(s.week.firstEver)} puzzles got their first-ever time, ${fmtInt(s.newPuzzlers)} new puzzlers joined. ${s.question}`,
+    news: () => `Records and firsts last week: ${fmtInt(s.records.broken)} solo records fell on popular puzzles (20 or more solvers). New records: ${s.records.rows.map(x => `${x.person.name}, ${x.puzzle} by ${x.brand} (${x.pieces} pieces) in ${sec(x.seconds)}, previous record ${sec(x.prevSeconds)} (${gainOf(x).replace('−', '').replace(' s', ' seconds')} faster)`).join('; ')}. ${fmtInt(s.personalBests)} personal bests, ${fmtInt(s.week.firstEver)} puzzles got their first-ever time, ${fmtInt(s.newPuzzlers)} new puzzlers joined${newJump(s) ? `, ${newJump(s)} times as many as the week before (${fmtInt(s.newPuzzlersPrev)})` : ''}. ${s.question}`,
     close: () => `${fmtInt(s.personalBests)} personal bests were set last week. New puzzlers ${fmtInt(s.newPuzzlers)}, puzzlers who added times ${fmtInt(s.puzzlers)}, pieces ${fmtInt(s.pieces)}. ${s.question}`,
   };
   return s.segments.map(seg => alt[seg]());
@@ -485,8 +497,8 @@ export function weeklyTags(s: WeeklySpec): Record<number, Array<{ username: stri
   for (const pieces of [500, 1000]) {
     const seg: Segment = pieces === 500 ? 'fast500' : 'fast1000', secs = fastSections(s, pieces);
     rowTops(FAST_TOP, fastHeights(s, pieces), fastGap(s, pieces)).forEach((ys, si) => ys.forEach((y, ri) => {
-      const ps = secs[si].rows[ri].people;
-      put(seg, ps, y, fastRowH(ps), FAST_WHO_W, 43);
+      const r = secs[si].rows[ri];
+      put(seg, r.people, y, fastRowH(r), FAST_WHO_W, 43 + (longName(r) ? SUB_LH : 0));
     }));
   }
   const act = activeSections(s);
@@ -504,7 +516,7 @@ export function weeklyTags(s: WeeklySpec): Record<number, Array<{ username: stri
     (out[ti] ??= []).push({ username: handle, x: 0.22, y: Math.round(((380 + 62 + 150 * i + 75) / 1350) * 1000) / 1000 });
   });
   // The biggest puzzle's finisher(s), on the card's last line (same geometry as the days slide).
-  const cardTop = underTitle(`${fmtInt(s.week.hours)} hours of puzzling in one week`) + 150 + 250 + 70 + 165;
+  const cardTop = underTitle(`${fmtInt(s.week.hours)} hours of puzzling in one week`) + 150 + 250 + STRIP_GAP + 165;
   s.week.biggest.people.forEach((p, j) => tag('days', p, Math.min(W * 0.8, W * 0.62 + j * 120), cardTop + 104));
   // New solo record holders, on their row of the news slide.
   s.records.rows.forEach((x, i) => tag('news', x.person, WHO_X + 80, newsBoardTop() + 52 + i * REC_ROW + REC_ROW / 2 - 18));
@@ -528,7 +540,7 @@ export function weeklyCaption(s: WeeklySpec): string {
   // Credits by MSP name (owner 2026-10-19): handles live only in the photo tags on each puzzler's row.
   const credit = (r?: FastRow) => (r ? `${r.teamName ? `${r.teamName}: ${groupName(r)}` : groupName(r)}` : '');
   const credits = [solo500 && `solo ${credit(solo500)} (${sec(solo500.seconds)})`, pair500 && `pairs ${credit(pair500)} (${sec(pair500.seconds)})`, team500 && `teams ${credit(team500)} (${sec(team500.seconds)})`].filter(Boolean);
-  const shout = s.segments.includes('shout') && s.shout.length ? `Shoutout draw 🎉 ${andJoin(s.shout.map(x => x.person.name))}, drawn at random from everyone who finished a puzzle.` : '';
+  const shout = s.segments.includes('shout') && s.shout.length ? `Shoutout draw 🎉 ${andJoin(s.shout.map(x => x.person.name))}, drawn at random.` : '';
   const b = s.week.biggest;
   const biggest = s.segments.includes('days') && b.people.length ? `Biggest finish: ${andJoin(b.people.map(p => p.name))} did ${b.puzzle} by ${b.brand}, all ${fmtInt(b.pieces)} pieces${b.seconds && b.seconds >= 10 * 3600 ? `, in ${fmtInt(Math.round(b.seconds / 3600))} hours` : ''}.` : '';
   // Owner 2026-11-30: events + "New on MSP" slides; one pointer line keeps the caption under 1000 characters.
@@ -541,7 +553,7 @@ export function weeklyCaption(s: WeeklySpec): string {
   return [
     `Weekly report, week ${isoWeek(s.weekStart)} (${s.range.replace(/ \d{4}$/, '').replace(' – ', ' to ')}): ${fmtInt(s.week.hours)} hours of puzzling on MySpeedPuzzling, or ${fmtInt(Math.floor(s.week.hours / 24))} days around the clock.`,
     '',
-    `${fmtInt(s.participants)} puzzlers in ${s.week.countries} countries logged ${fmtInt(s.results)} solves; ${weekday(busiest.weekday)} was the busiest day with ${fmtInt(busiest.results)}. The most-solved was ${s.top[0].puzzle} by ${BRAND_HANDLES[s.top[0].brand] ? `@${BRAND_HANDLES[s.top[0].brand]}`.replace(/\.$/, '') : s.top[0].brand} (${fmtInt(s.top[0].solvers)} of you${s.top[0].solvers >= 2 * s.top[1].solvers ? ', twice as many as any other' : ''}). The median solo 500 took ${sec(s.median500s)} (half were faster), and you set ${fmtInt(s.personalBests)} personal bests.`,
+    `${fmtInt(s.participants)} puzzlers in ${s.week.countries} countries logged ${fmtInt(s.results)} solves; ${weekday(busiest.weekday)} was the busiest day with ${fmtInt(busiest.results)}. The most-solved puzzle was ${s.top[0].puzzle} by ${BRAND_HANDLES[s.top[0].brand] ? `@${BRAND_HANDLES[s.top[0].brand]}`.replace(/\.$/, '') : s.top[0].brand} (${fmtInt(s.top[0].solvers)} of you${s.top[0].solvers >= 2 * s.top[1].solvers ? ', twice as many as any other' : ''}). The median solo 500 took ${sec(s.median500s)} (half were faster), and you set ${fmtInt(s.personalBests)} personal bests.${newJump(s) ? ` ${fmtInt(s.newPuzzlers)} new puzzlers joined, ${newJump(s)} times as many as the week before. Welcome!` : ''}`,
     '',
     credits.length ? `Fastest 500s ⏱️ ${credits.join(' · ')}` : '',
     '',
@@ -551,8 +563,8 @@ export function weeklyCaption(s: WeeklySpec): string {
     '',
     alsoLine,
     '',
-    // Send line (tag cta: send-to-puzzle-partner, eps. 8–9; the 14 Dec review says drop it if ep. 9 stays near 0.4 % sends).
-    'Did you puzzle with someone last week? Send them this, and tell us if it was a personal best.',
+    // The send line of eps. 8–9 is out (verdict 16 Dec: 0.40 % sends, no lift); the caption closes on the slide's question.
+    s.question,
     '',
     '#speedpuzzling #jigsawpuzzle #myspeedpuzzling #puzzlestats',
   ].join('\n').replace(/\n{3,}/g, '\n\n');

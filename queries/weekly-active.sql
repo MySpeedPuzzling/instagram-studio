@@ -18,7 +18,9 @@ day AS (
   SELECT part.*, sum(secs) FILTER (WHERE secs < 86400) OVER (PARTITION BY pid, done_at::date) AS day_secs FROM part),
 agg AS (
   SELECT type, pid, count(*) AS results, sum(pieces) AS pieces,
-    (array_agg(image ORDER BY done_at DESC) FILTER (WHERE image IS NOT NULL))[1] AS last_image
+    (array_agg(image ORDER BY done_at DESC) FILTER (WHERE image IS NOT NULL))[1] AS last_image,
+    -- the latest few boxes, so two puzzlers on the board never show the same one (week 51: the same Santa twice)
+    array_to_json((array_agg(image ORDER BY done_at DESC) FILTER (WHERE image IS NOT NULL))[1:12]) AS last_images
   FROM day WHERE pid IS NOT NULL AND coalesce(day_secs, 0) <= 86400 GROUP BY 1, 2),
 rk AS (
   SELECT a.*, p.name AS player, upper(p.country) AS country,
@@ -28,4 +30,4 @@ rk AS (
   CROSS JOIN LATERAL (SELECT regexp_replace(regexp_replace(regexp_replace(TRIM(BOTH '@ ' FROM TRIM(coalesce(p.instagram, ''))),
     '^(https?://)?(www\.)?instagram\.com/', '', 'i'), '\?.*$', ''), '/+$', '') AS handle) n
   WHERE NOT p.is_private AND NOT p.ranking_opted_out)
-SELECT type, pid AS player_id, player, country, ig_handle, results, pieces, last_image FROM rk WHERE n <= 5 ORDER BY type, results DESC, pieces DESC;
+SELECT type, pid AS player_id, player, country, ig_handle, results, pieces, last_image, last_images FROM rk WHERE n <= 5 ORDER BY type, results DESC, pieces DESC;

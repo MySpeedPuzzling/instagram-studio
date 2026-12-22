@@ -11,6 +11,8 @@ Updated 2026-10-17.
 - [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); needs a
   draft and the owner's OK. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
 - [ ] After ep. 10: check the series' send rate. Under ~0.42 % of reach, Weekly Numbers crosses the redesign line (eps. 7–10 below 75 % of eps. 1–4).
+  At +24 h: 2 sends on 475 = 74 %, just below. At +48 h: still 2 sends = below, 3 = above (~79 %). Weigh the fall in median reach
+  (633 against 1069) more than one send, and look at the first January episode before a big rebuild (Christmas week).
 
 - [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;
   scenario `docs/ideas/dear-santa.md`, builder `src/posts/dear-santa.ts`, draft `2026-12-17-dear-santa` = wireframe with live data (status `drafted`,
@@ -334,7 +336,10 @@ Updated 2026-10-17.
       a season line of weekly solves on the hours slide, the median solo 1000 on the fastest-1000s slide.
 - [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.
 - [x] **Weekly ep. 10 PUBLISHED Mon 21 Dec 16:12** (`2026-12-21-weekly-rc1`, https://www.instagram.com/p/DhNxbfHjSvS/). Checks
-      `check-weekly10-24` Tue 22 Dec 16:15, `check-weekly10-48` Wed 23 Dec 16:15 (redesign line ~0.42 % sends, pins).
+      `check-weekly10-24` **done** Tue 22 Dec 16:15 (`content/reports/weekly10-check-24h.md`: 475 reach = 0.44× median, ep. 8 1292,
+      ep. 9 613; 2 sends = 0.42 %; the question brought 0 comments; Story not seen), `check-weekly10-48` Wed 23 Dec 16:15 (redesign
+      line, pins).
+- [ ] Owner: ep. 10 and ep. 8 → View insights: followers vs non-followers and views by source (475 vs 1292 at +24 h).
 - [ ] Owner: week-51 Story by hand (`stories/story-1-video-sound.mp4`, link sticker "Full report" bottom right, then Recaps); one refused
       photo tag on slide 5; pins: app launch out, Android launch in, if not done yet.
 - [ ] Weekly ideas from the ep. 10 review: one real app screenshot on "New in the app", a four-week solves sparkline, a "record of the

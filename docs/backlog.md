@@ -10,9 +10,13 @@ Updated 2026-10-17.
   Android launch (738), puzzler types (785) and ep. 9 (720).
 - [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); needs a
   draft and the owner's OK. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
-- [ ] After ep. 10: check the series' send rate. Under ~0.42 % of reach, Weekly Numbers crosses the redesign line (eps. 7–10 below 75 % of eps. 1–4).
-  At +24 h: 2 sends on 475 = 74 %, just below. At +48 h: still 2 sends = below, 3 = above (~79 %). Weigh the fall in median reach
-  (633 against 1069) more than one send, and look at the first January episode before a big rebuild (Christmas week).
+- [x] After ep. 10: check the series' send rate. **Crossed at +48 h:** 2 sends on 530 = 0.38 %, eps. 7–10 at 70 % of eps. 1–4 (line 75 %).
+  Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
+  posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).
+- [ ] **Owner: Weekly Numbers ep. 11 (Mon 28 Dec), a light refresh?** Suggested: a cover with one surprising thing from the week instead of
+  the solve total, and a question answered in one word ("Which puzzle did you finish last?"; caption and closing slide, built in `src/posts/weekly.ts`).
+- [ ] Weekly Numbers: read ep. 10 at +7 d in the 28 Dec review. Decide on a rebuild (fewer slides, one story per week) after the first
+  January episode: yes if ep. 11 and that one are also under ~0.42 % sends of reach.
 
 - [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;
   scenario `docs/ideas/dear-santa.md`, builder `src/posts/dear-santa.ts`, draft `2026-12-17-dear-santa` = wireframe with live data (status `drafted`,
@@ -337,11 +341,13 @@ Updated 2026-10-17.
 - [ ] Owner: a public, approved event called "test" (online, 10 Dec) is live on MSP; delete or reject it.
 - [x] **Weekly ep. 10 PUBLISHED Mon 21 Dec 16:12** (`2026-12-21-weekly-rc1`, https://www.instagram.com/p/DhNxbfHjSvS/). Checks
       `check-weekly10-24` **done** Tue 22 Dec 16:15 (`content/reports/weekly10-check-24h.md`: 475 reach = 0.44× median, ep. 8 1292,
-      ep. 9 613; 2 sends = 0.42 %; the question brought 0 comments; Story not seen), `check-weekly10-48` Wed 23 Dec 16:15 (redesign
-      line, pins).
-- [ ] Owner: ep. 10 and ep. 8 → View insights: followers vs non-followers and views by source (475 vs 1292 at +24 h).
-- [ ] Owner: week-51 Story by hand (`stories/story-1-video-sound.mp4`, link sticker "Full report" bottom right, then Recaps); one refused
-      photo tag on slide 5; pins: app launch out, Android launch in, if not done yet.
+      ep. 9 613; 2 sends = 0.42 %; the question brought 0 comments; Story not seen), `check-weekly10-48` **done** Wed 23 Dec 16:15
+      (`content/reports/weekly10-check-48h.md`: 530 reach = 0.49× median, ep. 8 1341, ep. 9 660; day 2 +55; 2 sends = 0.38 %,
+      **redesign line crossed**; 0 comments, 0 follows; **don't pin**). Story never posted. No more checks; judge at +7 d in the 28 Dec
+      review.
+- [ ] Owner: ep. 10 and ep. 8 → View insights: followers vs non-followers and views by source (530 vs 1341 at +48 h).
+- [ ] Owner: one refused photo tag on ep. 10's slide 5; pins: app launch out, Android launch in, if not done yet. (Week-51 Story: too late,
+      skip it.)
 - [ ] Weekly ideas from the ep. 10 review: one real app screenshot on "New in the app", a four-week solves sparkline, a "record of the
       week" as two bars, "different puzzles" on the hours slide.
 - [x] **Before ep. 10 is drafted: take the send line `send-to-puzzle-partner` out of `src/posts/weekly.ts` (lines 554–555)** and

@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly Numbers ep. 10 at +48 h (2026-12-23; report `content/reports/weekly10-check-48h.md`)
+- **Weekly Numbers crossed the redesign line (n = 10):** median sends per reach of eps. 7–10 is 0.39 % against 0.56 % for eps. 1–4
+  (70 %; line 75 %). Likes per reach 133 %, median reach 636 against 1069. One trigger = watch; read again at +7 d and in January.
+- **Not only the series (a hint):** median reach of the other carousels fell to 72 % between the same periods (5 against 4 posts,
+  different topics and ages).
+- **The hour doesn't decide a recap's reach (n = 5, a hunch):** at +48 h afternoon 840, 1341, 530; evening 864, 660.
+- **"Was it a personal best?" gets no answers:** 0 comments in 48 h as the closing question. Try one that takes a single word.
+
 ## Weekly review 2026-12-21 (week 14–20 Dec; report `content/reports/weekly-review-2026-12-21.md`)
 - **One big post, three small ones:** app launch 2135 reach (1.98× the carousel median 1081) at +6.4 d; puzzler types 785, Android
   launch 738 and ep. 9 720 (0.67–0.73×). Fits the hunch that a big post costs its neighbours reach; topic and slot can't be ruled out.

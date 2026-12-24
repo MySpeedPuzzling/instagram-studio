@@ -17,6 +17,7 @@
 //   node tools/draft.ts import-launch             # Import launch: "Break it. (Gently.)", call for testers + sandbox by DM
 //   node tools/draft.ts app-launch                # The app is on the App Store: "Puzzlers, we have an app."
 //   node tools/draft.ts android-launch            # The app is on Google Play: "Android puzzlers, it's your turn!"
+//   node tools/draft.ts christmas                 # Christmas wish: thank you for the ideas, puzzles, fixes and support (lab XW1 scenes)
 //   node tools/draft.ts monthly                   # The monthly recap of the last full month (run on the 1st)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,6 +45,7 @@ import { buildTypesSpec, typesAlt, typesCaption, typesSlides } from '../src/post
 import { buildImportSpec, importAlt, importCaption, importSlides } from '../src/posts/import-launch.ts';
 import { appAlt, appCaption, appSlides, appStory, buildAppSpec } from '../src/posts/app-launch.ts';
 import { androidAlt, androidCaption, androidSlides, androidStory } from '../src/posts/android-launch.ts';
+import { christmasAlt, christmasCaption, christmasSlides, thanksSpec } from '../src/posts/christmas.ts';
 import { metered } from '../src/render/meter.ts';
 import { createRenderer } from '../src/render/render.ts';
 import { ROOT } from '../src/render/server.ts';
@@ -295,6 +297,19 @@ const BUILDERS: Record<string, () => Promise<Built>> = {
       tags: { series: 'feature-launch', slot: 'launch-night', mechanic: 'news+humour+send-a-friend', template: 'android-launch', style: 'H4', follows: '2026-12-14-app-launch' },
       facts: {}, noData: true, slides, stories, alt: androidAlt(), caption: androidCaption(), captionPillar: 'carousel',
       searchPhrases: ['puzzle tracker'], properNouns: ['MySpeedPuzzling', 'MSP', 'Google Play', 'iPhone', 'Android', 'Google', 'Christmas'],
+    };
+  },
+  // Christmas wish (owner 2026-12-24): thank you for the ideas, feedback and support; scenes from lab XW1.
+  christmas: async () => {
+    const q = query('christmas-thanks', { fresh: true }), spec = thanksSpec(q);
+    activateVariant(HOUSE);
+    const slides = christmasSlides(spec);
+    activateVariant(undefined);
+    return {
+      id: '2026-12-24-christmas', title: 'Merry Christmas, puzzlers! (thank you 2026)', pillar: 'community', format: 'carousel',
+      tags: { series: 'greeting', slot: 'christmas', mechanic: 'thank-you+show-yours', template: 'christmas', style: 'paper-cut' },
+      facts: { 'christmas-thanks': q }, slides, alt: christmasAlt(spec), caption: christmasCaption(spec), captionPillar: 'carousel',
+      searchPhrases: ['jigsaw puzzles'], properNouns: ['MySpeedPuzzling', 'MSP', 'Christmas'],
     };
   },
   'faster-postcards': async () => {

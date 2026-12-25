@@ -2,6 +2,12 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Christmas wish carousel at +24 h (2026-12-25; report `content/reports/2026-12-24-christmas-check-24h.md`)
+- **A thank-you gets likes, not sends (n = 2, a hunch):** 24.0 % likes per reach, the best 2026 rate, but 1 send and 0.54× the carousel
+  median reach. The 300M thank-you Reel was the same (13.0 %, 0 sends).
+- **"Did you find a puzzle under the tree?" had no answers after 24 h (n = 1):** asked on Christmas Eve afternoon, only at the end of the
+  caption. Next year, ask on 25 Dec or later and put the question on a slide or in a Story.
+
 ## Weekly Numbers ep. 10 at +48 h (2026-12-23; report `content/reports/weekly10-check-48h.md`)
 - **Weekly Numbers crossed the redesign line (n = 10):** median sends per reach of eps. 7–10 is 0.39 % against 0.56 % for eps. 1–4
   (70 %; line 75 %). Likes per reach 133 %, median reach 636 against 1069. One trigger = watch; read again at +7 d and in January.

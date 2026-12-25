@@ -9,10 +9,13 @@ Updated 2026-10-17.
 - [x] Weekly review Mon 21 Dec **done** (`content/reports/weekly-review-2026-12-21.md`), including the last looks at the app launch (2135 reach),
   Android launch (738), puzzler types (785) and ep. 9 (720).
 - [x] **Christmas wish carousel PUBLISHED Thu 24 Dec 14:35** (https://www.instagram.com/p/DhVUnCUDgRF/, `2026-12-24-christmas`). Checks
-  `check-2026-12-24-christmas-24` Fri 25 Dec 14:35 and `-48` Sat 26 Dec 14:35. Pins: seasonal, don't pin.
-- [ ] Owner: share the Christmas post to the Story by hand; answer the "puzzle under the tree" comments.
-- [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); needs a
-  draft and the owner's OK. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
+  `check-2026-12-24-christmas-24` **done** Fri 25 Dec 14:35 (`content/reports/2026-12-24-christmas-check-24h.md`: 136 likes = 24.0 % of
+  reach, best 2026 rate; 567 reach = 0.54× median; 1 send, 2 comments, no puzzle named) and `-48` Sat 26 Dec 14:35. Pins: seasonal,
+  don't pin.
+- [ ] Owner: share the Christmas post to the Story by hand (not live as of Fri 25 Dec 14:37; today or tomorrow still fits); answer its 2 comments
+  (replies in the +24 h report §3).
+- [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); still no
+  draft on 25 Dec, so the quickest way is the hand-shared post above with a question sticker. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
 - [x] After ep. 10: check the series' send rate. **Crossed at +48 h:** 2 sends on 530 = 0.38 %, eps. 7–10 at 70 % of eps. 1–4 (line 75 %).
   Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
   posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).

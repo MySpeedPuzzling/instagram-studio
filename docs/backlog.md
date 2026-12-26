@@ -10,17 +10,19 @@ Updated 2026-10-17.
   Android launch (738), puzzler types (785) and ep. 9 (720).
 - [x] **Christmas wish carousel PUBLISHED Thu 24 Dec 14:35** (https://www.instagram.com/p/DhVUnCUDgRF/, `2026-12-24-christmas`). Checks
   `check-2026-12-24-christmas-24` **done** Fri 25 Dec 14:35 (`content/reports/2026-12-24-christmas-check-24h.md`: 136 likes = 24.0 % of
-  reach, best 2026 rate; 567 reach = 0.54× median; 1 send, 2 comments, no puzzle named) and `-48` Sat 26 Dec 14:35. Pins: seasonal,
-  don't pin.
-- [ ] Owner: share the Christmas post to the Story by hand (not live as of Fri 25 Dec 14:37; today or tomorrow still fits); answer its 2 comments
-  (replies in the +24 h report §3).
+  reach, best 2026 rate; 567 reach = 0.54× median; 1 send, 2 comments, no puzzle named) and `-48` **done** Sat 26 Dec 16:20
+  (`content/reports/2026-12-24-christmas-check-48h.md`: 657 reach = 0.62× median, 148 likes = 22.5 %, 1 send, no new comments, no puzzle
+  named; **pins: don't pin**, seasonal). No more checks; read at +7 d in the 4 Jan review.
+- [ ] Owner: share the Christmas post to the Story by hand (not live as of Sat 26 Dec 16:20; by Sun 27 Dec, then drop it); answer its 2 comments
+  (replies in the +48 h report §3).
 - [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); still no
   draft on 25 Dec, so the quickest way is the hand-shared post above with a question sticker. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
 - [x] After ep. 10: check the series' send rate. **Crossed at +48 h:** 2 sends on 530 = 0.38 %, eps. 7–10 at 70 % of eps. 1–4 (line 75 %).
   Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
   posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).
 - [ ] **Owner: Weekly Numbers ep. 11 (Mon 28 Dec), a light refresh?** Suggested: a cover with one surprising thing from the week instead of
-  the solve total, and a question answered in one word ("Which puzzle did you finish last?"; caption and closing slide, built in `src/posts/weekly.ts`).
+  the solve total, and a question answered in one word ("Did you get a puzzle for Christmas? Which one?", suggested 26 Dec because the Christmas post got no answers; or "Which puzzle did you
+  finish last?"; caption and closing slide, built in `src/posts/weekly.ts`).
 - [ ] Weekly Numbers: read ep. 10 at +7 d in the 28 Dec review. Decide on a rebuild (fewer slides, one story per week) after the first
   January episode: yes if ep. 11 and that one are also under ~0.42 % sends of reach.
 

@@ -77,5 +77,25 @@
       "where": "Stopwatch",
       "source": "#1048 (+3457/−271); merged Sat 19 Dec; signed in, taps kept offline"
     }
+  ],
+  "2026-12-21": [
+    {
+      "title": "A new look",
+      "text": "Calmer lists and filters, and a redesigned profile.",
+      "where": "All over MySpeedPuzzling",
+      "source": "git (app-news agent) 2026-12-28: #1386, #1843, #1875, #1900; rolled out 23–27 Dec; everyone"
+    },
+    {
+      "title": "The whole box at once",
+      "text": "Several puzzles in one box? Add them all to your collection in one go.",
+      "where": "The box's page → Add the box to my collection",
+      "source": "#1166, #1167, #1182, #1185, #1186 (~+14 100 lines); merged 22–23 Dec; signed in"
+    },
+    {
+      "title": "Ask to borrow",
+      "text": "Found a puzzle you like in a favorite's collection? Ask to borrow it right there.",
+      "where": "A favorite's collection → Ask to borrow",
+      "source": "#1156 (+807/−15); merged Tue 22 Dec; signed in; label checked in the EN translations"
+    }
   ]
 }

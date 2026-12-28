@@ -3,6 +3,7 @@
 -- applied in code), with the box image of the puzzle (embargoed images excluded). Personal data: results stay in the gitignored cache.
 -- Only puzzlers with at least 5 timed solves are named: a brand-new account's single, round time (week 50: 1:00:00 for a
 -- first-ever 1000) can't be told from a guess or a typo.
+-- Advent calendars are out: 24 numbered boxes, so the pieces come pre-sorted and the time doesn't compare (week 52).
 -- Private profiles excluded (player.is_private; owner decision 2026-10-13), as are ranking opt-outs.
 WITH w AS (SELECT date_trunc('week', now()) - interval '7 days' AS start, date_trunc('week', now()) AS stop),
 best AS (
@@ -15,7 +16,7 @@ best AS (
   JOIN player p ON p.id = t.player_id
   CROSS JOIN LATERAL (SELECT regexp_replace(regexp_replace(regexp_replace(TRIM(BOTH '@ ' FROM TRIM(coalesce(p.instagram, ''))),
       '^(https?://)?(www\.)?instagram\.com/', '', 'i'), '\?.*$', ''), '/+$', '') AS handle) norm, w
-  WHERE NOT t.suspicious AND t.seconds_to_solve > 0 AND t.puzzling_type = 'solo' AND pz.pieces_count IN (500, 1000)
+  WHERE NOT t.suspicious AND t.seconds_to_solve > 0 AND t.puzzling_type = 'solo' AND pz.pieces_count IN (500, 1000) AND pz.name NOT ILIKE '%advent calendar%'
     AND t.tracked_at >= w.start AND t.finished_at >= w.start AND t.finished_at < w.stop AND NOT p.is_private AND NOT p.ranking_opted_out
     AND (pz.hide_until IS NULL OR pz.hide_until <= now())
   ORDER BY t.player_id, pz.pieces_count, t.seconds_to_solve),

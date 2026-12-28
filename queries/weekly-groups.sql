@@ -2,6 +2,7 @@
 -- type and size, one row per group of puzzlers (their best). A group is shown only when every member is a registered
 -- player who may be featured: public profile, not ranking-opted-out (guests typed in by name are never named; the
 -- local do-not-feature list is applied in code). Suspicious results and embargoed puzzles excluded.
+-- Advent calendars are out: 24 numbered boxes, so the pieces come pre-sorted and the time doesn't compare (week 52).
 -- Private profiles excluded (player.is_private; owner decision 2026-10-13). Results stay in the gitignored cache.
 WITH w AS (SELECT date_trunc('week', now()) - interval '7 days' AS start, date_trunc('week', now()) AS stop),
 r AS (
@@ -11,7 +12,7 @@ r AS (
   FROM puzzle_solving_time t JOIN puzzle pz ON pz.id = t.puzzle_id JOIN manufacturer m ON m.id = pz.manufacturer_id
   LEFT JOIN puzzling_team tm ON tm.id = t.puzzling_team_id, w
   WHERE NOT t.suspicious AND t.seconds_to_solve > 0 AND t.puzzling_type IN ('duo', 'team') AND t.team IS NOT NULL
-    AND pz.pieces_count IN (500, 1000) AND t.tracked_at >= w.start AND t.finished_at >= w.start AND t.finished_at < w.stop
+    AND pz.pieces_count IN (500, 1000) AND pz.name NOT ILIKE '%advent calendar%' AND t.tracked_at >= w.start AND t.finished_at >= w.start AND t.finished_at < w.stop
     AND (pz.hide_until IS NULL OR pz.hide_until <= now())),
 mem AS (
   SELECT r.id, e.ord, nullif(e.p->>'player_id', '')::uuid AS pid

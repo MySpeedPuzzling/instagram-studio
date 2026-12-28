@@ -63,12 +63,16 @@ const nextMonday = () => {
   return new Date(today.getTime() + ((8 - today.getUTCDay()) % 7) * 86_400_000).toISOString().slice(0, 10);
 };
 
+/** The closing question (caption and last slide) and its test tag. Ep. 10's "What did you finish last week, and was it a personal best?"
+ *  got no comments; ep. 11 asks about Christmas puzzles (28 Dec review). Pick a new one for ep. 12. */
+const WEEKLY_ASK = { question: 'Did you get a puzzle for Christmas? Which one?', cta: 'question-christmas-puzzle' };
+
 /** The Weekly Numbers: a release candidate is a list of segments (src/posts/weekly.ts). Episode 1 = 19 Oct 2026. */
 const weekly = (rc: string, segments: Segment[], coverStyle: 'stats' | 'boxes' = 'stats') => async (): Promise<Built> => {
   const monday = nextMonday();
   const episode = 1 + Math.round((Date.parse(monday) - Date.parse('2026-10-19')) / (7 * 86_400_000));
   // --cached re-renders from the last fresh run (e.g. the Story of an episode already published, numbers as posted).
-  const { spec, facts } = await buildWeeklySpec({ fresh: !process.argv.includes('--cached'), season: 1, episode, segments, question: 'What did you finish last week, and was it a personal best?' });
+  const { spec, facts } = await buildWeeklySpec({ fresh: !process.argv.includes('--cached'), season: 1, episode, segments, question: WEEKLY_ASK.question });
   spec.coverStyle = coverStyle;
   // A week with fewer than 3 public events (thin data, ep. 10 had one) or without notable app news skips that slide rather than showing an empty one.
   spec.segments = spec.segments.filter(sg => !(sg === 'events' && spec.events.length < 3) && !(sg === 'app' && !spec.appNews.length));
@@ -78,7 +82,7 @@ const weekly = (rc: string, segments: Segment[], coverStyle: 'stats' | 'boxes' =
   return {
     stories,
     id: `${monday}-weekly-${rc}`, title: `The Weekly Numbers, ep. ${episode} (${rc})`, pillar: 'data', format: 'carousel',
-    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart, cta: 'question-last-week-pb' },
+    tags: { series: 'weekly-numbers', season: 1, episode, slot: 'monday-recap', mechanic: 'recap', template: `weekly-${rc}`, style: 'H4', week: spec.weekStart, cta: WEEKLY_ASK.cta },
     userTags: weeklyTags(spec), facts, slides, alt: weeklyAlt(spec), caption: weeklyCaption(spec), captionPillar: 'carousel',
     searchPhrases: ['puzzling', 'puzzle'], properNouns: weeklyNames(spec),
   };

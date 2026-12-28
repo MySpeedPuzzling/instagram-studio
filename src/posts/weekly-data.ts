@@ -35,6 +35,16 @@ const person = (r: { [k: string]: string | null | undefined }): Person => ({
   id: r.player_id!, name: plainName(r.player ?? r.name ?? ''), country: flagOk(r.country ?? undefined) ? r.country! : undefined, handle: tagHandle(r.ig_handle),
 });
 
+/** Why a puzzler's count is so high, when one thing explains it (standing rule: a surprising number is explained where it stands). */
+const whyMany = (r: Record<string, string>) => num(r.top_times) >= 10 ? `${r.top_times}× the same ${r.top_pieces}-piece puzzle`
+  : num(r.advent) >= 10 ? `${r.advent} advent calendar puzzles` : undefined;
+
+/** The city of a venue address: the last part, or the one before a US/CA state code ("A Bar…, Minneapolis, MN"), without its postcode. */
+const cityOf = (loc: string) => {
+  const xs = loc.split(',').map(x => x.trim()).filter(Boolean);
+  return ((/^[A-Z]{2}$/.test(xs.at(-1) ?? '') && xs.length > 1 ? xs.at(-2) : xs.at(-1)) ?? '').replace(/^\d{4,5}\s+/, '');
+};
+
 export interface WeeklyOptions { fresh: boolean; season: number; episode: number; segments: Segment[]; question: string; shoutouts?: number }
 
 export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklySpec; facts: Record<string, QueryResult> }> {
@@ -64,7 +74,7 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
   // equal counts (owner 2026-10-26: two puzzlers rotating through teams read as one team).
   const active: ActiveRow[] = [
     ...q['weekly-active'].rows.filter(r => r.type === 'solo' && !blocked.has(r.player_id) && plainName(r.player ?? ''))
-      .map(r => ({ kind: 'solo' as Kind, people: [person(r)], results: num(r.results), pieces: num(r.pieces), image: r.last_image || undefined })),
+      .map(r => ({ kind: 'solo' as Kind, people: [person(r)], results: num(r.results), pieces: num(r.pieces), why: whyMany(r), image: r.last_image || undefined })),
     ...q['weekly-active-groups'].rows.map(r => ({ r, people: (JSON.parse(r.members ?? '[]') as Array<{ [k: string]: string | null }>).map(person) }))
       .filter(({ people }) => people.length >= 2 && people.every(p => p.name && !blocked.has(p.id)))
       .map(({ r, people }) => ({ kind: r.type as Kind, people, results: num(r.results), pieces: num(r.pieces), teamName: r.team_name || undefined, image: r.last_image || undefined })),
@@ -104,8 +114,8 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
     return a === b ? md(x) : x.getUTCMonth() === y.getUTCMonth() ? `${x.getUTCDate()}–${md(y)}` : `${md(x)} – ${md(y)}`;
   };
   const events: EventRow[] = q['weekly-events'].rows.map(r => ({
-    name: r.name.replace(/\s*[-–]?\s*\d{1,2}\/\d{1,2}\/\d{2,4}\s*$/, '').trim(), country: flagOk(r.country ?? undefined) ? r.country : undefined,
-    place: r.is_online === 't' ? 'Online' : (r.location ?? '').split(',').at(-1)?.trim() || '', dates: dayRange(r.date_from, r.date_to),
+    name: r.name.replace(/\s*[-–]?\s*\d{1,2}\/\d{1,2}\/\d{2,4}\s*$/, '').replace(/\s+\d{1,2} [A-Z][a-z]+ 20\d\d\s*$/, '').trim(), country: flagOk(r.country ?? undefined) ? r.country : undefined,
+    place: r.is_online === 't' ? 'Online' : cityOf(r.location ?? ''), dates: dayRange(r.date_from, r.date_to),
     mspPuzzlers: num(r.msp_puzzlers), resultsRounds: num(r.results_rounds),
   }));
 
@@ -133,7 +143,8 @@ export async function buildWeeklySpec(o: WeeklyOptions): Promise<{ spec: WeeklyS
     newPuzzlers: num(t.new_puzzlers), newPuzzlersPrev: num(t.new_puzzlers_prev ?? 0), personalBests: num(t.personal_bests),
     days: days.map(d => ({ weekday: d.weekday, day: d.day, results: num(d.results) })),
     median500s: num(days[0].week_median_solo500_s), solo500Results: num(days[0].week_solo500_results),
-    top: top.map(r => ({ puzzle: r.puzzle, brand: r.brand, pieces: num(r.pieces), solvers: num(r.solvers_week), img: imgs.get(r.image)! })),
+    top: top.map(r => ({ puzzle: r.puzzle, brand: r.brand, pieces: num(r.pieces), solvers: num(r.solvers_week), img: imgs.get(r.image)!,
+      event: r.event_name && num(r.event_solvers) >= num(r.solvers_week) / 4 ? { name: r.event_name, solvers: num(r.event_solvers) } : undefined })),
     fast, active,
     shout: picks.map(r => ({ person: person(r), results: num(r.results), seconds: r.shown_seconds ? num(r.shown_seconds) : undefined, kind: r.shown_type as Kind, puzzle: r.last_puzzle, brand: r.last_brand, pieces: num(r.last_pieces), img: r.last_image ? imgs.get(r.last_image) : undefined })),
     poolSize: q['weekly-pool'].rows.length,

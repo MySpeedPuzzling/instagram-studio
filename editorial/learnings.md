@@ -2,6 +2,21 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Weekly review 2026-12-28 (week 21–27 Dec; report `content/reports/weekly-review-2026-12-28.md`)
+- **Carousel reach is down since 30 Nov, not only the weekly report's (n = 9 against 15):** median 762 against 1121 for the pipeline
+  carousels before it, lifetime numbers. Only ep. 8 (1646) and the app launch (2237) passed the carousel median (1058). The newest posts
+  are still growing a little; the cause isn't visible in the API (no follower / non-follower split).
+- **Weekly Numbers at about +7 d: redesign line still crossed (n = 10).** Median sends per reach of eps. 7–10 is 0.36 % against 0.56 %
+  for eps. 1–4 (64 %; line 75 %); all sends added up also give 64 %. Likes per reach 126 %, median reach 64 % (carousels outside the
+  series 75 %, 5 against 5 posts). One more send on ep. 10 would lift the median to 79 %. Still one trigger = watch; decide after the
+  first January episode.
+- **Correction to "put the question on a slide":** ep. 10's personal-best question was on the closing slide and in the caption, and got 0
+  answers in 6.6 days. A slide alone doesn't bring answers. A question answered with one number (clubs, 9 puzzler comments) did better.
+  A hunch.
+- **The Christmas wish kept the best like rate of 2026:** 21.0 % at +3.7 d on 727 reach (0.69×), with 1 send and no puzzle named.
+- **Followers +17 (~2.4 a day), back to the late-November pace** after the launch week's +40. The app launch was credited with 6 more
+  follows in its second week, the two new posts with 1.
+
 ## Christmas wish carousel at +24 h (2026-12-25; report `content/reports/2026-12-24-christmas-check-24h.md`)
 - **A thank-you gets likes, not sends (n = 2, a hunch):** 24.0 % likes per reach, the best 2026 rate, but 1 send and 0.54× the carousel
   median reach. The 300M thank-you Reel was the same (13.0 %, 0 sends).

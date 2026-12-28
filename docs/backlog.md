@@ -13,17 +13,19 @@ Updated 2026-10-17.
   reach, best 2026 rate; 567 reach = 0.54× median; 1 send, 2 comments, no puzzle named) and `-48` **done** Sat 26 Dec 16:20
   (`content/reports/2026-12-24-christmas-check-48h.md`: 657 reach = 0.62× median, 148 likes = 22.5 %, 1 send, no new comments, no puzzle
   named; **pins: don't pin**, seasonal). No more checks; read at +7 d in the 4 Jan review.
-- [ ] Owner: share the Christmas post to the Story by hand (not live as of Sat 26 Dec 16:20; by Sun 27 Dec, then drop it); answer its 2 comments
-  (replies in the +48 h report §3).
-- [ ] From the 21 Dec review: Christmas Story for Fri 25 Dec, daytime, asking for one reply ("Unwrapped a puzzle? Show us which one."); still no
-  draft on 25 Dec, so the quickest way is the hand-shared post above with a question sticker. Gift Story: post by Tue 22 Dec if vouchers are still on sale, otherwise drop it.
+- [x] Weekly review Mon 28 Dec **done** (`content/reports/weekly-review-2026-12-28.md`), including ep. 10 at about +7 d (613 reach, 2 sends).
+- [ ] Owner: answer the 2 comments on the Christmas post and the older open ones (replies in the 28 Dec review §5).
+- [ ] Idea from the 28 Dec review: `year-faster` carousel for Wed 30 Dec ("What was your fastest 500 this year?"). Needs `--fresh` data (91 % of
+  1045 puzzlers is from 13 Dec), a draft and the owner's OK.
+- [x] Christmas Story and gift Story: **dropped** in the 28 Dec review, neither was posted in time.
 - [x] After ep. 10: check the series' send rate. **Crossed at +48 h:** 2 sends on 530 = 0.38 %, eps. 7–10 at 70 % of eps. 1–4 (line 75 %).
   Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
   posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).
 - [ ] **Owner: Weekly Numbers ep. 11 (Mon 28 Dec), a light refresh?** Suggested: a cover with one surprising thing from the week instead of
   the solve total, and a question answered in one word ("Did you get a puzzle for Christmas? Which one?", suggested 26 Dec because the Christmas post got no answers; or "Which puzzle did you
   finish last?"; caption and closing slide, built in `src/posts/weekly.ts`).
-- [ ] Weekly Numbers: read ep. 10 at +7 d in the 28 Dec review. Decide on a rebuild (fewer slides, one story per week) after the first
+- [ ] Weekly Numbers: ep. 10 read at about +7 d on 28 Dec: line still crossed (eps. 7–10 at 64 % of eps. 1–4). The surprising-thing cover
+  above would change the owner's 9 Nov rule (three most-solved boxes lead), so ask first. Decide on a rebuild (fewer slides, one story per week) after the first
   January episode: yes if ep. 11 and that one are also under ~0.42 % sends of reach.
 
 - [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;

@@ -21,9 +21,10 @@ Updated 2026-10-17.
 - [x] After ep. 10: check the series' send rate. **Crossed at +48 h:** 2 sends on 530 = 0.38 %, eps. 7–10 at 70 % of eps. 1–4 (line 75 %).
   Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
   posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).
-- [ ] **Weekly ep. 11 drafted Mon 28 Dec (`2026-12-28-weekly-rc1`): owner approves, then publish**, schedule `check-weekly11-24` and `-48`, and the owner
-  posts `stories/story-1-video-sound.mp4` with the "Full report" link sticker the same evening. One photo tag refused on slide 5. Boxes cover kept (9 Nov rule).
-- [ ] Owner: confirm that advent calendars stay off the fastest 500 / 1000 boards (24 numbered boxes = pre-sorted pieces; one 1000-piece calendar in week 52).
+- [x] **Weekly ep. 11 PUBLISHED Mon 28 Dec 18:53** (`2026-12-28-weekly-rc1`, https://www.instagram.com/p/DhgFZ9uCk1x/). Boxes cover kept (9 Nov rule).
+  - [ ] Checks: `check-weekly11-24` Tue 29 Dec 17:45 (also the Story), `check-weekly11-48` Wed 30 Dec 18:55 (pin verdict).
+  - [ ] Owner: post `stories/story-1-video-sound.mp4` tonight with the "Full report" link sticker, then add it to Recaps. One photo tag refused on slide 5: by hand if wanted.
+- [x] Advent calendars stay off the fastest 500 / 1000 boards (24 numbered boxes = pre-sorted pieces): asked with the ep. 11 draft, which the owner approved as it was, without a separate answer.
 - [ ] Weekly ep. 12: pick a new closing question (`WEEKLY_ASK` in `tools/draft.ts`).
 - [ ] Weekly ideas from the ep. 11 three-model review: fastest times on a time axis with the median marked; records as old/new bars; one real
   app screenshot on "New in the app"; a country tile map; a weekday × hour heat grid.

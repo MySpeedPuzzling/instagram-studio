@@ -8,7 +8,7 @@ the video). What was done by hand for the week-46 Story (MU1 fit2), as a script:
   3. drop on the key cue; the main part runs to a downbeat, then the song's own outro is joined on that downbeat
      (short crossfade) so the ending lands on the last frame (the last frame is held --hold s for the sticker);
   4. optional SFX layer from a cue → sample map (lab/sfx), with the music dipped a little under each hit;
-  5. two-pass loudnorm to −14 LUFS, true-peak limiter, AAC 128k; report JSON next to the output.
+  5. two-pass loudnorm to −14 LUFS, true-peak limiter, AAC 256k (128k overshoots by up to 6 dB on hard clicks); report JSON next to the output.
 
     uvx --with librosa --with soundfile python lab/music/fit.py BED.flac VIDEO.mp4 OUT.mp4 [--hold 2] [--sfx PLAN.json]
 """
@@ -221,7 +221,7 @@ def master_and_mux(audio: np.ndarray, video: str, out: str, hold: float, total: 
                "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-crf", "8", vid)
         ffmpeg("-i", vid, "-i", wav, "-filter_complex",
                f"[1:a]{pre},{ln},aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=false,aresample=48000[a]",
-               "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+               "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
                "-movflags", "+faststart", "-t", f"{total:.3f}", out)
     m = ffmpeg("-i", out, "-af", "ebur128=peak=true", "-f", "null", "-")
     tail = m[m.rindex("Summary:"):]

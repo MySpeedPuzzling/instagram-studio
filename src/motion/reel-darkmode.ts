@@ -163,9 +163,9 @@ off(T.dark); cue('key', T.dark); say('dark', T.dark, T.ask); scroll('puzzle', T.
 
 on(T.ask); say('ask', T.ask, T.live); tl.to('#phone', { y: 1300, duration: 0.45, ease: 'power2.in' }, T.ask - 0.2);
 tl.set('#reqs', { autoAlpha: 1 }, T.ask + 0.2);
-[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 0.7 : -0.8, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 1.0 + i * 0.8); cue('land', T.ask + 1.25 + i * 0.8); });
-tl.set('#req2', { x: 1000, autoAlpha: 0 }, 0); tl.set('#req2', { autoAlpha: 1 }, T.live + 2.0);
-tl.fromTo('#req2', { x: 1000, rotation: 5 }, { x: 0, rotation: -0.8, duration: 0.5, ease: 'back.out(1.2)', immediateRender: false }, T.live + 2.0); cue('land', T.live + 2.25, { i: 2 });
+[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 1120 : -1120, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 0.7 : -0.8, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 1.0 + i * 0.8); cue('land', T.ask + 1.25 + i * 0.8); });
+tl.set('#req2', { x: 1120, autoAlpha: 0 }, 0); tl.set('#req2', { autoAlpha: 1 }, T.live + 2.0);
+tl.fromTo('#req2', { x: 1120, rotation: 5 }, { x: 0, rotation: -0.8, duration: 0.5, ease: 'back.out(1.2)', immediateRender: false }, T.live + 2.0); cue('land', T.live + 2.25, { i: 2 });
 off(T.live); say('live', T.live, T.look); late('live-c', T.live + 3.0);
 tl.to('.dk-req', { backgroundColor: '#33405c', color: '#ffffff', duration: 0.12 }, T.live);
 tl.to('.dk-req .q:not(.dk)', { opacity: 0, duration: 0.1 }, T.live + 1.0); tl.to('.dk-req .dk', { opacity: 1, duration: 0.2, stagger: 0.15 }, T.live + 1.1);

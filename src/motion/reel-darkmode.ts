@@ -15,7 +15,7 @@
 // The switches sit on half bars of 100 BPM. Text only in the Reel safe area; the phone may run under Instagram's UI.
 import { frame, f1, type Variant } from '../design/house.ts';
 import { escapeHtml as h } from '../design/page.ts';
-import { generateJigsaw } from '../pieces/jigsaw.ts';
+import { generateJigsaw, sampleOutline } from '../pieces/jigsaw.ts';
 import { FRAMES } from '../render/render.ts';
 import { composition } from './kit.ts';
 import { LOGO_CSS, logoExit } from './logo.ts';
@@ -74,9 +74,19 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
   const RW = 850, jig = generateJigsaw({ cols: 13, rows: 6, width: RW, height: (RW / 13) * 6, seed: 78, x: 0, y: 0 });
   const reds = `<svg id="reds" data-qa-ignore width="${RW}" height="${f1((RW / 13) * 6)}" viewBox="0 0 ${RW} ${f1((RW / 13) * 6)}" style="left:${CX - RW / 2}px; top:760px">${jig.pieces.map((p, i) => `<path class="dk-red" d="${p.d}" fill="#${s.reds[i]}" stroke="#222a38" stroke-width="2"/>`).join('')}</svg>`;
 
-  const handle = generateJigsaw({ cols: 3, rows: 3, width: 210, height: 210, seed: 5 }).pieces.find(p => p.col === 1 && p.row === 1)!;
-  const hb = handle.bbox;
-  const cord = `<svg id="cord" data-qa-ignore width="160" height="900" viewBox="0 0 160 900" style="left:812px; top:-400px"><path d="M80 0 V700" stroke="#f4f6fa" stroke-width="5"/><g transform="translate(${f1(80 - hb.x - hb.width / 2)} ${f1(694 - hb.y)})"><path d="${handle.d}" fill="${SKY}"/></g></svg>`;
+  // the pull: a cotton cord tied through a hole punched in the piece's top tab
+  const handle = generateJigsaw({ cols: 3, rows: 3, width: 252, height: 252, seed: 1 }).pieces.find(p => p.col === 1 && p.row === 1)!;
+  const top = sampleOutline(handle.outline).reduce((m, q) => q[1] < m[1] ? q : m), hx = 80, hy = 672; // the hole's centre
+  const HOLE = 5.5, ring = `M${hx - HOLE} ${hy} a${HOLE} ${HOLE} 0 1 0 ${2 * HOLE} 0 a${HOLE} ${HOLE} 0 1 0 ${-2 * HOLE} 0 Z`;
+  const rope = (d: string, w: number) => `<path d="${d}" fill="none" stroke="#c9b48f" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff6e2" stroke-width="${w - 2.5}" stroke-linecap="round"/>`;
+  const knot = hy - 34, twist = Array.from({ length: Math.floor((knot - 12) / 8) }, (_, i) => `M${hx - 3} ${i * 8 + 7} l6 -6`).join(' ');
+  const cord = `<svg id="cord" data-qa-ignore width="160" height="900" viewBox="0 0 160 900" style="left:812px; top:-400px">
+    ${rope(`M${hx + 1} ${knot} C${hx + 12} ${knot + 12} ${hx + 9} ${hy - 8} ${hx + 1} ${hy}`, 6)}
+    <mask id="punch"><rect width="160" height="900" fill="#fff"/><path d="${ring}" fill="#000"/></mask>
+    <g mask="url(#punch)"><g transform="translate(${f1(hx - top[0])} ${f1(hy - 12.5 - top[1])})"><path d="${handle.d}" fill="${SKY}"/></g></g>
+    ${rope(`M${hx} 0 V${knot}`, 8)}<path d="${twist}" fill="none" stroke="#c9b48f" stroke-width="1.6"/>
+    ${rope(`M${hx - 1} ${knot} C${hx - 11} ${knot + 12} ${hx - 8} ${hy - 8} ${hx} ${hy + 1}`, 6)}
+    <ellipse cx="${hx}" cy="${knot}" rx="9.5" ry="8" fill="#fff6e2" stroke="#c9b48f" stroke-width="2"/><path d="M${hx - 7} ${knot + 3} Q${hx} ${knot - 5} ${hx + 7} ${knot - 3}" fill="none" stroke="#c9b48f" stroke-width="2"/></svg>`;
 
   const splash = `<div id="slogo">${logo.html}</div><div id="splash">
     ${line('sp-u', 536, 'myspeedpuzzling.com', true, 'site')}
@@ -121,7 +131,7 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
 #req0 { top: 730px; } #req1 { top: 975px; }
 .dk-req b { display: block; font-size: 58px; font-weight: 700; } .dk-req span { font-size: 40px; } .dk-req span.dk { position: absolute; left: 48px; bottom: 46px; color: #ffb0ab; font-weight: 600; }
 #icons { position: absolute; inset: 0; color: ${INK}; } .dk-ic { position: absolute; } .dk-ic .own-icon__tone { fill: rgba(255,255,255,.42); }
-#reds, #cord { position: absolute; overflow: visible; }
+#reds, #cord { position: absolute; overflow: visible; } #cord { filter: drop-shadow(0 7px 7px rgba(20,10,30,.35)); }
 #splash { position: absolute; inset: 0; }`;
 
   const script = `

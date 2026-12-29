@@ -1,16 +1,17 @@
 // Reel "Lights on, lights off" (dark mode launch, owner 2026-12-29: "a screen and a lightbulb there from above, turning
 // on/off, showing some picked screen in light/dark"). A bulb hangs over a phone; every pull of the cord turns the room
 // AND the real MSP screen. The light tells the news, the dark tells what we'd rather not (lab DK1).
-//   0.0  ON   splash, complete from frame 0: "Puzzling late? / Get the lights." (logo, URL, phone, bulb)
+//   0.0  ON   splash, complete from frame 0: "Puzzling late? / Lights off." (logo, URL, phone, bulb)
 //   dark OFF  "Dark mode / is here." (key cue = the music drop)
-//   ask  ON   "Two of you asked / on Monday evening." + the two feature requests (titles only, no names)
+//   ask  ON   "You asked on / Monday evening." + the two feature requests (titles only, no names)
 //   live OFF  "Live on / Tuesday morning." + "OK, we had already started."
-//   icon ON   "100+ icons, / all our own." (111 in the code on 29 Dec, 108 drawn: a full 12 × 9 grid)
-//   reds OFF  "The old design had / 78 different reds." (13 × 6 generator pieces, each in one of the old reds)
-//   look ON   "Most pages / have a new look."
+//   look ON   "Most pages / have a new look." (two of them)
+//   reds OFF  "The old design had / 78 different reds." + "Still tidying up." (13 × 6 pieces, each in one of the old reds)
+//   icon ON   "100+ icons, / all our own." (20 big ones; the next pull turns their lines white)
 //   xmas OFF  "253 changes / on Christmas Day." + "Sorry, family." (that day's real change titles roll on the phone)
-//   how  ON   "It follows / your phone." + "Or choose: Appearance"
-//   loop      the splash returns (= frame 0)
+//   how  ON   "Dark mode follows / your phone."
+//   pick OFF  a finger taps "Dark" on the real Appearance page and the room goes dark too: "Or you choose / in Appearance."
+//   loop ON   the splash returns (= frame 0)
 // The switches sit on half bars of 100 BPM. Text only in the Reel safe area; the phone may run under Instagram's UI.
 import { frame, f1, type Variant } from '../design/house.ts';
 import { escapeHtml as h } from '../design/page.ts';
@@ -27,7 +28,7 @@ export interface DarkModeReelSpec {
   /** Centre of the bulb's glass on the 1080 × 1920 frame. */
   bulb: { x: number; y: number; r: number };
   /** Real MSP pages (390 px wide, 3×) with invented players, in both looks. */
-  screens: { puzzle: Look; home: Look; appearance: Look };
+  screens: { puzzle: Look; me: Look; list: Look; appearance: Look };
   requests: { title: string; when: string }[];
   /** SVG inner markup of the app's own icons (24 × 24). */
   icons: string[];
@@ -43,7 +44,7 @@ const HB = 1.2; // half a bar at 100 BPM
 
 export function times() {
   const at = (n: number) => +(n * HB).toFixed(3);
-  return { dark: at(2), ask: at(5), live: at(8), icon: at(11), reds: at(14), look: at(18), xmas: at(21), how: at(25), loop: at(28), end: at(29) };
+  return { dark: at(2), ask: at(5), live: at(8), look: at(11), reds: at(14), icon: at(17), xmas: at(20), how: at(24), pick: at(26), loop: at(28), end: at(29) };
 }
 
 export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
@@ -54,24 +55,24 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
   const beat = (id: string, on: boolean, a: string, b: string, sub?: string) =>
     `<div class="dk-beat" id="${id}">${line(`${id}-a`, 400, a, on)}${line(`${id}-b`, 494, b, on, 'hot')}${sub ? line(`${id}-c`, 604, sub, on, 'sub') : ''}</div>`;
 
-  const shot = (id: string, l: Look) => `<div class="dk-shot" id="sh-${id}"><img src="${l.light}" alt=""><img class="dk" src="${l.dark}" alt=""></div>`;
+  const shot = (id: string, l: Look) => `<div class="dk-shot" id="sh-${id}"><img class="lt" src="${l.light}" alt=""><img class="dk" src="${l.dark}" alt=""><b class="lt"></b><b class="dk"></b></div>`;
   const titles = s.xmas.titles.map(t => `<li>${h(t)}</li>`).join('');
   const phone = `<div id="phone" data-qa-ignore><div class="dk-screen">
-    ${shot('puzzle', s.screens.puzzle)}${shot('home', s.screens.home)}${shot('appearance', s.screens.appearance)}
-    <div class="dk-shot" id="sh-xmas"><ul id="roll">${titles}</ul><div class="dk-day">25 December</div></div>
-  </div><i class="dk-island"></i></div>`;
+    ${shot('puzzle', s.screens.puzzle)}${shot('me', s.screens.me)}${shot('list', s.screens.list)}${shot('appearance', s.screens.appearance)}
+    <div class="dk-shot" id="sh-xmas"><ul id="roll">${titles}</ul><div class="dk-day">Changed on 25 December</div></div>
+  </div><i class="dk-island"></i><i id="tap"></i></div>`;
 
   const requests = `<div id="reqs" data-qa-ignore>${s.requests.map((r, i) => `<div class="dk-req" id="req${i}"><b>${h(r.title)}</b><span class="q">Feature request · ${h(r.when)}</span><span class="dk q">Live · Tuesday</span></div>`).join('')}</div>`;
 
-  const IC = { cols: 12, cell: 72, size: 50, y: 700 };
+  const IC = { cols: 5, cell: 160, size: 104, y: 676, row: 142 };
   const icons = `<div id="icons" data-qa-ignore>${s.icons.map((d, i) => {
     const c = i % IC.cols, r = Math.floor(i / IC.cols), inRow = Math.min(IC.cols, s.icons.length - r * IC.cols);
     const x = CX - (inRow * IC.cell) / 2 + c * IC.cell + (IC.cell - IC.size) / 2;
-    return `<svg class="dk-ic" style="left:${f1(x)}px; top:${IC.y + r * IC.cell}px" width="${IC.size}" height="${IC.size}" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    return `<svg class="dk-ic" style="left:${f1(x)}px; top:${IC.y + r * IC.row}px" width="${IC.size}" height="${IC.size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   }).join('')}</div>`;
 
   const RW = 850, jig = generateJigsaw({ cols: 13, rows: 6, width: RW, height: (RW / 13) * 6, seed: 78, x: 0, y: 0 });
-  const reds = `<svg id="reds" data-qa-ignore width="${RW}" height="${f1((RW / 13) * 6)}" viewBox="0 0 ${RW} ${f1((RW / 13) * 6)}" style="left:${CX - RW / 2}px; top:730px">${jig.pieces.map((p, i) => `<path class="dk-red" d="${p.d}" fill="#${s.reds[i]}" stroke="#222a38" stroke-width="2"/>`).join('')}</svg>`;
+  const reds = `<svg id="reds" data-qa-ignore width="${RW}" height="${f1((RW / 13) * 6)}" viewBox="0 0 ${RW} ${f1((RW / 13) * 6)}" style="left:${CX - RW / 2}px; top:760px">${jig.pieces.map((p, i) => `<path class="dk-red" d="${p.d}" fill="#${s.reds[i]}" stroke="#222a38" stroke-width="2"/>`).join('')}</svg>`;
 
   const handle = generateJigsaw({ cols: 3, rows: 3, width: 210, height: 210, seed: 5 }).pieces.find(p => p.col === 1 && p.row === 1)!;
   const hb = handle.bbox;
@@ -79,46 +80,47 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
 
   const splash = `<div id="slogo">${logo.html}</div><div id="splash">
     ${line('sp-u', 536, 'myspeedpuzzling.com', true, 'site')}
-    ${line('sp-a', 604, 'Puzzling late?', true, 'hook')}${line('sp-b', 712, 'Get the lights.', true, 'hook hot')}</div>`;
+    ${line('sp-a', 604, 'Puzzling late?', true, 'hook')}${line('sp-b', 712, 'Lights off.', true, 'hook hot')}</div>`;
 
-  const body = `<div id="wall" data-qa-ignore><img src="${s.wall.on}" alt=""><img class="dk" src="${s.wall.off}" alt=""><i id="glow"></i><i id="core"></i></div>
+  const body = `<div id="wall" data-qa-ignore><img src="${s.wall.on}" alt=""><img class="dk" src="${s.wall.off}" alt=""><i id="glow"></i></div>
   ${phone}${requests}${icons}${reds}${cord}${splash}
   ${beat('dark', false, 'Dark mode', 'is here.')}
-  ${beat('ask', true, 'Two of you asked', 'on Monday evening.')}
+  ${beat('ask', true, 'You asked on', 'Monday evening.')}
   ${beat('live', false, 'Live on', 'Tuesday morning.', 'OK, we had already started.')}
-  ${beat('icon', true, '100+ icons,', 'all our own.')}
-  ${beat('red', false, 'The old design had', `${s.reds.length} different reds.`)}
   ${beat('look', true, 'Most pages', 'have a new look.')}
+  ${beat('red', false, 'The old design had', `${s.reds.length} different reds.`, 'Still tidying up.')}
+  ${beat('icon', true, '100+ icons,', 'all our own.')}
   ${beat('xmas', false, `${s.xmas.count} changes`, 'on Christmas Day.', 'Sorry, family.')}
-  ${beat('how', true, 'It follows', 'your phone.', 'Or choose: Appearance')}`;
+  ${beat('how', true, 'Dark mode follows', 'your phone.')}
+  ${beat('pick', false, 'Or you choose', 'in Appearance.', 'At the foot of every page')}`;
 
   const css = LOGO_CSS + `
 .hf > .h-head, .hf > .h-src { visibility: hidden; opacity: 0; }
 #wall, #wall img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
 .dk { opacity: 0; }
 #glow { position: absolute; left: ${s.bulb.x - 900}px; top: ${s.bulb.y - 900}px; width: 1800px; height: 1800px; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(255,240,205,.95) 0, rgba(255,226,170,.62) 7%, rgba(255,205,160,.3) 20%, rgba(255,190,160,.12) 42%, transparent 68%); }
-#core { position: absolute; left: ${s.bulb.x - s.bulb.r}px; top: ${s.bulb.y - s.bulb.r}px; width: ${2 * s.bulb.r}px; height: ${2 * s.bulb.r}px; border-radius: 50%;
-  background: radial-gradient(circle, #fffdf4 0, rgba(255,250,228,.96) 38%, rgba(255,238,190,.55) 70%, transparent 100%); }
+  background: radial-gradient(circle, rgba(255,240,205,.5) 0, rgba(255,226,170,.5) 9%, rgba(255,205,160,.3) 20%, rgba(255,190,160,.12) 42%, transparent 68%); }
 .dk-line { position: absolute; left: 90px; width: 900px; margin: 0; text-align: center; white-space: nowrap; font-size: 86px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
 .dk-line.sub { font-size: 44px; font-weight: 600; letter-spacing: 0; }
 .dk-line.hook { font-size: 104px; } .dk-line.site { font-size: 34px; letter-spacing: 0; }
 .dk-beat { position: absolute; inset: 0; visibility: hidden; }
 #phone { position: absolute; left: ${CX - PHONE.w / 2}px; top: ${PHONE.y}px; width: ${PHONE.w}px; height: ${Math.round(PHONE.w * 2.1)}px; border-radius: 82px; background: #10141d;
-  box-shadow: 0 0 0 3px #454e60, 0 50px 90px rgba(20,10,30,.42); }
-.dk-screen { position: absolute; inset: ${SCREEN.pad}px; border-radius: ${SCREEN.r}px; overflow: hidden; background: #0f1526; }
+  box-shadow: 0 0 0 4px #5d6880, 0 50px 90px rgba(20,10,30,.42); }
+.dk-screen { position: absolute; inset: ${SCREEN.pad}px; border-radius: ${SCREEN.r}px; overflow: hidden; isolation: isolate; background: #0f1526; }
 .dk-shot { position: absolute; inset: 0; visibility: hidden; } #sh-puzzle { visibility: visible; }
-.dk-shot img { position: absolute; left: 0; top: 0; width: 100%; }
-.dk-island { position: absolute; left: 50%; top: 30px; width: 150px; height: 40px; margin-left: -75px; border-radius: 20px; background: #05070c; }
+.dk-shot { background: #0f1526; } .dk-shot img { position: absolute; left: 0; top: 72px; width: 100%; }
+.dk-shot b { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #f5f8fb; } .dk-shot b.dk { background: #0f1526; }
+.dk-island { position: absolute; left: 50%; top: 34px; width: 150px; height: 40px; margin-left: -75px; border-radius: 20px; background: #05070c; }
 #sh-xmas { background: #0f1526; }
-#roll { position: absolute; left: 34px; right: 34px; top: 230px; margin: 0; padding: 0; list-style: none; color: #dfe3ea; font-size: 30px; line-height: 1.3; font-weight: 500; }
-#roll li { padding: 17px 0; border-bottom: 2px solid #26304a; }
-.dk-day { position: absolute; left: 0; right: 0; top: 0; padding: 104px 34px 26px; background: #1c243a; color: #fff; font-size: 44px; font-weight: 700; }
+#roll { position: absolute; left: 34px; right: 34px; top: 230px; margin: 0; padding: 0; list-style: none; color: #dfe3ea; font-size: 38px; line-height: 1.25; font-weight: 500; }
+#roll li { padding: 24px 0; border-bottom: 2px solid #26304a; }
+.dk-day { position: absolute; left: 0; right: 0; top: 0; padding: 104px 34px 26px; background: #1c243a; color: #fff; font-size: 38px; font-weight: 700; }
+#tap { position: absolute; left: 118px; top: 502px; width: 104px; height: 104px; border-radius: 50%; background: rgba(105,179,254,.45); border: 5px solid #fff; box-sizing: border-box; box-shadow: 0 8px 24px rgba(20,10,30,.45); opacity: 0; }
 #reqs, #icons, #reds { visibility: hidden; }
-.dk-req { position: absolute; left: 150px; width: 780px; box-sizing: border-box; padding: 34px 40px; border-radius: 30px; background: #fff; color: ${INK}; box-shadow: 0 22px 50px rgba(20,10,30,.35); }
-#req0 { top: 800px; } #req1 { top: 990px; }
-.dk-req b { display: block; font-size: 46px; font-weight: 700; } .dk-req span { font-size: 34px; } .dk-req span.dk { position: absolute; left: 40px; bottom: 34px; color: #ffb0ab; font-weight: 600; }
-#icons { position: absolute; inset: 0; } .dk-ic { position: absolute; } .dk-ic .own-icon__tone { fill: rgba(255,255,255,.42); }
+.dk-req { position: absolute; left: 120px; width: 840px; box-sizing: border-box; padding: 46px 48px; border-radius: 30px; background: #fff; color: ${INK}; box-shadow: 0 22px 50px rgba(20,10,30,.35); }
+#req0 { top: 730px; } #req1 { top: 975px; }
+.dk-req b { display: block; font-size: 58px; font-weight: 700; } .dk-req span { font-size: 40px; } .dk-req span.dk { position: absolute; left: 48px; bottom: 46px; color: #ffb0ab; font-weight: 600; }
+#icons { position: absolute; inset: 0; color: ${INK}; } .dk-ic { position: absolute; } .dk-ic .own-icon__tone { fill: rgba(255,255,255,.42); }
 #reds, #cord { position: absolute; overflow: visible; }
 #splash { position: absolute; inset: 0; }`;
 
@@ -127,13 +129,16 @@ const T = DATA.T;
 // the light: walls, screens and cards turn together; ON flickers once like a real bulb
 const DK = '#wall .dk, #phone .dk';
 const pull = t => { tl.to('#cord', { y: 58, duration: 0.2, ease: 'power2.in' }, t - 0.2); tl.to('#cord', { y: 0, duration: 0.9, ease: 'elastic.out(1.1, 0.35)' }, t); cue('switch', t); };
-const off = t => { pull(t); tl.to(DK, { opacity: 1, duration: 0.1, ease: 'none' }, t); tl.to('#glow, #core', { opacity: 0, duration: 0.14, ease: 'none' }, t); };
-const on = t => { pull(t); [['1', 0], ['0.55', 0.07], ['0', 0.13]].forEach(([o, d], i) => { const lit = i === 0 ? 0.6 : i === 1 ? 0.35 : 1; tl.to(DK, { opacity: 1 - lit, duration: 0.05, ease: 'none' }, t + d); tl.to('#glow, #core', { opacity: lit, duration: 0.05, ease: 'none' }, t + d); }); };
+// (the light screens hide behind the dark ones, or their edge shines through at the round corners)
+const dim = t => { tl.to(DK, { opacity: 1, duration: 0.1, ease: 'none' }, t); tl.set('#phone .lt', { opacity: 0 }, t + 0.11); tl.to('#glow', { opacity: 0, duration: 0.14, ease: 'none' }, t); };
+const off = t => { pull(t); dim(t); };
+const on = t => { pull(t); tl.set('#phone .lt', { opacity: 1 }, t); [['1', 0], ['0.55', 0.07], ['0', 0.13]].forEach(([o, d], i) => { const lit = i === 0 ? 0.6 : i === 1 ? 0.35 : 1; tl.to(DK, { opacity: 1 - lit, duration: 0.05, ease: 'none' }, t + d); tl.to('#glow', { opacity: lit, duration: 0.05, ease: 'none' }, t + d); }); };
 const say = (id, t, end) => { tl.set('#' + id, { autoAlpha: 1 }, t + 0.08);
   tl.fromTo('#' + id + ' .dk-line:not(.sub)', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power3.out', stagger: 0.14, immediateRender: false }, t + 0.12);
   tl.to('#' + id, { autoAlpha: 0, duration: 0.14 }, end - 0.18); };
 const late = (id, t) => { tl.fromTo('#' + id, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, t); cue('accent', t); };
-const screen = (id, t) => { tl.set('.dk-shot', { visibility: 'hidden' }, t); tl.set('#sh-' + id, { visibility: 'visible' }, t); };
+const screen = (id, t) => { tl.set('.dk-shot', { visibility: 'hidden' }, t); tl.set('#sh-' + id, { visibility: 'visible', x: 0, zIndex: 1 }, t); };
+const next = (from, id, t) => { tl.set('#sh-' + from, { zIndex: 1 }, t); tl.set('#sh-' + id, { zIndex: 2, visibility: 'visible' }, t); tl.fromTo('#sh-' + id, { x: 600 }, { x: 0, duration: 0.35, ease: 'power3.out', immediateRender: false }, t); tl.set('#sh-' + from, { visibility: 'hidden' }, t + 0.36); };
 const scroll = (id, t, d, y) => tl.fromTo('#sh-' + id + ' img', { y: 0 }, { y, duration: d, ease: 'sine.inOut', immediateRender: false }, t);
 gsap.set('#phone', { y: DATA.dy });
 
@@ -141,35 +146,42 @@ gsap.set('#phone', { y: DATA.dy });
 ${logo.out(T.dark - 0.45)}
 tl.to('#splash', { y: -50, autoAlpha: 0, duration: 0.2, ease: 'power2.in' }, T.dark - 0.3);
 tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.dark - 0.1);
-off(T.dark); cue('key', T.dark); say('dark', T.dark, T.ask); scroll('puzzle', T.dark + 0.9, 2.4, -330);
+off(T.dark); cue('key', T.dark); say('dark', T.dark, T.ask); scroll('puzzle', T.dark + 0.7, 1.4, -260); next('puzzle', 'me', T.dark + 2.2);
 
 on(T.ask); say('ask', T.ask, T.live); tl.to('#phone', { y: 1300, duration: 0.45, ease: 'power2.in' }, T.ask - 0.2);
 tl.set('#reqs', { autoAlpha: 1 }, T.ask + 0.2);
 [0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 1.2 : -1.4, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 0.45 + i * 0.55); cue('land', T.ask + 0.7 + i * 0.55); });
-off(T.live); say('live', T.live, T.icon); late('live-c', T.live + 1.5);
-tl.to('.dk-req', { backgroundColor: '#1c243a', color: '#ffffff', duration: 0.12 }, T.live);
+off(T.live); say('live', T.live, T.look); late('live-c', T.live + 1.3);
+tl.to('.dk-req', { backgroundColor: '#33405c', color: '#ffffff', duration: 0.12 }, T.live);
 tl.to('.dk-req .q:not(.dk)', { opacity: 0, duration: 0.1 }, T.live + 0.5); tl.to('.dk-req .dk', { opacity: 1, duration: 0.2, stagger: 0.15 }, T.live + 0.6);
-tl.to('#reqs', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.icon - 0.25); tl.set('#reqs', { autoAlpha: 0 }, T.icon + 0.2);
+tl.to('#reqs', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.look - 0.3); tl.set('#reqs', { autoAlpha: 0 }, T.look + 0.12);
 
-on(T.icon); say('icon', T.icon, T.reds); tl.set('#icons', { autoAlpha: 1 }, T.icon + 0.15);
-tl.fromTo('.dk-ic', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { amount: 1.2, from: 'center', grid: [9, 12] } }, T.icon + 0.2);
-tl.to('#icons', { autoAlpha: 0, duration: 0.1 }, T.reds - 0.02);
+screen('me', T.look - 0.4); tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.look);
+on(T.look); say('look', T.look, T.reds); scroll('me', T.look + 0.6, 1.0, -180); next('me', 'list', T.look + 1.8); scroll('list', T.look + 2.2, 1.1, -200);
+tl.to('#phone', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.reds - 0.3);
 
-off(T.reds); say('red', T.reds, T.look); tl.set('#reds', { autoAlpha: 1 }, T.reds + 0.1);
-tl.fromTo('.dk-red', { opacity: 0, x: i => ((i * 97) % 700) - 350, y: i => 500 + ((i * 53) % 400), rotation: i => ((i * 41) % 180) - 90, transformOrigin: '50% 50%' }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.6, ease: 'power3.out', stagger: { amount: 1.3 } }, T.reds + 0.35);
-[0.8, 1.15, 1.5, 1.85].forEach((d, i) => cue('land', T.reds + d, { i }));
-tl.to('#reds', { autoAlpha: 0, duration: 0.12 }, T.look - 0.05);
+off(T.reds); say('red', T.reds, T.icon); late('red-c', T.reds + 2.1); tl.set('#reds', { autoAlpha: 1 }, T.reds + 0.1);
+tl.fromTo('.dk-red', { opacity: 0, x: i => ((i * 97) % 700) - 350, y: i => 500 + ((i * 53) % 400), rotation: i => ((i * 41) % 180) - 90, transformOrigin: '50% 50%' }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.55, ease: 'power3.out', stagger: { amount: 1.1 } }, T.reds + 0.3);
+[0.75, 1.05, 1.35, 1.65].forEach((d, i) => cue('land', T.reds + d, { i }));
+tl.to('#reds', { autoAlpha: 0, duration: 0.12 }, T.icon - 0.05);
 
-screen('home', T.look - 0.4); tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.look - 0.1);
-on(T.look); say('look', T.look, T.xmas); scroll('home', T.look + 0.8, 2.6, -620);
+on(T.icon); say('icon', T.icon, T.xmas); tl.set('#icons', { autoAlpha: 1 }, T.icon + 0.15);
+tl.fromTo('.dk-ic', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { amount: 0.9, from: 'center', grid: [4, 5] } }, T.icon + 0.2);
 
-screen('xmas', T.xmas + 0.02); off(T.xmas); say('xmas', T.xmas, T.how); late('xmas-c', T.xmas + 2.2);
-tl.fromTo('#roll', { y: 0 }, { y: -DATA.roll, duration: 4.6, ease: 'none' }, T.xmas + 0.1);
+// the pull turns the icons' lines white before the phone takes their place
+off(T.xmas); say('xmas', T.xmas, T.how); late('xmas-c', T.xmas + 2.2); screen('xmas', T.xmas + 0.02);
+tl.to('#icons', { color: '#ffffff', duration: 0.1 }, T.xmas); tl.to('#icons', { autoAlpha: 0, duration: 0.2 }, T.xmas + 0.5);
+tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.xmas + 0.5);
+tl.fromTo('#roll', { y: 0 }, { y: -DATA.roll, duration: 2.9, ease: 'sine.inOut' }, T.xmas + 1.5);
 
-screen('appearance', T.how + 0.02); on(T.how); say('how', T.how, T.loop + 0.05); late('how-c', T.how + 1.3); cue('outro', T.how);
+screen('appearance', T.how + 0.02); on(T.how); say('how', T.how, T.pick); cue('outro', T.how);
+// the finger picks "Dark": this time the phone switches the room
+tl.fromTo('#tap', { opacity: 0, x: 120, y: 220, scale: 1.2 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power2.out' }, T.pick - 1.0);
+tl.to('#tap', { scale: 0.78, duration: 0.12, ease: 'power2.in' }, T.pick - 0.14); tl.to('#tap', { scale: 1.25, opacity: 0, duration: 0.35 }, T.pick + 0.05);
+dim(T.pick); cue('switch', T.pick); say('pick', T.pick, T.loop + 0.05); late('pick-c', T.pick + 0.8);
 
 // back to frame 0
-screen('puzzle', T.loop + 0.1); tl.set('#sh-puzzle img', { y: 0 }, T.loop + 0.05);
+on(T.loop); screen('puzzle', T.loop + 0.02); tl.set('#sh-puzzle img', { y: 0 }, T.loop);
 tl.to('#phone', { y: DATA.dy, duration: 0.5, ease: 'power3.inOut' }, T.loop);
 tl.fromTo('#splash', { y: -50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out', immediateRender: false }, T.loop + 0.45);
 ${logo.back(T.loop + 0.5)}
@@ -178,7 +190,7 @@ tl.set({}, {}, ${T.end});`;
   const frameHtml = frame({ ground: 'navy', kind: 'story', kicker: 'Dark mode', device: v.device, src: '', masthead: true, body });
   return {
     key, duration: T.end, coverAt: 0, safe: SAFE,
-    qaAt: [0, T.dark + 1.5, T.ask + 2, T.live + 2.6, T.icon + 2.4, T.reds + 3, T.look + 1.6, T.xmas + 3.2, T.how + 1.8, T.end - 0.02],
-    html: composition({ key, title: 'Reel: Lights on, lights off (dark mode)', duration: T.end, frameHtml, css, data: { T, dy: PHONE.ySplash - PHONE.y, roll: 1500 }, script }),
+    qaAt: [0, T.dark + 1.5, T.dark + 3, T.ask + 2, T.live + 2.4, T.look + 1.5, T.look + 2.9, T.reds + 2.9, T.icon + 2.4, T.xmas + 0.3, T.xmas + 3.4, T.how + 1.5, T.how + 2.2, T.pick + 1.6, T.end - 0.02],
+    html: composition({ key, title: 'Reel: Lights on, lights off (dark mode)', duration: T.end, frameHtml, css, data: { T, dy: PHONE.ySplash - PHONE.y, roll: 420 }, script }),
   };
 }

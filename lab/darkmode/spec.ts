@@ -15,7 +15,7 @@ export function darkModeSpec(): DarkModeReelSpec {
   const plates = existsSync(join(DIR, 'plates.json')) ? JSON.parse(readFileSync(join(DIR, 'plates.json'), 'utf8')) : { bulb: { x: 540, y: 215, r: 95 } };
   return {
     wall: { on: pick('plates', 'wall-on'), off: pick('plates', 'wall-off') }, bulb: plates.bulb,
-    screens: { puzzle: look('puzzle'), home: look('home'), appearance: look('appearance') },
-    requests: f.requests.rows, icons: f.icons.drawings.slice(0, 108), reds: f.reds.shades, xmas: { count: f.xmas.count, titles: f.xmas.titles },
+    screens: { puzzle: look('puzzle'), me: look('me'), list: look('list'), appearance: look('appearance') },
+    requests: f.requests.rows, icons: f.icons.drawings, reds: f.reds.shades, xmas: { count: f.xmas.count, titles: f.xmas.titles },
   };
 }

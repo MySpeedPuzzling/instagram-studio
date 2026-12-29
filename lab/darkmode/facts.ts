@@ -13,8 +13,10 @@ const now = new Date().toISOString();
 
 // Christmas Day: pull requests merged to main on 25 December, Prague time
 const subjects = git('log', 'origin/main', '--since=2026-12-25 00:00 +0100', '--until=2026-12-25 23:59:59 +0100', '--format=%s').trim().split('\n').filter(s => /\(#\d+\)$/.test(s));
-const NICE = /never|every|icon|calm|white|word|back|colour|puzzle|country|links|names|small/i, HIDE = /admin|moderator|secret|password|token|sign-in|sign-out|Puzzle Tracker|Online events|account|payment|error|script|test|guard|TODO|API|fail/i;
-const titles = subjects.map(s => s.replace(/( \(#\d+\))+$/, '')).filter(s => NICE.test(s) && !HIDE.test(s) && s.length < 74).slice(0, 26);
+// titles any puzzler understands, word for word as merged
+const SHOWN = ['One puzzle is "1 puzzle", not "1 puzzles"', 'Small grey words are the darker grey, easier to read', '"See all" and "View all" are "Show all" everywhere', 'Country names in the page\'s language everywhere', 'Back from another site keeps what was typed', 'A tapped link\'s page starts at its top at once', 'A player without a photo is the whole flag everywhere', 'Small repairs of filters and windows', 'Small repairs a player meets'];
+const all = new Set(subjects.map(s => s.replace(/( \(#\d+\))+$/, ''))), titles = SHOWN.filter(t => all.has(t));
+if (titles.length !== SHOWN.length) throw new Error(`not merged that day: ${SHOWN.filter(t => !all.has(t))}`);
 
 // Reds typed by hand in styles and templates on 22 Dec. The documented count is 78 (docs/design-system/colour-unification.md);
 // this rule finds 79 in the same commit range, so the picture shows the 78 most used ones.
@@ -31,7 +33,9 @@ const shades = found.slice(0, documented).map(([c]) => c).sort((a, b) => hsl(b).
 if (shades.length !== documented) throw new Error(`only ${shades.length} reds found for ${documented}`);
 
 const php = git('show', 'origin/main:src/Value/OwnIcons.php');
-const drawings = [...php.slice(php.indexOf('DRAWINGS')).matchAll(/^\s+'([\w-]+)' => '(<.*>)',$/gm)].map(m => m[2]);
+const own = new Map([...php.slice(php.indexOf('DRAWINGS')).matchAll(/^\s+'([\w-]+)' => '(<.*>)',$/gm)].map(m => [m[1], m[2]] as const));
+// the 20 big ones on the wall
+const drawings = ['puzzle', 'time', 'medal', 'streak', 'difficulty', 'box', 'gem', 'event', 'pair', 'crown', 'swap', 'wish', 'stats', 'gift', 'tip', 'photo', 'referee', 'ship', 'bell', 'voucher'].filter(n => own.has(n)).map(n => own.get(n)!);
 const count = Number(git('show', 'origin/main:docs/design-system/icons.md').match(/(\d+) icons drawn/)![1]);
 
 const q = query('feature-requests-dark-mode', { fresh: true });
@@ -40,6 +44,6 @@ writeFileSync(join(DIR, 'facts.json'), JSON.stringify({
   queried_at: now, 'feature-requests-dark-mode': q, requests: { rows: requests },
   xmas: { source: 'pull requests merged to main on 2026-12-25 (Prague)', count: subjects.length, titles },
   reds: { source: 'docs/design-system/colour-unification.md, counted 2026-12-22', documented, found: found.length, shades },
-  icons: { source: 'docs/design-system/icons.md + src/Value/OwnIcons.php', count, drawn: drawings.length, drawings },
+  icons: { source: 'docs/design-system/icons.md + src/Value/OwnIcons.php', count, drawn: own.size, drawings },
 }, null, 1) + '\n');
 console.log({ xmas: subjects.length, titles: titles.length, reds: documented, found: found.length, icons: count, drawings: drawings.length, requests });

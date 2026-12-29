@@ -13,9 +13,9 @@ Updated 2026-10-17.
   reach, best 2026 rate; 567 reach = 0.54× median; 1 send, 2 comments, no puzzle named) and `-48` **done** Sat 26 Dec 16:20
   (`content/reports/2026-12-24-christmas-check-48h.md`: 657 reach = 0.62× median, 148 likes = 22.5 %, 1 send, no new comments, no puzzle
   named; **pins: don't pin**, seasonal). No more checks; read at +7 d in the 4 Jan review.
-- [ ] **Dark mode Reel** (`2026-12-29-reel-darkmode`, lab DK1): owner approves the draft (music picked: BR1 A shelf s202; videos in
-  `content/labs/DK1/video/`), then publish through the background publisher; it schedules the +24 h / +48 h checks.
-  - [ ] After publishing: remove the app repo's worktree `dark-reel` and its test databases (`bin/worktree cleanup`, then `git worktree remove`).
+- [x] **Dark mode Reel PUBLISHED Tue 29 Dec 17:29** (`2026-12-29-reel-darkmode`, https://www.instagram.com/reel/Dhige2fz6W4/). App worktree and test databases removed.
+  - [ ] Checks: `check-2026-12-29-reel-darkmode-24` Wed 30 Dec 17:29, `-48` Thu 31 Dec 17:29 (pin verdict).
+  - [ ] Owner: post `stories/story-1.jpg` with the link sticker "Find out more" to the Reel; mark the two dark mode feature requests on the site as done.
 - [x] Weekly review Mon 28 Dec **done** (`content/reports/weekly-review-2026-12-28.md`), including ep. 10 at about +7 d (613 reach, 2 sends).
 - [ ] Owner: answer the 2 comments on the Christmas post and the older open ones (replies in the 28 Dec review §5).
 - [ ] Idea from the 28 Dec review: `year-faster` carousel for Wed 30 Dec ("What was your fastest 500 this year?"). Needs `--fresh` data (91 % of

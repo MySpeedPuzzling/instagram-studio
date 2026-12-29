@@ -72,6 +72,8 @@ def main() -> None:
             hit(c["t"], "whoosh-down", S["fall"])
         elif kd == "settle":
             hit(c["t"], "click", S["settle"], pitch=-3)
+        elif kd == "switch":                             # a lamp's pull cord (dark mode Reel): one firm, low click
+            hit(c["t"], "click", S["impact_soft"] + 4, pitch=-5, lead=FRAME * 0.5)
         elif kd == "accent":
             hit(c["t"], "pop", S["accent"], pitch=3)
         elif kd == "pop" or kd == "pop-out":

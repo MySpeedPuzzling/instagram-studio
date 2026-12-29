@@ -1,0 +1,20 @@
+{
+ "note": "DK1: Reel 'Lights on, lights off' (dark mode, 34.8 s loop). A bulb over a phone; every pull of the cord turns the room and the MSP screen. 100 BPM, all switches on half bars: the drop = key 2.4 (lights out, 'Dark mode is here'), then 6.0, 9.6 (Live on Tuesday morning), 13.2, 16.8 (78 reds), 21.6, 25.2 (Christmas Day, 'Sorry, family'), 30.0 = outro, the song's own ending on the last frame. Aura: late evening at the puzzle table, warm lamp, a little cheeky; never celebratory pop, no Christmas sounds. A = late-night lo-fi with a playful bass, B = sly pizzicato and vibraphone.",
+ "directions": {
+  "A-lamp-lofi": {
+   "caption": "cozy late night lo-fi groove, warm Rhodes piano, playful upright bass, soft brushed drums, muted guitar plucks, woodblock, starts with one bar of Rhodes and finger snaps only, then a warm relaxed groove, witty, homely, evening lamp light, gentle ending on one soft chord, instrumental",
+   "bpm": 100, "key": "F major",
+   "tags": ["[Intro - Rhodes and snaps, one bar]", "[Drop - warm lo-fi groove]", "[Verse - playful bass]", "[Bridge - lighter]", "[Groove - full]", "[Outro - settling, one soft chord]"],
+   "duration": 44, "seeds": [202, 303], "use": "Reel dark mode"
+  },
+  "B-sneaky-vibes": {
+   "caption": "sneaky playful night-time groove, pizzicato strings, vibraphone, walking upright bass, finger snaps, light brushed drums, woodblock, starts with one bar of pizzicato and snaps only, then a cheeky swinging groove, curious, warm, funny, gentle ending on one soft vibraphone chord, instrumental",
+   "bpm": 100, "key": "D minor",
+   "tags": ["[Intro - pizzicato and snaps, one bar]", "[Drop - cheeky swinging groove]", "[Verse - curious]", "[Bridge - vibraphone]", "[Groove - full]", "[Outro - settling, one soft chord]"],
+   "duration": 44, "seeds": [202, 303], "use": "Reel dark mode"
+  }
+ },
+ "endings": {"own": []},
+ "seeds": [202, 303],
+ "duration": 44
+}

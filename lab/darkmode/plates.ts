@@ -24,7 +24,7 @@ const grain = (x: number, y: number) => { const k = mirror(y, GH) * GW + mirror(
 const lit = Buffer.alloc(W * H * 3), dark = Buffer.alloc(W * H * 3);
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const i = (y * W + x) * 3, d = Math.hypot(x - 540, y - (G.y * S + DY)) / 1500, g = 1 + grain(x, y) * 0.5;
-  const on = [240, 118, 113].map(v => v * (1.05 - 0.26 * Math.min(1, d)) * g), off = [31, 38, 54].map(v => v * (1.12 - 0.42 * Math.min(1, d)) * (1 + grain(x, y) * 0.8));
+  const on = [226, 104, 99].map(v => v * (1.05 - 0.26 * Math.min(1, d)) * g), off = [31, 38, 54].map(v => v * (1.12 - 0.42 * Math.min(1, d)) * (1 + grain(x, y) * 0.8));
   // DY > 0: the first rows repeat the cable
   const sx = (x - DX) / S, sy = Math.max(0, (y - DY) / S);
   if (sx > G.x0 && sx < G.x1 && sy < G.y1) {

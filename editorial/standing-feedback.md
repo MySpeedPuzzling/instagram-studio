@@ -115,6 +115,8 @@ How to maintain it:
   by side. (owner, 2026-10-17, K1 option B)
 - **Poster seam: the original cut** (grid4: 4 generator pieces, knobs as they fall). (owner, 2026-10-17, K1-9)
 - **No green** in the house style. (owner, 2026-10-17)
+- **Big headlines on the paper-coral Reel wall: the accent line is white, not indigo** (the first line stays ink; the wall a little deeper, so white reads). Kickers and labels as above. (owner, 2026-12-29: "maybe change this blue?", dark mode Reel)
+- **Drawn objects must be physically believable:** a cord is tied to the thing it holds, nothing hangs in the air. (owner, 2026-12-29)
 - **Poster colour by type of post:** data desk and atlas sky, the week indigo, milestones, events, funny facts and
   timely stories coral, puzzles ocean; intro / Start here posts coral. (owner, 2026-10-17; intro coral 2026-10-18)
 - **Branding notable:** myspeedpuzzling.com in bold in every footer source line; outlined logo 112 px. (owner, 2026-10-16)
@@ -193,6 +195,8 @@ How to maintain it:
   (2026-10-17, first post)
 
 ## Captions and voice
+
+- **App news names both platforms:** when a feature is live on iPhone and Android, say both, also when the quoted request or fact mentions only one. (owner, 2026-12-29, dark mode Reel)
 
 - **Anything that could raise a question is explained right where it stands** (owner, 2026-12-17: "anything that could raise a
   questions must be explained"). Before showing a draft, read each slide alone and ask: who is this about, what is counted,

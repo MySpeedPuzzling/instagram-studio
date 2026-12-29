@@ -37,7 +37,7 @@ export interface DarkModeReelSpec {
 }
 
 const SAFE = FRAMES.reel.safe;
-const CX = 540, INK = '#1d2433', HOT_ON = '#211281', CORAL = '#ec726f', SKY = '#69b3fe';
+const CX = 540, INK = '#1d2433', HOT_ON = '#ffffff', WALL_ON = '#df6d67', CORAL = '#ec726f', SKY = '#69b3fe';
 const PHONE = { w: 600, y: 690, ySplash: 850 };
 const SCREEN = { pad: 16, r: 66 };
 const HB = 1.2; // half a bar at 100 BPM
@@ -51,7 +51,7 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
   const key = 'reel-darkmode', T = times();
   const logo = logoExit({ cx: CX, cy: 440, width: 150 });
   const line = (id: string, top: number, text: string, on: boolean, cls = '') =>
-    `<p class="dk-line ${cls}" id="${id}" data-qa-bg="${on ? CORAL : '#222a38'}" style="top:${top}px; color:${cls.includes('hot') ? (on ? HOT_ON : CORAL) : on ? INK : '#fff'}">${h(text)}</p>`;
+    `<p class="dk-line ${cls}" id="${id}" data-qa-bg="${on ? WALL_ON : '#222a38'}" style="top:${top}px; color:${cls.includes('hot') ? (on ? HOT_ON : CORAL) : on ? INK : '#fff'}">${h(text)}</p>`;
   const beat = (id: string, on: boolean, a: string, b: string, sub?: string) =>
     `<div class="dk-beat" id="${id}">${line(`${id}-a`, 400, a, on)}${line(`${id}-b`, 494, b, on, 'hot')}${sub ? line(`${id}-c`, 604, sub, on, 'sub') : ''}</div>`;
 
@@ -62,7 +62,8 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
     <div class="dk-shot" id="sh-xmas"><ul id="roll">${titles}</ul><div class="dk-day">Changed on 25 December</div></div>
   </div><i class="dk-island"></i><i id="tap"></i></div>`;
 
-  const requests = `<div id="reqs" data-qa-ignore>${s.requests.map((r, i) => `<div class="dk-req" id="req${i}"><b>${h(r.title)}</b><span class="q">Feature request · ${h(r.when)}</span><span class="dk q">Live · Tuesday</span></div>`).join('')}</div>`;
+  const requests = `<div id="reqs" data-qa-ignore>${s.requests.map((r, i) => `<div class="dk-req" id="req${i}"><b>${h(r.title)}</b><span class="q">Feature request · ${h(r.when)}</span><span class="dk q">Live · Tuesday</span></div>`).join('')}
+    <div class="dk-req" id="req2"><b>And Android, of course</b><span class="dk q" style="opacity:1">Live · Tuesday</span><span>&nbsp;</span></div></div>`;
 
   const IC = { cols: 5, cell: 160, size: 104, y: 676, row: 142 };
   const icons = `<div id="icons" data-qa-ignore>${s.icons.map((d, i) => {
@@ -109,8 +110,9 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
 #wall, #wall img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
 .dk { opacity: 0; }
 #glow { position: absolute; left: ${s.bulb.x - 900}px; top: ${s.bulb.y - 900}px; width: 1800px; height: 1800px; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(255,240,205,.5) 0, rgba(255,226,170,.5) 9%, rgba(255,205,160,.3) 20%, rgba(255,190,160,.12) 42%, transparent 68%); }
+  background: radial-gradient(circle, rgba(255,240,205,.5) 0, rgba(255,226,170,.5) 9%, rgba(255,205,160,.26) 18%, rgba(255,190,160,.06) 32%, transparent 50%); }
 .dk-line { position: absolute; left: 90px; width: 900px; margin: 0; text-align: center; white-space: nowrap; font-size: 86px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.dk-line.hot { text-shadow: 0 2px 10px rgba(110,25,30,.28); }
 .dk-line.sub { font-size: 44px; font-weight: 600; letter-spacing: 0; }
 .dk-line.hook { font-size: 104px; } .dk-line.site { font-size: 34px; letter-spacing: 0; }
 .dk-beat { position: absolute; inset: 0; visibility: hidden; }
@@ -127,9 +129,9 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
 .dk-day { position: absolute; left: 0; right: 0; top: 0; padding: 104px 34px 26px; background: #1c243a; color: #fff; font-size: 38px; font-weight: 700; }
 #tap { position: absolute; left: 118px; top: 502px; width: 104px; height: 104px; border-radius: 50%; background: rgba(105,179,254,.45); border: 5px solid #fff; box-sizing: border-box; box-shadow: 0 8px 24px rgba(20,10,30,.45); opacity: 0; }
 #reqs, #icons, #reds { visibility: hidden; }
-.dk-req { position: absolute; left: 120px; width: 840px; box-sizing: border-box; padding: 46px 48px; border-radius: 30px; background: #fff; color: ${INK}; box-shadow: 0 22px 50px rgba(20,10,30,.35); }
-#req0 { top: 730px; } #req1 { top: 975px; }
-.dk-req b { display: block; font-size: 58px; font-weight: 700; } .dk-req span { font-size: 40px; } .dk-req span.dk { position: absolute; left: 48px; bottom: 46px; color: #ffb0ab; font-weight: 600; }
+.dk-req { position: absolute; left: 120px; width: 840px; box-sizing: border-box; padding: 30px 48px; border-radius: 30px; background: #fff; color: ${INK}; box-shadow: 0 22px 50px rgba(20,10,30,.35); }
+#req0 { top: 694px; } #req1 { top: 884px; } #req2 { top: 1070px; }
+.dk-req b { display: block; font-size: 58px; font-weight: 700; } .dk-req span { font-size: 40px; } .dk-req span.dk { position: absolute; left: 48px; bottom: 30px; color: #ffb0ab; font-weight: 600; }
 #icons { position: absolute; inset: 0; color: ${INK}; } .dk-ic { position: absolute; } .dk-ic .own-icon__tone { fill: rgba(255,255,255,.42); }
 #reds, #cord { position: absolute; overflow: visible; } #cord { filter: drop-shadow(0 7px 7px rgba(20,10,30,.35)); }
 #splash { position: absolute; inset: 0; }`;
@@ -160,8 +162,10 @@ off(T.dark); cue('key', T.dark); say('dark', T.dark, T.ask); scroll('puzzle', T.
 
 on(T.ask); say('ask', T.ask, T.live); tl.to('#phone', { y: 1300, duration: 0.45, ease: 'power2.in' }, T.ask - 0.2);
 tl.set('#reqs', { autoAlpha: 1 }, T.ask + 0.2);
-[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 1.2 : -1.4, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 0.45 + i * 0.55); cue('land', T.ask + 0.7 + i * 0.55); });
-off(T.live); say('live', T.live, T.look); late('live-c', T.live + 1.3);
+[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 0.7 : -0.8, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 0.45 + i * 0.55); cue('land', T.ask + 0.7 + i * 0.55); });
+tl.set('#req2', { x: 1000, autoAlpha: 0 }, 0); tl.set('#req2', { autoAlpha: 1 }, T.live + 0.9);
+tl.fromTo('#req2', { x: 1000, rotation: 5 }, { x: 0, rotation: -0.8, duration: 0.5, ease: 'back.out(1.2)', immediateRender: false }, T.live + 0.9); cue('land', T.live + 1.15, { i: 2 });
+off(T.live); say('live', T.live, T.look); late('live-c', T.live + 1.8);
 tl.to('.dk-req', { backgroundColor: '#33405c', color: '#ffffff', duration: 0.12 }, T.live);
 tl.to('.dk-req .q:not(.dk)', { opacity: 0, duration: 0.1 }, T.live + 0.5); tl.to('.dk-req .dk', { opacity: 1, duration: 0.2, stagger: 0.15 }, T.live + 0.6);
 tl.to('#reqs', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.look - 0.3); tl.set('#reqs', { autoAlpha: 0 }, T.look + 0.12);

@@ -25,10 +25,15 @@ Updated 2026-10-17.
   Full rule: `virality_novelty_experiments.md`, "Fatigue triggers for a series" (measured at +7 d; one trigger = watch, two = retool; other
   posts must not have fallen as well, and carousels outside the series are at 72 % reach, the series at 60 %).
 - [x] **Weekly ep. 11 PUBLISHED Mon 28 Dec 18:53** (`2026-12-28-weekly-rc1`, https://www.instagram.com/p/DhgFZ9uCk1x/). Boxes cover kept (9 Nov rule).
-  - [ ] Checks: `check-weekly11-24` Tue 29 Dec 17:45 (also the Story), `check-weekly11-48` Wed 30 Dec 18:55 (pin verdict).
-  - [ ] Owner: post `stories/story-1-video-sound.mp4` tonight with the "Full report" link sticker, then add it to Recaps. One photo tag refused on slide 5: by hand if wanted.
+  - [x] `check-weekly11-24` **done** Tue 29 Dec 17:45 (`content/reports/weekly11-check-24h.md`: 465 reach at +22.9 h = 0.44× median, level with
+    ep. 10; 5 sends = 1.08 %, best since ep. 5; 0 comments on the Christmas question, 0 follows; eps. 8–11 at 78 % of eps. 1–4, line 75 %).
+  - [ ] `check-weekly11-48` Wed 30 Dec 18:55 (redesign line, pin verdict; the dark mode Reel runs alongside on day 2).
+  - [ ] Owner: the week-52 Story was not live by Tue 17:45; suggested to skip it (the recap is a day old). One photo tag refused on slide 5: by hand if wanted.
+- [ ] Owner decision for ep. 12: a sticker-free weekly Story through the background publisher, approved together with the carousel (no "Full report" link sticker)?
+  No weekly Story has gone out for weeks 47–52.
 - [x] Advent calendars stay off the fastest 500 / 1000 boards (24 numbered boxes = pre-sorted pieces): asked with the ep. 11 draft, which the owner approved as it was, without a separate answer.
-- [ ] Weekly ep. 12: pick a new closing question (`WEEKLY_ASK` in `tools/draft.ts`).
+- [ ] Weekly ep. 12: pick a new closing question (`WEEKLY_ASK` in `tools/draft.ts`), or leave it out: eps. 10 and 11 and the Christmas wish got no answers.
+  Suggested: ask about something on a slide.
 - [ ] Weekly ideas from the ep. 11 three-model review: fastest times on a time axis with the median marked; records as old/new bars; one real
   app screenshot on "New in the app"; a country tile map; a weekday × hour heat grid.
 - [x] **Weekly Numbers ep. 11 (Mon 28 Dec), a light refresh?** (question changed, cover kept) Suggested: a cover with one surprising thing from the week instead of

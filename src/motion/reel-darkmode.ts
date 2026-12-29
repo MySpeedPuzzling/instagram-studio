@@ -7,11 +7,12 @@
 //   live OFF  "Live on / Tuesday morning." + "OK, we had already started."
 //   look ON   "Most pages / have a new look." (two of them)
 //   reds OFF  "The old design had / 78 different reds." + "Still tidying up." (13 × 6 pieces, each in one of the old reds)
-//   icon ON   "100+ icons, / all our own." (20 big ones; the next pull turns their lines white)
+//   icon ON   "100+ icons, / all our own." (108 of them down to the frame's edge; the next pull turns their lines white)
 //   xmas OFF  "253 changes / on Christmas Day." + "Sorry, family." (that day's real change titles roll on the phone)
 //   how  ON   "Dark mode follows / your phone."
 //   pick OFF  a finger taps "Dark" on the real Appearance page and the room goes dark too: "Or you choose / in Appearance."
 //   loop ON   the splash returns (= frame 0)
+// Every scene: first the words, then (after about a second to read them) the animation, then the aside (owner, v3).
 // The switches sit on half bars of 100 BPM. Text only in the Reel safe area; the phone may run under Instagram's UI.
 import { frame, f1, type Variant } from '../design/house.ts';
 import { escapeHtml as h } from '../design/page.ts';
@@ -44,7 +45,7 @@ const HB = 1.2; // half a bar at 100 BPM
 
 export function times() {
   const at = (n: number) => +(n * HB).toFixed(3);
-  return { dark: at(2), ask: at(5), live: at(8), look: at(11), reds: at(14), icon: at(17), xmas: at(20), how: at(24), pick: at(26), loop: at(28), end: at(29) };
+  return { dark: at(2), ask: at(5), live: at(9), look: at(13), reds: at(16), icon: at(21), xmas: at(25), how: at(30), pick: at(33), loop: at(36), end: at(37) };
 }
 
 export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
@@ -65,7 +66,7 @@ export function reelDarkModeMotion(v: Variant, s: DarkModeReelSpec): Motion {
   const requests = `<div id="reqs" data-qa-ignore>${s.requests.map((r, i) => `<div class="dk-req" id="req${i}"><b>${h(r.title)}</b><span class="q">Feature request · ${h(r.when)}</span><span class="dk q">Live · Tuesday</span></div>`).join('')}
     <div class="dk-req" id="req2"><b>And Android, of course</b><span class="dk q" style="opacity:1">Live · Tuesday</span><span>&nbsp;</span></div></div>`;
 
-  const IC = { cols: 5, cell: 160, size: 104, y: 676, row: 142 };
+  const IC = { cols: 9, cell: 112, size: 72, y: 676, row: 104 };
   const icons = `<div id="icons" data-qa-ignore>${s.icons.map((d, i) => {
     const c = i % IC.cols, r = Math.floor(i / IC.cols), inRow = Math.min(IC.cols, s.icons.length - r * IC.cols);
     const x = CX - (inRow * IC.cell) / 2 + c * IC.cell + (IC.cell - IC.size) / 2;
@@ -162,31 +163,31 @@ off(T.dark); cue('key', T.dark); say('dark', T.dark, T.ask); scroll('puzzle', T.
 
 on(T.ask); say('ask', T.ask, T.live); tl.to('#phone', { y: 1300, duration: 0.45, ease: 'power2.in' }, T.ask - 0.2);
 tl.set('#reqs', { autoAlpha: 1 }, T.ask + 0.2);
-[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 0.7 : -0.8, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 0.45 + i * 0.55); cue('land', T.ask + 0.7 + i * 0.55); });
-tl.set('#req2', { x: 1000, autoAlpha: 0 }, 0); tl.set('#req2', { autoAlpha: 1 }, T.live + 0.9);
-tl.fromTo('#req2', { x: 1000, rotation: 5 }, { x: 0, rotation: -0.8, duration: 0.5, ease: 'back.out(1.2)', immediateRender: false }, T.live + 0.9); cue('land', T.live + 1.15, { i: 2 });
-off(T.live); say('live', T.live, T.look); late('live-c', T.live + 1.8);
+[0, 1].forEach(i => { tl.fromTo('#req' + i, { x: i ? 900 : -900, rotation: i ? 5 : -5 }, { x: 0, rotation: i ? 0.7 : -0.8, duration: 0.5, ease: 'back.out(1.2)' }, T.ask + 1.0 + i * 0.8); cue('land', T.ask + 1.25 + i * 0.8); });
+tl.set('#req2', { x: 1000, autoAlpha: 0 }, 0); tl.set('#req2', { autoAlpha: 1 }, T.live + 2.0);
+tl.fromTo('#req2', { x: 1000, rotation: 5 }, { x: 0, rotation: -0.8, duration: 0.5, ease: 'back.out(1.2)', immediateRender: false }, T.live + 2.0); cue('land', T.live + 2.25, { i: 2 });
+off(T.live); say('live', T.live, T.look); late('live-c', T.live + 3.0);
 tl.to('.dk-req', { backgroundColor: '#33405c', color: '#ffffff', duration: 0.12 }, T.live);
-tl.to('.dk-req .q:not(.dk)', { opacity: 0, duration: 0.1 }, T.live + 0.5); tl.to('.dk-req .dk', { opacity: 1, duration: 0.2, stagger: 0.15 }, T.live + 0.6);
+tl.to('.dk-req .q:not(.dk)', { opacity: 0, duration: 0.1 }, T.live + 1.0); tl.to('.dk-req .dk', { opacity: 1, duration: 0.2, stagger: 0.15 }, T.live + 1.1);
 tl.to('#reqs', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.look - 0.3); tl.set('#reqs', { autoAlpha: 0 }, T.look + 0.12);
 
 screen('me', T.look - 0.4); tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.look);
 on(T.look); say('look', T.look, T.reds); scroll('me', T.look + 0.6, 1.0, -180); next('me', 'list', T.look + 1.8); scroll('list', T.look + 2.2, 1.1, -200);
 tl.to('#phone', { y: 1300, duration: 0.4, ease: 'power2.in' }, T.reds - 0.3);
 
-off(T.reds); say('red', T.reds, T.icon); late('red-c', T.reds + 2.1); tl.set('#reds', { autoAlpha: 1 }, T.reds + 0.1);
-tl.fromTo('.dk-red', { opacity: 0, x: i => ((i * 97) % 700) - 350, y: i => 500 + ((i * 53) % 400), rotation: i => ((i * 41) % 180) - 90, transformOrigin: '50% 50%' }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.55, ease: 'power3.out', stagger: { amount: 1.1 } }, T.reds + 0.3);
-[0.75, 1.05, 1.35, 1.65].forEach((d, i) => cue('land', T.reds + d, { i }));
+off(T.reds); say('red', T.reds, T.icon); late('red-c', T.reds + 4.0); tl.set('#reds', { autoAlpha: 1 }, T.reds + 0.1);
+tl.fromTo('.dk-red', { opacity: 0, x: i => ((i * 97) % 700) - 350, y: i => 500 + ((i * 53) % 400), rotation: i => ((i * 41) % 180) - 90, transformOrigin: '50% 50%' }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.6, ease: 'power3.out', stagger: { amount: 1.3 } }, T.reds + 1.5);
+[2.0, 2.4, 2.8, 3.2].forEach((d, i) => cue('land', T.reds + d, { i }));
 tl.to('#reds', { autoAlpha: 0, duration: 0.12 }, T.icon - 0.05);
 
 on(T.icon); say('icon', T.icon, T.xmas); tl.set('#icons', { autoAlpha: 1 }, T.icon + 0.15);
-tl.fromTo('.dk-ic', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { amount: 0.9, from: 'center', grid: [4, 5] } }, T.icon + 0.2);
+tl.fromTo('.dk-ic', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: { amount: 1.4, from: 'start', grid: [12, 9] } }, T.icon + 0.9);
 
 // the pull turns the icons' lines white before the phone takes their place
 off(T.xmas); say('xmas', T.xmas, T.how); late('xmas-c', T.xmas + 2.2); screen('xmas', T.xmas + 0.02);
 tl.to('#icons', { color: '#ffffff', duration: 0.1 }, T.xmas); tl.to('#icons', { autoAlpha: 0, duration: 0.2 }, T.xmas + 0.5);
 tl.to('#phone', { y: 0, duration: 0.55, ease: 'power3.out' }, T.xmas + 0.5);
-tl.fromTo('#roll', { y: 0 }, { y: -DATA.roll, duration: 2.9, ease: 'sine.inOut' }, T.xmas + 1.5);
+tl.fromTo('#roll', { y: 0 }, { y: -DATA.roll, duration: 2.9, ease: 'sine.inOut' }, T.xmas + 2.9);
 
 screen('appearance', T.how + 0.02); on(T.how); say('how', T.how, T.pick); cue('outro', T.how);
 // the finger picks "Dark": this time the phone switches the room
@@ -204,7 +205,7 @@ tl.set({}, {}, ${T.end});`;
   const frameHtml = frame({ ground: 'navy', kind: 'story', kicker: 'Dark mode', device: v.device, src: '', masthead: true, body });
   return {
     key, duration: T.end, coverAt: 0, safe: SAFE,
-    qaAt: [0, T.dark + 1.5, T.dark + 3, T.ask + 2, T.live + 2.4, T.look + 1.5, T.look + 2.9, T.reds + 2.9, T.icon + 2.4, T.xmas + 0.3, T.xmas + 3.4, T.how + 1.5, T.how + 2.2, T.pick + 1.6, T.end - 0.02],
+    qaAt: [0, T.dark + 1.5, T.dark + 3, T.ask + 2.8, T.live + 3.8, T.look + 1.5, T.look + 2.9, T.reds + 1, T.reds + 4.8, T.icon + 3.4, T.xmas + 0.3, T.xmas + 2.7, T.xmas + 5, T.how + 1.5, T.how + 3.4, T.pick + 2, T.end - 0.02],
     html: composition({ key, title: 'Reel: Lights on, lights off (dark mode)', duration: T.end, frameHtml, css, data: { T, dy: PHONE.ySplash - PHONE.y, roll: 420 }, script }),
   };
 }

@@ -34,8 +34,10 @@ if (shades.length !== documented) throw new Error(`only ${shades.length} reds fo
 
 const php = git('show', 'origin/main:src/Value/OwnIcons.php');
 const own = new Map([...php.slice(php.indexOf('DRAWINGS')).matchAll(/^\s+'([\w-]+)' => '(<.*>)',$/gm)].map(m => [m[1], m[2]] as const));
-// the 20 big ones on the wall
-const drawings = ['puzzle', 'time', 'medal', 'streak', 'difficulty', 'box', 'gem', 'event', 'pair', 'crown', 'swap', 'wish', 'stats', 'gift', 'tip', 'photo', 'referee', 'ship', 'bell', 'voucher'].filter(n => own.has(n)).map(n => own.get(n)!);
+// the wall of icons: the puzzling ones first, then the rest without small twins, 9 × 12
+const first = ['puzzle', 'time', 'medal', 'streak', 'difficulty', 'box', 'gem', 'event', 'pair', 'crown', 'swap', 'wish', 'stats', 'gift', 'tip', 'photo', 'referee', 'ship', 'bell', 'voucher'].filter(n => own.has(n));
+const drawings = [...new Set([...first, ...own.keys()])].filter(n => !['firstsmall', 'privatesmall', 'lines'].includes(n)).slice(0, 108).map(n => own.get(n)!);
+if (drawings.length !== 108) throw new Error(`${drawings.length} icons for a wall of 108`);
 const count = Number(git('show', 'origin/main:docs/design-system/icons.md').match(/(\d+) icons drawn/)![1]);
 
 const q = query('feature-requests-dark-mode', { fresh: true });

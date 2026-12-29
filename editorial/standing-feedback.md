@@ -116,6 +116,7 @@ How to maintain it:
 - **Poster seam: the original cut** (grid4: 4 generator pieces, knobs as they fall). (owner, 2026-10-17, K1-9)
 - **No green** in the house style. (owner, 2026-10-17)
 - **Big headlines on the paper-coral Reel wall: the accent line is white, not indigo** (the first line stays ink; the wall a little deeper, so white reads). Kickers and labels as above. (owner, 2026-12-29: "maybe change this blue?", dark mode Reel)
+- **Reels: words first, then the animation.** The headline stands alone for about a second before anything flies in, and a scene with a busy animation stays about 5–6 s; the eye follows the movement and misses the text otherwise. (owner, 2026-12-29, dark mode Reel: "I focus on the animation and could not read in time")
 - **Drawn objects must be physically believable:** a cord is tied to the thing it holds, nothing hangs in the air. (owner, 2026-12-29)
 - **Poster colour by type of post:** data desk and atlas sky, the week indigo, milestones, events, funny facts and
   timely stories coral, puzzles ocean; intro / Start here posts coral. (owner, 2026-10-17; intro coral 2026-10-18)

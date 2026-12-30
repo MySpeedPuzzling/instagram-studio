@@ -14,7 +14,13 @@ Updated 2026-10-17.
   (`content/reports/2026-12-24-christmas-check-48h.md`: 657 reach = 0.62× median, 148 likes = 22.5 %, 1 send, no new comments, no puzzle
   named; **pins: don't pin**, seasonal). No more checks; read at +7 d in the 4 Jan review.
 - [x] **Dark mode Reel PUBLISHED Tue 29 Dec 17:29** (`2026-12-29-reel-darkmode`, https://www.instagram.com/reel/Dhige2fz6W4/). App worktree and test databases removed.
-  - [ ] Checks: `check-2026-12-29-reel-darkmode-24` Wed 30 Dec 17:29, `-48` Thu 31 Dec 17:29 (pin verdict).
+  - [x] `check-2026-12-29-reel-darkmode-24` **done** Wed 30 Dec 17:29 (`content/reports/2026-12-29-reel-darkmode-check-24h.md`: 488 reach =
+    0.46× the feed Reel median 1069; likes 10.0 %, 7 puzzler comments, 1 send, 1 save; skip 56.9 %, avg watch 13.1 s of 44.4 s; no bug reports).
+  - [ ] `check-2026-12-29-reel-darkmode-48` Thu 31 Dec 17:29 (pin verdict).
+  - [ ] Owner: the Reel's retention graph (drop before the first switch at 2.4 s?) and follower / non-follower split in the app; answer the 1
+    open comment (reply in the report).
+  - [ ] Idea from the comments: a short "what moved where" post or help page; one regular finds the many changes hard to follow.
+  - [ ] Next feature Reel: open on the surprise itself (here the switch) in the first half second.
   - [x] Story posted by the owner Tue 29 Dec 17:55 (split light/dark picture, music from the app, link sticker to the Reel).
   - [x] `check-darkmode-story` **done** Wed 30 Dec 16:40 (`content/reports/2026-12-29-reel-darkmode-story-check-22h.md`: 372 reach at
     +22.8 h = 0.93× the Story median 401; 1 reply, 0 shares, exits 14.6 % of views). No more checks for the Story.

@@ -2,6 +2,14 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Dark mode Reel at +24 h (2026-12-30; report `content/reports/2026-12-29-reel-darkmode-check-24h.md`)
+- **A feature Reel that opens calmly loses people before the surprise (n = 1, a hunch):** first switch at 2.4 s, skip rate 56.9 %, reach 488
+  = 0.46× the feed Reel median (1069), the lowest of seven one-day numbers. Holiday week and topic can't be ruled out. Next time, open on the
+  switch itself.
+- **Those who stayed watched long:** avg 13.1 s of 44.4 s overall, roughly 26–30 s without the early leavers (calculated, not an API number).
+- **"Light or dark?" got 2 answers in 24 h,** more than the 1 answer four earlier Reels got together. Still small numbers. 7 puzzler
+  comments and 10.0 % likes, but 1 send.
+
 ## Dark mode Story at +22.8 h (2026-12-30; report `content/reports/2026-12-29-reel-darkmode-story-check-22h.md`)
 - **Launch Stories with a link reach about 370–385 whatever the hour (n = 3, a hunch):** 384 and 367 posted around 23:00, 372 posted at
   17:55. Weakens the earlier hunch that the late hour cost reach. The dark mode one ran between Christmas and New Year.

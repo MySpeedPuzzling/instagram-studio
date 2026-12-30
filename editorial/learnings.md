@@ -2,6 +2,11 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Dark mode Story at +22.8 h (2026-12-30; report `content/reports/2026-12-29-reel-darkmode-story-check-22h.md`)
+- **Launch Stories with a link reach about 370–385 whatever the hour (n = 3, a hunch):** 384 and 367 posted around 23:00, 372 posted at
+  17:55. Weakens the earlier hunch that the late hour cost reach. The dark mode one ran between Christmas and New Year.
+- **They get 1–2 replies each;** the testers Story that asked for a reply got 36. Put one easy question in the picture.
+
 ## Weekly review 2026-12-28 (week 21–27 Dec; report `content/reports/weekly-review-2026-12-28.md`)
 - **Carousel reach is down since 30 Nov, not only the weekly report's (n = 9 against 15):** median 762 against 1121 for the pipeline
   carousels before it, lifetime numbers. Only ep. 8 (1646) and the app launch (2237) passed the carousel median (1058). The newest posts

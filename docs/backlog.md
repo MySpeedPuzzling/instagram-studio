@@ -38,8 +38,11 @@ Updated 2026-10-17.
 - [x] **Weekly ep. 11 PUBLISHED Mon 28 Dec 18:53** (`2026-12-28-weekly-rc1`, https://www.instagram.com/p/DhgFZ9uCk1x/). Boxes cover kept (9 Nov rule).
   - [x] `check-weekly11-24` **done** Tue 29 Dec 17:45 (`content/reports/weekly11-check-24h.md`: 465 reach at +22.9 h = 0.44× median, level with
     ep. 10; 5 sends = 1.08 %, best since ep. 5; 0 comments on the Christmas question, 0 follows; eps. 8–11 at 78 % of eps. 1–4, line 75 %).
-  - [ ] `check-weekly11-48` Wed 30 Dec 18:55 (redesign line, pin verdict; the dark mode Reel runs alongside on day 2).
-  - [ ] Owner: the week-52 Story was not live by Tue 17:45; suggested to skip it (the recap is a day old). One photo tag refused on slide 5: by hand if wanted.
+  - [x] `check-weekly11-48` **done** Wed 30 Dec 18:55 (`content/reports/weekly11-check-48h.md`: 521 reach = 0.49× median, level with ep. 10;
+    7 sends = 1.34 %, best of eps. 5–11 at this age; 0 answers to the question; eps. 8–11 at 78 % of eps. 1–4, line 75 %, not crossed;
+    **pins: don't pin**). No more checks; read at +7 d in the 4 Jan review.
+  - [x] Week-52 Story: never posted, too late now.
+  - [ ] Owner: one photo tag refused on slide 5: by hand if wanted. Follower / non-follower split of ep. 11 next to ep. 8 in the app.
 - [ ] Owner decision for ep. 12: a sticker-free weekly Story through the background publisher, approved together with the carousel (no "Full report" link sticker)?
   No weekly Story has gone out for weeks 47–52.
 - [x] Advent calendars stay off the fastest 500 / 1000 boards (24 numbered boxes = pre-sorted pieces): asked with the ep. 11 draft, which the owner approved as it was, without a separate answer.
@@ -52,7 +55,9 @@ Updated 2026-10-17.
   finish last?"; caption and closing slide, built in `src/posts/weekly.ts`).
 - [ ] Weekly Numbers: ep. 10 read at about +7 d on 28 Dec: line still crossed (eps. 7–10 at 64 % of eps. 1–4). The surprising-thing cover
   above would change the owner's 9 Nov rule (three most-solved boxes lead), so ask first. Decide on a rebuild (fewer slides, one story per week) after the first
-  January episode: yes if ep. 11 and that one are also under ~0.42 % sends of reach.
+  January episode: yes if ep. 11 and that one are also under ~0.42 % sends of reach. *30 Dec: ep. 11 is at 1.34 % (7 sends on 521), so this
+  condition can't be met on sends any more; median reach of eps. 8–11 is still 66 % of eps. 1–4. The owner decides after ep. 12 (Mon 4 Jan), which
+  needs about 0.45 % sends to keep eps. 9–12 above the line.*
 
 - [ ] **"Dear Santa" carousel: PARKED 17 Dec ~19:05 (owner: a different post goes out instead).** Christmas sequel to the pile of shame;
   scenario `docs/ideas/dear-santa.md`, builder `src/posts/dear-santa.ts`, draft `2026-12-17-dear-santa` = wireframe with live data (status `drafted`,

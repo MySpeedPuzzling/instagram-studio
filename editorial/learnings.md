@@ -2,6 +2,13 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Dark mode Reel at +48 h (2026-12-31; report `content/reports/2026-12-29-reel-darkmode-check-48h.md`)
+- **The lowest two-day reach of seven feed Reels (n = 1 for the topic):** 511 = 0.48× the feed Reel median (1069); day 2 only +5 % (the
+  others 7–14 %). Likes 10.0 %, 1 send.
+- **The opening alone doesn't explain it:** Advent had nearly the same skip rate (55.2 % against 57.0 %) and reached 915; 300M had 56 % and
+  577. App news for existing users and the holiday week are as likely. A hunch; the follower split in the app would help.
+- **Feed Reels keep growing after two days (n = 6):** the earlier six are 17–33 % above their +48 h reach by the end of December.
+
 ## Dark mode Reel at +24 h (2026-12-30; report `content/reports/2026-12-29-reel-darkmode-check-24h.md`)
 - **A feature Reel that opens calmly loses people before the surprise (n = 1, a hunch):** first switch at 2.4 s, skip rate 56.9 %, reach 488
   = 0.46× the feed Reel median (1069), the lowest of seven one-day numbers. Holiday week and topic can't be ruled out. Next time, open on the

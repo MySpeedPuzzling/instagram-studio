@@ -2,6 +2,19 @@
 
 Aggregate evidence only; no member names. Newest first. Each belief states the evidence and how sure we are.
 
+## Monthly review 2027-01-01 (17 Oct–31 Dec, lifetime numbers; report `content/reports/monthly-review-2027-01-01.md`)
+- **Carousel reach is down:** median 1121 for the 15 posted before 30 Nov, 750 for the 10 since. Part is mix (no funny-facts carousel
+  and no pinned post in the second group), not all: recaps 1058 (n = 7) → 666 (n = 6). Cause unknown (no follower split).
+- **Surprising numbers from our data travel best:** funny-facts carousels, 1000 vs 500, the grind and owls have a median of about 1720
+  (n = 6); funny facts alone 1728, 6 saves, 6 follows (n = 3, a hunch). Unused since 29 Nov.
+- **Formats:** carousels (n = 25) and feed Reels (n = 13) reach about the same (1033 / 1071); carousels get more than twice the sends
+  per reach (0.47 % / 0.19 %). Stories sit at ~401 (n = 11). Trials ~139 (n = 8).
+- **Launch carousels get sent (5.1 %) but don't mostly travel (n = 3, a hunch):** only the app launch did (2301 reach, 18 follows).
+- **Weekly Numbers:** eps. 8–11 against 1–4: sends 78 % (line 75 %, not crossed), likes 124 %, reach 66 %. The sends rule misses the
+  reach fall. Four of the last five episodes are under 800.
+- **Followers +113 in December (~3.6 a day);** the best week was the app and Android launch week (14–21 Dec, ~6 a day).
+- **Day and time:** still nothing that separates top from bottom.
+
 ## Dark mode Reel at +48 h (2026-12-31; report `content/reports/2026-12-29-reel-darkmode-check-48h.md`)
 - **The lowest two-day reach of seven feed Reels (n = 1 for the topic):** 511 = 0.48× the feed Reel median (1069); day 2 only +5 % (the
   others 7–14 %). Likes 10.0 %, 1 send.
